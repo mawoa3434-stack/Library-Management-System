@@ -4,256 +4,752 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - My Library</title>
+    <title>Student Dashboard | My Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --navy: #101c35;
+            --navy-light: #1c3150;
+            --teal: #07877e;
+            --teal-light: #e7f7f4;
+            --text: #19263c;
+            --muted: #8390a4;
+            --border: #e8edf4;
+            --background: #f4f7fb;
+            --white: #ffffff;
+            --success: #087d61;
+            --warning: #b56c12;
+            --shadow: 0 5px 22px rgba(20, 35, 65, 0.045);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f6;
-            color: #333;
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
         }
 
         /* Sidebar */
+
         .sidebar {
-            width: 240px;
+            width: 260px;
             height: 100vh;
             position: fixed;
             top: 0;
             left: 0;
-            background: #176b45;
+            background: var(--navy);
             color: white;
-            padding: 25px 20px;
+            padding: 28px 20px;
             overflow-y: auto;
+            z-index: 100;
         }
 
-        .sidebar h2 {
-            margin-bottom: 35px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.10);
+            border-radius: 12px;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #9eabc2;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+        }
+
+        .menu-label {
+            color: #8290a9;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            padding: 0 12px;
+            margin-bottom: 15px;
         }
 
         .sidebar a {
-            display: block;
-            padding: 14px 10px;
-            margin-bottom: 8px;
-            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            margin-bottom: 7px;
+            color: #c2cce0;
             text-decoration: none;
-            border-radius: 7px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.25s;
         }
 
         .sidebar a:hover {
-            background: #24865a;
+            background: #203451;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active {
+            background: var(--teal);
+            color: white;
+            box-shadow: 0 5px 15px rgba(7,135,126,0.22);
+        }
+
+        .sidebar form {
+            margin-top: 35px;
         }
 
         .logout-button {
             width: 100%;
-            padding: 14px 10px;
-            margin-top: 20px;
-            background: white;
-            color: #176b45;
-            border: none;
-            border-radius: 7px;
+            padding: 14px;
+            background: #263650;
+            color: #ffb4b4;
+            border: 1px solid #394862;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 15px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
             text-align: left;
+            transition: 0.2s;
         }
 
         .logout-button:hover {
-            background: #e5f5ec;
+            background: #493044;
         }
 
-        /* Main Content */
+        /* Main Layout */
+
         .main {
-            margin-left: 240px;
-            padding: 30px;
+            margin-left: 260px;
+            padding: 32px 38px;
+            min-height: 100vh;
         }
 
-        .header {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 27px;
+        }
+
+        .page-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            margin-bottom: 8px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .online-status {
+            background: #e5f7f1;
+            color: var(--success);
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Welcome Banner */
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #101c35, #1c405a);
+            padding: 38px;
+            border-radius: 17px;
             margin-bottom: 25px;
-            box-shadow: 0 3px 12px #00000010;
+            color: white;
+            box-shadow: 0 10px 30px rgba(16,28,53,0.13);
         }
 
-        .header h1 {
-            color: #176b45;
-            margin-bottom: 10px;
+        .welcome-banner::after {
+            content: "📚";
+            position: absolute;
+            right: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 95px;
+            opacity: 0.13;
         }
+
+        .welcome-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            color: #70e0c2;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 17px;
+        }
+
+        .welcome-banner h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-banner p {
+            max-width: 570px;
+            color: #c0ccdf;
+            font-size: 12px;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-size: 21px;
+        }
+
+        .icon-teal {
+            background: #e7f7f4;
+        }
+
+        .icon-blue {
+            background: #edf2ff;
+        }
+
+        .icon-orange {
+            background: #fff3e5;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stat-caption {
+            color: #a0aaba;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        /* Sections */
 
         .section {
             background: white;
-            padding: 25px;
-            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
             margin-bottom: 25px;
-            box-shadow: 0 3px 12px #00000010;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 23px;
+            flex-wrap: wrap;
         }
 
         .section h2 {
-            color: #176b45;
-            margin-bottom: 20px;
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .section-badge {
+            background: var(--teal-light);
+            color: var(--teal);
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
         }
 
         /* Profile */
+
         .profile-info {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
         }
 
         .info-box {
-            background: #f0f8f3;
-            padding: 18px;
-            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid #edf0f5;
+            padding: 19px;
+            border-radius: 11px;
+            transition: 0.2s;
+            min-width: 0;
+        }
+
+        .info-box:hover {
+            border-color: #9adbd0;
+            transform: translateY(-2px);
         }
 
         .info-box h4 {
-            color: #666;
-            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            margin-bottom: 11px;
         }
 
-        /* Fine */
+        .info-box p {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-message {
+            background: #fff8e9;
+            color: #94600b;
+            border: 1px solid #f5e4bc;
+            padding: 16px;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        /* Fine Card */
+
         .fine-box {
-            background: #fff5e8;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(110deg, #fff8eb, #fffdf7);
+            border: 1px solid #f3dfb9;
+            padding: 23px;
+            border-radius: 12px;
+            margin-top: 22px;
         }
 
         .fine-box h3 {
-            color: #a65c00;
-            margin-bottom: 8px;
+            color: #94600b;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .fine-box p {
+            color: #a47a3c;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .fine-amount {
+            color: #9a5a06;
+            font-size: 25px;
+            font-weight: 800;
+            white-space: nowrap;
         }
 
         /* Search */
+
         .search-form {
             display: flex;
             gap: 10px;
-            margin-bottom: 25px;
+            margin-bottom: 23px;
         }
 
         .search-form input {
             flex: 1;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            font-size: 15px;
+            min-width: 0;
+            padding: 14px 16px;
+            border: 1px solid #dfe5ed;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-form input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(7,135,126,0.08);
         }
 
         .search-form button {
-            padding: 12px 22px;
-            background: #176b45;
+            padding: 13px 22px;
+            background: var(--teal);
             color: white;
             border: none;
-            border-radius: 7px;
+            border-radius: 9px;
             cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
         }
 
         .search-form button:hover {
-            background: #24865a;
+            background: #06665f;
         }
 
         /* Book Cards */
+
         .book-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
+            gap: 17px;
         }
 
         .book-card {
-            border: 1px solid #e5e5e5;
-            padding: 20px;
-            border-radius: 10px;
-            transition: 0.3s;
+            border: 1px solid var(--border);
+            padding: 21px;
+            border-radius: 12px;
+            transition: 0.25s;
+            background: white;
+            min-width: 0;
         }
 
         .book-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 5px 15px #00000012;
+            border-color: #a5dcd2;
+            box-shadow: 0 9px 22px rgba(20,35,65,0.07);
+        }
+
+        .book-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--teal-light);
+            border-radius: 10px;
+            font-size: 21px;
+            margin-bottom: 15px;
         }
 
         .book-card h3 {
-            color: #176b45;
-            margin-bottom: 12px;
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .book-card p {
             margin-bottom: 10px;
-            color: #666;
-            font-size: 14px;
+            color: #718096;
+            font-size: 11px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .book-card strong {
+            color: #34445c;
         }
 
         .quantity {
             display: inline-block;
-            background: #e5f5ec;
-            color: #176b45;
-            padding: 7px 10px;
-            border-radius: 5px;
-            font-size: 13px;
-            margin-top: 5px;
+            background: #e5f7f1;
+            color: var(--success);
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 800;
+            margin-top: 6px;
         }
 
         /* Tables */
+
         .table-container {
+            width: 100%;
             overflow-x: auto;
+            border-radius: 9px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 650px;
+            min-width: 680px;
         }
 
         th, td {
-            padding: 14px;
+            padding: 16px 13px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 11px;
         }
 
         th {
-            background: #176b45;
+            background: var(--navy);
             color: white;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-radius: 7px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 7px 0 0;
+        }
+
+        td {
+            color: #536176;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
 
         .status {
             display: inline-block;
-            background: #e5f5ec;
-            color: #176b45;
-            padding: 6px 10px;
-            border-radius: 5px;
-            font-size: 13px;
+            background: #e5f7f1;
+            color: var(--success);
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 800;
         }
 
         .not-returned {
-            background: #fff0e8;
-            color: #b45309;
+            background: #fff3e5;
+            color: var(--warning);
         }
+
+        .empty-message {
+            text-align: center;
+            padding: 28px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Footer */
 
         .footer {
             text-align: center;
-            color: #888;
-            padding: 20px;
+            color: #98a3b2;
+            font-size: 10px;
+            padding: 25px 10px;
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
+        /* Responsive */
+
+        @media (max-width: 1100px) {
+            .profile-info {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+                padding: 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .stat-card:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 650px) {
             .sidebar {
                 width: 100%;
                 height: auto;
                 position: relative;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .menu-label {
+                margin-top: 10px;
+            }
+
+            .sidebar a {
+                display: inline-flex;
+                padding: 10px;
+                margin: 3px 2px;
+                font-size: 10px;
+            }
+
+            .sidebar form {
+                margin-top: 15px;
+            }
+
+            .logout-button {
+                text-align: center;
             }
 
             .main {
                 margin-left: 0;
-                padding: 15px;
+                padding: 16px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .welcome-banner {
+                padding: 25px;
+            }
+
+            .welcome-banner::after {
+                right: 10px;
+                font-size: 65px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 21px;
+            }
+
+            .welcome-banner p {
+                font-size: 11px;
+                max-width: 90%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card:last-child {
+                grid-column: auto;
+            }
+
+            .section {
+                padding: 19px;
+            }
+
+            .profile-info {
+                grid-template-columns: 1fr;
             }
 
             .search-form {
                 flex-direction: column;
+            }
+
+            .search-form button {
+                width: 100%;
+            }
+
+            .fine-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .online-status {
+                font-size: 8px;
+                padding: 8px 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
             }
         }
     </style>
@@ -262,11 +758,20 @@
 <body>
 
     <!-- Sidebar -->
-    <div class="sidebar">
 
-        <h2>📚 My Library</h2>
+    <aside class="sidebar">
 
-        <a href="#dashboard">🏠 Dashboard</a>
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div>
+                <h2>My Library</h2>
+                <p>MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="menu-label">STUDENT MENU</div>
+
+        <a href="#dashboard" class="active">🏠 Dashboard</a>
         <a href="#profile">👤 My Profile</a>
         <a href="#books">📖 Available Books</a>
         <a href="#issued">📋 My Issued Books</a>
@@ -279,48 +784,115 @@
             </button>
         </form>
 
-    </div>
+    </aside>
 
 
     <!-- Main Content -->
-    <div class="main">
 
-        <!-- Dashboard Header -->
-        <div class="header" id="dashboard">
+    <main class="main">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+            <div>
+                <div class="page-label">STUDENT WORKSPACE</div>
+                <h2>My Dashboard</h2>
+            </div>
+
+            <div class="online-status">● SYSTEM ONLINE</div>
+        </div>
+
+
+        <!-- Welcome Banner -->
+
+        <section class="welcome-banner" id="dashboard">
+
+            <div class="welcome-tag">STUDENT PORTAL</div>
 
             <h1>Welcome, {{ request.user.username }}! 👋</h1>
 
-            <p>Welcome to your Student Library Dashboard.</p>
+            <p>
+                Welcome to your Student Library Dashboard.
+                Explore available books, manage your reading activities
+                and check your library information.
+            </p>
+
+        </section>
+
+
+        <!-- Statistics Cards -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon icon-teal">📚</div>
+                    <span class="stat-caption">LIBRARY</span>
+                </div>
+
+                <h3>{{ books|length }}</h3>
+                <p>Available Books</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon icon-blue">📋</div>
+                    <span class="stat-caption">ACTIVITY</span>
+                </div>
+
+                <h3>{{ issues|length }}</h3>
+                <p>My Book Records</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon icon-orange">💰</div>
+                    <span class="stat-caption">PAYMENT</span>
+                </div>
+
+                <h3>{{ total_fine }} ৳</h3>
+                <p>My Total Fine</p>
+            </div>
 
         </div>
 
 
         <!-- Student Profile -->
-        <div class="section" id="profile">
 
-            <h2>👤 My Profile</h2>
+        <section class="section" id="profile">
+
+            <div class="section-heading">
+                <div>
+                    <h2>👤 My Profile</h2>
+                    <p class="section-subtitle">
+                        Your registered student information
+                    </p>
+                </div>
+
+                <span class="section-badge">STUDENT PROFILE</span>
+            </div>
 
             {% if student %}
 
             <div class="profile-info">
 
                 <div class="info-box">
-                    <h4>Student Name</h4>
+                    <h4>STUDENT NAME</h4>
                     <p>{{ student.name }}</p>
                 </div>
 
                 <div class="info-box">
-                    <h4>Student ID</h4>
+                    <h4>STUDENT ID</h4>
                     <p>{{ student.student_id }}</p>
                 </div>
 
                 <div class="info-box">
-                    <h4>Department</h4>
+                    <h4>DEPARTMENT</h4>
                     <p>{{ student.department }}</p>
                 </div>
 
                 <div class="info-box">
-                    <h4>Phone</h4>
+                    <h4>PHONE NUMBER</h4>
                     <p>{{ student.phone }}</p>
                 </div>
 
@@ -328,27 +900,51 @@
 
             {% else %}
 
-            <p>Your student profile is not linked to this account.</p>
+            <div class="profile-message">
+                Your student profile is not linked to this account.
+            </div>
 
             {% endif %}
 
 
             <!-- Fine Information -->
+
             <div class="fine-box" id="fine">
 
-                <h3>💰 My Total Fine</h3>
+                <div>
+                    <h3>💰 MY TOTAL FINE</h3>
+                    <p>
+                        Your current calculated library fine amount.
+                        Please contact the library administrator for payment assistance.
+                    </p>
+                </div>
 
-                <h2>{{ total_fine }} Taka</h2>
+                <div class="fine-amount">
+                    {{ total_fine }} Taka
+                </div>
 
             </div>
 
-        </div>
+        </section>
 
 
         <!-- Available Books -->
-        <div class="section" id="books">
 
-            <h2>📖 Available Books</h2>
+        <section class="section" id="books">
+
+            <div class="section-heading">
+                <div>
+                    <h2>📖 Available Books</h2>
+                    <p class="section-subtitle">
+                        Explore and search books in the library
+                    </p>
+                </div>
+
+                <span class="section-badge">
+                    {{ books|length }} BOOKS
+                </span>
+            </div>
+
 
             <form method="GET" class="search-form">
 
@@ -359,7 +955,7 @@
                     value="{{ query }}"
                 >
 
-                <button type="submit">🔍 Search</button>
+                <button type="submit">🔍 Search Books</button>
 
             </form>
 
@@ -369,6 +965,8 @@
                 {% for book in books %}
 
                 <div class="book-card">
+
+                    <div class="book-icon">📚</div>
 
                     <h3>{{ book.title }}</h3>
 
@@ -390,35 +988,46 @@
 
                 {% empty %}
 
-                <p>No books found.</p>
+                <p class="empty-message">No books found.</p>
 
                 {% endfor %}
 
             </div>
 
-        </div>
+        </section>
 
 
         <!-- My Issued Books -->
-        <div class="section" id="issued">
 
-            <h2>📋 My Issued Books</h2>
+        <section class="section" id="issued">
+
+            <div class="section-heading">
+                <div>
+                    <h2>📋 My Issued Books</h2>
+                    <p class="section-subtitle">
+                        Your book issue and return history
+                    </p>
+                </div>
+
+                <span class="section-badge">
+                    {{ issues|length }} RECORDS
+                </span>
+            </div>
+
 
             <div class="table-container">
 
                 <table>
 
                     <thead>
-
                         <tr>
-                            <th>Book Name</th>
-                            <th>Author</th>
-                            <th>Issue Date</th>
-                            <th>Return Date</th>
-                            <th>Status</th>
-                            <th>Fine</th>
+                            <th>BOOK NAME</th>
+                            <th>AUTHOR</th>
+                            <th>ISSUE DATE</th>
+                            <th>RETURN DATE</th>
+                            <th>STATUS</th>
+                            <th>FINE</th>
                         </tr>
-
                     </thead>
 
 
@@ -469,11 +1078,9 @@
                         {% empty %}
 
                         <tr>
-
-                            <td colspan="6">
+                            <td colspan="6" class="empty-message">
                                 You have not issued any books yet.
                             </td>
-
                         </tr>
 
                         {% endfor %}
@@ -484,17 +1091,16 @@
 
             </div>
 
-        </div>
+        </section>
 
 
         <!-- Footer -->
-        <div class="footer">
 
-            <p>© 2026 My Library Management System</p>
+        <footer class="footer">
+            © 2026 My Library Management System. All rights reserved.
+        </footer>
 
-        </div>
-
-    </div>
+    </main>
 
 </body>
 </html>

@@ -161,18 +161,32 @@ def delete_book(request, book_id):
 
 
 # =====================================
-# STUDENT LIST
+# STUDENT LIST AND SEARCH
 # =====================================
 
 @user_passes_test(is_admin)
 def student_list(request):
 
-    students = Student.objects.all()
+    query = request.GET.get('search', '').strip()
+
+    students = Student.objects.all().order_by('name')
+
+    if query:
+        students = (
+            students.filter(name__icontains=query)
+            | students.filter(student_id__icontains=query)
+            | students.filter(department__icontains=query)
+        )
+
+    context = {
+        'students': students,
+        'query': query,
+    }
 
     return render(
         request,
         'student_list.html',
-        {'students': students}
+        context
     )
 
 
@@ -225,6 +239,7 @@ def edit_student(request, student_id):
         messages.success(request, 'Student updated successfully!')
 
         return redirect('student_list')
+
 
     return render(
         request,
@@ -463,11 +478,6 @@ class CustomLoginView(LoginView):
 
         return '/user-dashboard/'
 
-# =====================================
-# FINE REPORT
-# =====================================
-
-
 
 # =====================================
 # FINE REPORT
@@ -566,5 +576,3 @@ def fine_payment(request):
     }
 
     return render(request, 'fine_payment.html', context)
-
-    

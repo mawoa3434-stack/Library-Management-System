@@ -4,7 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Issued Books List</title>
+
+    <title>Issue / Return | My Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -14,125 +19,448 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f6;
-            padding: 30px;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f3f6fb;
+            color: #172b46;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #14263e;
+            padding: 28px 20px;
+            overflow-y: auto;
+            z-index: 100;
         }
 
-        .header {
-            background: #198754;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 32px;
+            border-bottom: 1px solid #ffffff18;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            font-size: 35px;
+        }
+
+        .brand h2 {
             color: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
+            font-size: 21px;
+            font-weight: 800;
         }
 
-        .header h1 {
-            margin-bottom: 8px;
+        .brand p {
+            color: #aab8ca;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+            font-weight: 700;
         }
 
-        .header p {
-            color: #e8f5ee;
+        .menu-title {
+            color: #8fa1b8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px 15px;
+            margin-bottom: 7px;
+            color: #dce5f0;
+            text-decoration: none;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #ffffff12;
+            color: white;
+        }
+
+        .nav-link.active {
+            background: #10998e;
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 19px;
+            width: 23px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 35px 40px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172b46;
+        }
+
+        .topbar p {
+            color: #8291a6;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .system-status {
+            background: #e5f8f2;
+            color: #11956e;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .breadcrumb {
+            color: #8a98aa;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb strong {
+            color: #10998e;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #172b46, #25476b);
+            padding: 28px 32px;
+            border-radius: 17px;
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .welcome-banner h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .welcome-banner p {
+            color: #d1ddeb;
+            font-size: 13px;
+            line-height: 1.7;
         }
 
         .actions {
-            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 11px 18px;
-            background: #198754;
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 19px;
+            background: #10998e;
             color: white;
             text-decoration: none;
-            border-radius: 6px;
-            margin-right: 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
         }
 
-        .btn:hover {
-            background: #146c43;
+        .action-btn:hover {
+            background: #087f76;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-btn {
+            background: white;
+            color: #52647b;
+            border: 1px solid #dce5f0;
+        }
+
+        .dashboard-btn:hover {
+            background: #f3f6fb;
+            color: #172b46;
+        }
+
+        .table-card {
+            background: white;
+            border: 1px solid #e7edf5;
+            border-radius: 17px;
+            padding: 25px;
+            box-shadow: 0 8px 30px #172b4609;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+
+        .table-heading h2 {
+            font-size: 19px;
+            color: #172b46;
+        }
+
+        .table-heading p {
+            color: #8a98aa;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .record-label {
+            background: #e5f7f5;
+            color: #10998e;
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .table-container {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
+            width: 100%;
             overflow-x: auto;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
         }
 
         table {
             width: 100%;
+            min-width: 1000px;
             border-collapse: collapse;
-            min-width: 850px;
-        }
-
-        th, td {
-            padding: 14px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
         }
 
         th {
-            background: #e8f5ee;
-            color: #198754;
+            background: #f3f7fb;
+            color: #53657c;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 14px;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid #e7edf5;
         }
 
-        tr:hover {
-            background: #f8fbf9;
+        td {
+            padding: 17px 14px;
+            border-bottom: 1px solid #edf1f6;
+            color: #52647b;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f9fbfd;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-name {
+            color: #172b46;
+            font-weight: 700;
+        }
+
+        .student-id {
+            display: inline-block;
+            background: #eef2fa;
+            color: #52647b;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .book-name {
+            color: #10998e;
+            font-weight: 700;
         }
 
         .status {
             display: inline-block;
-            padding: 6px 10px;
+            padding: 7px 11px;
             border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
         }
 
         .issued {
-            background: #fff3cd;
-            color: #856404;
+            background: #fff4d9;
+            color: #a66d00;
         }
 
         .returned {
-            background: #d1e7dd;
-            color: #0f5132;
+            background: #e1f5ec;
+            color: #13865c;
         }
 
         .return-btn {
-            display: inline-block;
-            margin-top: 8px;
-            padding: 7px 12px;
-            background: #0d6efd;
-            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 9px;
+            padding: 8px 11px;
+            background: #e9f1ff;
+            color: #2563c7;
             text-decoration: none;
-            border-radius: 5px;
-            font-size: 13px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+            white-space: nowrap;
         }
 
         .return-btn:hover {
-            background: #0b5ed7;
+            background: #2563c7;
+            color: white;
+        }
+
+        .fine-amount {
+            color: #172b46;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .empty {
             text-align: center;
-            padding: 30px;
-            color: #777;
+            padding: 55px 20px;
+            color: #8a98aa;
         }
 
-        @media (max-width: 600px) {
-            body {
-                padding: 15px;
+        .empty-icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 13px;
+        }
+
+        .empty strong {
+            display: block;
+            color: #52647b;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 12px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #10998e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            color: #087f76;
+        }
+
+        .footer {
+            text-align: center;
+            color: #96a3b4;
+            font-size: 12px;
+            margin-top: 45px;
+            padding-bottom: 15px;
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 235px;
             }
 
-            .header h1 {
-                font-size: 23px;
+            .main-content {
+                margin-left: 235px;
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 18px;
+            }
+
+            .brand {
+                padding-bottom: 18px;
+                margin-bottom: 18px;
+            }
+
+            .menu-title {
+                margin-bottom: 10px;
+            }
+
+            .nav-link {
+                display: inline-flex;
+                padding: 11px 13px;
+                margin: 3px;
+                font-size: 12px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 22px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .welcome-banner {
+                padding: 23px;
+            }
+
+            .table-card {
+                padding: 18px 13px;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
             }
         }
     </style>
@@ -140,90 +468,215 @@
 
 <body>
 
-<div class="container">
+    <aside class="sidebar">
 
-    <div class="header">
-        <h1>📚 Issued Books List</h1>
-        <p>Manage issued and returned library books</p>
-    </div>
+        <div class="brand">
+            <span class="brand-icon">📚</span>
+            <div>
+                <h2>My Library</h2>
+                <p>MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
 
-    <div class="actions">
-        <a href="{% url 'issue_book' %}" class="btn">
-            + Issue New Book
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav>
+            <a href="{% url 'home' %}" class="nav-link">
+                <span class="nav-icon">🏠</span>
+                Dashboard
+            </a>
+
+            <a href="{% url 'book_list' %}" class="nav-link">
+                <span class="nav-icon">📖</span>
+                Books
+            </a>
+
+            <a href="{% url 'add_book' %}" class="nav-link">
+                <span class="nav-icon">➕</span>
+                Add Book
+            </a>
+
+            <a href="{% url 'student_list' %}" class="nav-link">
+                <span class="nav-icon">👨‍🎓</span>
+                Students
+            </a>
+
+            <a href="{% url 'add_student' %}" class="nav-link">
+                <span class="nav-icon">➕</span>
+                Add Student
+            </a>
+
+            <a href="{% url 'issue_book' %}" class="nav-link">
+                <span class="nav-icon">📤</span>
+                Issue Books
+            </a>
+
+            <a href="{% url 'issue_list' %}" class="nav-link active">
+                <span class="nav-icon">📥</span>
+                Issue / Return
+            </a>
+
+            <a href="{% url 'fine_report' %}" class="nav-link">
+                <span class="nav-icon">💰</span>
+                Fine Report
+            </a>
+
+            <a href="{% url 'fine_payment' %}" class="nav-link">
+                <span class="nav-icon">💳</span>
+                Fine Payment
+            </a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>Issue / Return Management</h1>
+                <p>Manage issued and returned library books.</p>
+            </div>
+
+            <div class="system-status">● SYSTEM ONLINE</div>
+        </div>
+
+        <div class="breadcrumb">
+            Library Workspace / <strong>Issue / Return</strong>
+        </div>
+
+        <section class="welcome-banner">
+            <h2>📚 Issued Books Management</h2>
+            <p>
+                Track book lending records, monitor return status
+                and manage outstanding library books.
+            </p>
+        </section>
+
+        <div class="actions">
+            <a href="{% url 'issue_book' %}" class="action-btn">
+                ➕ Issue New Book
+            </a>
+
+            <a href="{% url 'home' %}" class="action-btn dashboard-btn">
+                🏠 Back to Dashboard
+            </a>
+        </div>
+
+        <section class="table-card">
+
+            <div class="table-heading">
+                <div>
+                    <h2>📋 Issue Records</h2>
+                    <p>All book issue and return records are listed below.</p>
+                </div>
+
+                <div class="record-label">
+                    📚 Library Records
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Book Name</th>
+                            <th>Issue Date</th>
+                            <th>Return Date</th>
+                            <th>Status / Action</th>
+                            <th>Fine (Taka)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for issue in issues %}
+
+                        <tr>
+                            <td>
+                                <span class="student-name">
+                                    {{ issue.student.name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="student-id">
+                                    {{ issue.student.student_id }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="book-name">
+                                    {{ issue.book.title }}
+                                </span>
+                            </td>
+
+                            <td>{{ issue.issue_date }}</td>
+
+                            <td>
+                                {{ issue.return_date|default:"Not Returned" }}
+                            </td>
+
+                            <td>
+                                {% if issue.return_date %}
+
+                                    <span class="status returned">
+                                        ✓ Returned
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status issued">
+                                        ● Issued
+                                    </span>
+
+                                    <br>
+
+                                    <a href="{% url 'return_book' issue.id %}"
+                                       class="return-btn">
+                                        📥 Return Book
+                                    </a>
+
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="fine-amount">
+                                    {{ issue.calculate_fine }} ৳
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                <span class="empty-icon">📚</span>
+                                <strong>No Issued Books Found</strong>
+                                <p>There are currently no book issue records.</p>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to Dashboard
         </a>
 
-        <a href="{% url 'home' %}" class="btn">
-            Back to Dashboard
-        </a>
-    </div>
+        <footer class="footer">
+            © 2026 My Library Management System. All rights reserved.
+        </footer>
 
-    <div class="table-container">
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Student Name</th>
-                    <th>Student ID</th>
-                    <th>Book Name</th>
-                    <th>Issue Date</th>
-                    <th>Return Date</th>
-                    <th>Status</th>
-                    <th>Fine (Taka)</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for issue in issues %}
-                <tr>
-                    <td>{{ issue.student.name }}</td>
-
-                    <td>{{ issue.student.student_id }}</td>
-
-                    <td>{{ issue.book.title }}</td>
-
-                    <td>{{ issue.issue_date }}</td>
-
-                    <td>
-                        {{ issue.return_date|default:"Not Returned" }}
-                    </td>
-
-                    <td>
-                        {% if issue.return_date %}
-                            <span class="status returned">
-                                Returned
-                            </span>
-                        {% else %}
-                            <span class="status issued">
-                                Issued
-                            </span>
-
-                            <br>
-
-                            <a href="{% url 'return_book' issue.id %}"
-                               class="return-btn">
-                                Return Book
-                            </a>
-                        {% endif %}
-                    </td>
-
-                    <td>{{ issue.calculate_fine }} Taka</td>
-                </tr>
-
-                {% empty %}
-                <tr>
-                    <td colspan="7" class="empty">
-                        No issued books found!
-                    </td>
-                </tr>
-                {% endfor %}
-
-            </tbody>
-        </table>
-
-    </div>
-
-</div>
+    </main>
 
 </body>
 </html>

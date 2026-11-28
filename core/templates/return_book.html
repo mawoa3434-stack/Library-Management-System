@@ -1,20 +1,352 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Return Book</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Book | My Library</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #111c35;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            font-size: 30px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #aab6cc;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .system-status {
+            color: #55dfb0;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .breadcrumb {
+            padding: 22px 7%;
+            color: #7b879b;
+            font-size: 13px;
+        }
+
+        .breadcrumb strong {
+            color: #172033;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 35px auto 60px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e7ebf2;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(20, 35, 65, 0.07);
+        }
+
+        .card-header {
+            background: #111c35;
+            padding: 27px 32px;
+            color: white;
+        }
+
+        .card-header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            color: #b7c2d6;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .card-body {
+            padding: 32px;
+        }
+
+        .icon-area {
+            width: 65px;
+            height: 65px;
+            background: #e5f7f2;
+            color: #0c9879;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 31px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #8290a5;
+            letter-spacing: 1.3px;
+            margin-bottom: 17px;
+        }
+
+        .info-box {
+            background: #f7f9fc;
+            border: 1px solid #e9edf4;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e7ebf2;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #7b879b;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #172033;
+            font-weight: 700;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .notice {
+            background: #eaf8f3;
+            border: 1px solid #c8eee0;
+            border-radius: 10px;
+            padding: 15px;
+            color: #087b60;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 27px;
+        }
+
+        .notice strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 9px;
+            padding: 13px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .btn-confirm {
+            background: #079b7b;
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background: #067b63;
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            background: #edf1f7;
+            color: #344158;
+        }
+
+        .btn-cancel:hover {
+            background: #dfe5ef;
+        }
+
+        footer {
+            text-align: center;
+            color: #9aa5b5;
+            font-size: 12px;
+            padding: 25px 15px;
+        }
+
+        @media (max-width: 550px) {
+            .topbar {
+                padding: 17px 5%;
+            }
+
+            .brand h2 {
+                font-size: 16px;
+            }
+
+            .system-status {
+                font-size: 10px;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 15px;
+            }
+
+            .card-header,
+            .card-body {
+                padding: 23px 20px;
+            }
+
+            .card-header h1 {
+                font-size: 21px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .info-value {
+                text-align: left;
+            }
+
+            .actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Return Book</h1>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">📚</span>
+            <div>
+                <h2>My Library</h2>
+                <p>MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
 
-    <p>Student: {{ issue.student.name }}</p>
-    <p>Book: {{ issue.book.title }}</p>
+        <div class="system-status">● SYSTEM ONLINE</div>
+    </header>
 
-    <form method="POST">
-        {% csrf_token %}
-        <button type="submit">Confirm Return</button>
-    </form>
+    <div class="breadcrumb">
+        Library Workspace / Issues & Returns / <strong>Return Book</strong>
+    </div>
+
+    <main class="container">
+        <div class="card">
+
+            <div class="card-header">
+                <h1>↩ Return Book</h1>
+                <p>Review the book information before confirming its return.</p>
+            </div>
+
+            <div class="card-body">
+
+                <div class="icon-area">📖</div>
+
+                <h2 style="font-size: 19px; margin-bottom: 9px;">
+                    Confirm Book Return?
+                </h2>
+
+                <p style="font-size: 13px; color: #7b879b; line-height: 1.7; margin-bottom: 25px;">
+                    Are you sure you want to confirm that this book has been returned to the library?
+                </p>
+
+                <div class="section-title">
+                    SELECTED ISSUE INFORMATION
+                </div>
+
+                <div class="info-box">
+
+                    <div class="info-row">
+                        <span class="info-label">Student Name</span>
+                        <span class="info-value">{{ issue.student.name }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Book Title</span>
+                        <span class="info-value">{{ issue.book.title }}</span>
+                    </div>
+
+                </div>
+
+                <div class="notice">
+                    <strong>✓ Important Information</strong>
+                    Confirming this action will process the book return.
+                    Please verify the student and book information before continuing.
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-confirm">
+                            ✓ Confirm Return
+                        </button>
+
+                        <a href="{% url 'issue_list' %}" class="btn btn-cancel">
+                            ← Cancel
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 My Library Management System. All rights reserved.
+    </footer>
 
 </body>
 </html>

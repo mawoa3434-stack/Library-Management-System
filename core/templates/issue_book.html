@@ -4,7 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Issue Book</title>
+
+    <title>Issue Book | My Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -14,124 +19,580 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f6;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f3f6fb;
+            color: #172b46;
             min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #14263e;
+            padding: 28px 20px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .brand {
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 20px;
+            gap: 12px;
+            padding: 5px 8px 32px;
+            border-bottom: 1px solid #ffffff18;
+            margin-bottom: 28px;
         }
 
-        .container {
+        .brand-icon {
+            font-size: 35px;
+        }
+
+        .brand h2 {
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #aab8ca;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+            font-weight: 700;
+        }
+
+        .menu-title {
+            color: #8fa1b8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px 15px;
+            margin-bottom: 7px;
+            color: #dce5f0;
+            text-decoration: none;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #ffffff12;
+            color: white;
+        }
+
+        .nav-link.active {
+            background: #10998e;
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 19px;
+            width: 23px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 35px 45px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172b46;
+        }
+
+        .topbar p {
+            color: #8291a6;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .status {
+            background: #e5f8f2;
+            color: #11956e;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .breadcrumb {
+            color: #8a98aa;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb strong {
+            color: #10998e;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #172b46, #25476b);
+            padding: 28px 32px;
+            border-radius: 17px;
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .welcome-banner h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .welcome-banner p {
+            color: #d1ddeb;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-card {
             background: white;
-            width: 100%;
-            max-width: 500px;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-radius: 17px;
+            padding: 38px;
+            border: 1px solid #e7edf5;
+            box-shadow: 0 8px 30px #172b4609;
+            max-width: 1000px;
         }
 
-        h2 {
-            text-align: center;
-            color: #198754;
-            margin-bottom: 10px;
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding-bottom: 27px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e7edf5;
         }
 
-        .subtitle {
-            text-align: center;
-            color: #777;
+        .heading-icon {
+            width: 62px;
+            height: 62px;
+            background: #e5f7f5;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+            flex-shrink: 0;
+        }
+
+        .card-heading h2 {
+            font-size: 22px;
+            color: #172b46;
+            margin-bottom: 7px;
+        }
+
+        .card-heading p {
+            color: #8291a6;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .form-group {
             margin-bottom: 25px;
         }
 
         label {
             display: block;
-            margin: 15px 0 8px;
-            font-weight: bold;
-            color: #333;
+            font-size: 14px;
+            font-weight: 700;
+            color: #29415f;
+            margin-bottom: 11px;
+        }
+
+        .required {
+            color: #e05252;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 19px;
+            pointer-events: none;
         }
 
         select {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            padding: 18px 45px 18px 53px;
+            border: 1px solid #dce5f0;
+            border-radius: 12px;
+            background: #fbfcfe;
+            color: #172b46;
+            font-family: inherit;
             font-size: 15px;
-        }
-
-        button, .back {
-            display: block;
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 6px;
-            text-align: center;
-            text-decoration: none;
-            font-size: 15px;
+            outline: none;
             cursor: pointer;
-            margin-top: 18px;
+            transition: 0.2s;
         }
 
-        button {
-            background: #198754;
+        select:focus {
+            border-color: #10998e;
+            background: white;
+            box-shadow: 0 0 0 4px #10998e16;
+        }
+
+        select:invalid {
+            color: #8795a8;
+        }
+
+        select option {
+            color: #172b46;
+        }
+
+        .field-hint {
+            font-size: 12px;
+            color: #8a98aa;
+            margin-top: 9px;
+            line-height: 1.5;
+        }
+
+        .button-area {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-top: 28px;
+            margin-top: 30px;
+            border-top: 1px solid #e7edf5;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 15px 23px;
+            border: none;
+            border-radius: 11px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .issue-button {
+            flex: 1;
+            background: #10998e;
             color: white;
         }
 
-        button:hover {
-            background: #146c43;
+        .issue-button:hover {
+            background: #087f76;
+            transform: translateY(-2px);
         }
 
-        .back {
-            background: #6c757d;
-            color: white;
+        .cancel-button {
+            background: white;
+            color: #52647b;
+            border: 1px solid #dce5f0;
         }
 
-        .back:hover {
-            background: #565e64;
+        .cancel-button:hover {
+            background: #f3f6fb;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #10998e;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            color: #087f76;
+        }
+
+        .footer {
+            text-align: center;
+            color: #96a3b4;
+            font-size: 12px;
+            margin-top: 45px;
+            padding-bottom: 15px;
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 235px;
+            }
+
+            .main-content {
+                margin-left: 235px;
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 18px;
+            }
+
+            .brand {
+                padding-bottom: 18px;
+                margin-bottom: 18px;
+            }
+
+            .menu-title {
+                margin-bottom: 10px;
+            }
+
+            .nav-link {
+                display: inline-flex;
+                padding: 11px 13px;
+                margin: 3px;
+                font-size: 12px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 22px 16px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .welcome-banner {
+                padding: 23px;
+            }
+
+            .form-card {
+                padding: 23px 18px;
+            }
+
+            .card-heading h2 {
+                font-size: 19px;
+            }
+
+            .button-area {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+    <aside class="sidebar">
 
-    <h2>📚 Issue a Book</h2>
-    <p class="subtitle">Select a student and a book</p>
+        <div class="brand">
+            <span class="brand-icon">📚</span>
+            <div>
+                <h2>My Library</h2>
+                <p>MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
 
-    <form method="POST">
-        {% csrf_token %}
+        <div class="menu-title">MAIN MENU</div>
 
-        <label for="student">Select Student</label>
-        <select name="student" id="student" required>
-            <option value="">-- Select Student --</option>
+        <nav>
+            <a href="{% url 'home' %}" class="nav-link">
+                <span class="nav-icon">🏠</span>
+                Dashboard
+            </a>
 
-            {% for student in students %}
-                <option value="{{ student.id }}">
-                    {{ student.name }} ({{ student.student_id }})
-                </option>
-            {% endfor %}
-        </select>
+            <a href="{% url 'book_list' %}" class="nav-link">
+                <span class="nav-icon">📖</span>
+                Books
+            </a>
 
-        <label for="book">Select Book</label>
-        <select name="book" id="book" required>
-            <option value="">-- Select Book --</option>
+            <a href="{% url 'add_book' %}" class="nav-link">
+                <span class="nav-icon">➕</span>
+                Add Book
+            </a>
 
-            {% for book in books %}
-                <option value="{{ book.id }}">
-                    {{ book.title }} (Available: {{ book.quantity }})
-                </option>
-            {% endfor %}
-        </select>
+            <a href="{% url 'student_list' %}" class="nav-link">
+                <span class="nav-icon">👨‍🎓</span>
+                Students
+            </a>
 
-        <button type="submit">Issue Book</button>
-    </form>
+            <a href="{% url 'add_student' %}" class="nav-link">
+                <span class="nav-icon">➕</span>
+                Add Student
+            </a>
 
-    <a href="{% url 'home' %}" class="back">
-        Back to Dashboard
-    </a>
+            <a href="{% url 'issue_book' %}" class="nav-link active">
+                <span class="nav-icon">📤</span>
+                Issue Books
+            </a>
 
-</div>
+            <a href="{% url 'issue_list' %}" class="nav-link">
+                <span class="nav-icon">📥</span>
+                Issue / Return
+            </a>
+
+            <a href="{% url 'fine_report' %}" class="nav-link">
+                <span class="nav-icon">💰</span>
+                Fine Report
+            </a>
+
+            <a href="{% url 'fine_payment' %}" class="nav-link">
+                <span class="nav-icon">💳</span>
+                Fine Payment
+            </a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>Issue Book</h1>
+                <p>Manage book lending and student borrowing records.</p>
+            </div>
+
+            <div class="status">● SYSTEM ONLINE</div>
+        </div>
+
+        <div class="breadcrumb">
+            Library Workspace / <strong>Issue Book</strong>
+        </div>
+
+        <section class="welcome-banner">
+            <h2>📤 Issue a Book to Student</h2>
+            <p>
+                Select a registered student and an available book
+                to create a new book issue record.
+            </p>
+        </section>
+
+        <section class="form-card">
+
+            <div class="card-heading">
+                <div class="heading-icon">📚</div>
+
+                <div>
+                    <h2>Book Issue Information</h2>
+                    <p>Select the student and book details below.</p>
+                </div>
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="student">
+                        👨‍🎓 Select Student
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="select-wrapper">
+                        <span class="input-icon">👤</span>
+
+                        <select name="student" id="student" required>
+                            <option value="" selected disabled>
+                                -- Select Student --
+                            </option>
+
+                            {% for student in students %}
+                                <option value="{{ student.id }}">
+                                    {{ student.name }} ({{ student.student_id }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <p class="field-hint">
+                        Choose the registered student who will borrow this book.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="book">
+                        📖 Select Book
+                        <span class="required">*</span>
+                    </label>
+
+                    <div class="select-wrapper">
+                        <span class="input-icon">📚</span>
+
+                        <select name="book" id="book" required>
+                            <option value="" selected disabled>
+                                -- Select Book --
+                            </option>
+
+                            {% for book in books %}
+                                <option value="{{ book.id }}">
+                                    {{ book.title }} (Available: {{ book.quantity }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <p class="field-hint">
+                        Select the book you want to issue. Available quantity is shown beside each book.
+                    </p>
+                </div>
+
+                <div class="button-area">
+
+                    <button type="submit" class="button issue-button">
+                        📤 Issue Book
+                    </button>
+
+                    <a href="{% url 'home' %}" class="button cancel-button">
+                        ✖ Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <footer class="footer">
+            © 2026 My Library Management System. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
 </html>

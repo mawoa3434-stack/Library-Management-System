@@ -4,10 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Delete Book | My Library</title>
 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --navy: #14263d;
+            --teal: #0d9488;
+            --bg: #f4f7fb;
+            --text: #26364a;
+            --muted: #8491a3;
+            --border: #e8edf3;
+            --red: #dc2626;
+            --red-dark: #b91c1c;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -15,67 +27,135 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f6;
-            color: #333;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
         }
 
-        .header {
-            background: #176b45;
+        .topbar {
+            background: var(--navy);
             color: white;
-            padding: 22px 35px;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
         }
 
-        .header h1 {
-            margin-bottom: 8px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            font-size: 32px;
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #a9bdce;
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            margin-top: 4px;
+        }
+
+        .status {
+            background: rgba(13,148,136,.2);
+            color: #99f6e4;
+            padding: 9px 13px;
+            border-radius: 25px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .breadcrumb {
+            max-width: 1100px;
+            margin: 28px auto 0;
+            padding: 0 20px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumb strong {
+            color: var(--navy);
         }
 
         .container {
-            max-width: 550px;
-            margin: 70px auto;
+            max-width: 560px;
+            margin: 55px auto;
             padding: 0 20px;
         }
 
         .delete-box {
             background: white;
-            padding: 35px;
-            border-radius: 12px;
+            padding: 38px 35px;
+            border-radius: 15px;
             text-align: center;
-            box-shadow: 0 4px 15px #00000012;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(20,38,61,.07);
         }
 
-        .icon {
-            font-size: 55px;
-            margin-bottom: 15px;
+        .icon-box {
+            width: 85px;
+            height: 85px;
+            background: #fee2e2;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            font-size: 39px;
         }
 
-        h2 {
-            color: #d83b3b;
-            margin-bottom: 15px;
+        .delete-box h2 {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 13px;
         }
 
         .message {
-            color: #666;
-            line-height: 1.7;
-            margin-bottom: 15px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .book-label {
+            color: #8491a3;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
         }
 
         .book-name {
             display: block;
-            background: #fff0f0;
-            color: #c62828;
-            padding: 13px;
-            border-radius: 7px;
-            font-weight: bold;
-            margin-bottom: 25px;
-            word-break: break-word;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: var(--red-dark);
+            padding: 16px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
         }
 
         .warning {
-            color: #b45309;
-            font-size: 13px;
-            margin-bottom: 25px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 27px;
         }
 
         .buttons {
@@ -86,39 +166,64 @@
         }
 
         .button {
-            display: inline-block;
-            padding: 12px 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 21px;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             text-decoration: none;
             color: white;
             cursor: pointer;
-            font-size: 15px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
         }
 
         .delete-button {
-            background: #d83b3b;
+            background: var(--red);
         }
 
         .delete-button:hover {
-            background: #b92727;
+            background: var(--red-dark);
         }
 
         .cancel-button {
-            background: #777;
+            background: var(--navy);
         }
 
         .cancel-button:hover {
-            background: #555;
+            background: var(--teal);
+        }
+
+        footer {
+            text-align: center;
+            color: #9aa6b5;
+            font-size: 11px;
+            padding: 20px;
         }
 
         @media (max-width: 500px) {
+            .topbar {
+                padding: 17px 20px;
+            }
+
+            .status {
+                font-size: 9px;
+            }
+
             .container {
                 margin: 35px auto;
             }
 
             .delete-box {
-                padding: 25px 18px;
+                padding: 30px 20px;
+            }
+
+            .delete-box h2 {
+                font-size: 21px;
             }
 
             .buttons {
@@ -134,30 +239,46 @@
 
 <body>
 
-    <div class="header">
-        <h1>📚 My Library</h1>
-        <p>Library Book Management System</p>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">📚</span>
+            <div>
+                <h1>My Library</h1>
+                <p>MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="status">● SYSTEM ONLINE</div>
+    </header>
+
+    <div class="breadcrumb">
+        Library Workspace / Books / <strong>Delete Book</strong>
     </div>
 
-    <div class="container">
+    <main class="container">
 
-        <div class="delete-box">
+        <section class="delete-box">
 
-            <div class="icon">⚠️</div>
+            <div class="icon-box">⚠️</div>
 
             <h2>Delete Book?</h2>
 
             <p class="message">
-                Are you sure you want to delete this book?
+                Are you sure you want to permanently delete this book
+                from your library collection?
             </p>
+
+            <div class="book-label">SELECTED BOOK</div>
 
             <div class="book-name">
                 {{ book.title }}
             </div>
 
-            <p class="warning">
-                This action cannot be undone!
-            </p>
+            <div class="warning">
+                ⚠️ <strong>Important:</strong>
+                This action cannot be undone. Once deleted,
+                this book record will be permanently removed.
+            </div>
 
             <form method="POST">
                 {% csrf_token %}
@@ -165,19 +286,23 @@
                 <div class="buttons">
 
                     <button type="submit" class="button delete-button">
-                        🗑️ Yes, Delete
+                        🗑️ Yes, Delete Book
                     </button>
 
                     <a href="{% url 'book_list' %}" class="button cancel-button">
-                        Cancel
+                        ← Cancel
                     </a>
 
                 </div>
             </form>
 
-        </div>
+        </section>
 
-    </div>
+    </main>
+
+    <footer>
+        © 2026 My Library Management System. All rights reserved.
+    </footer>
 
 </body>
 </html>

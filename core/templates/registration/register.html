@@ -4,7 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration - My Library</title>
+
+    <title>Student Registration | My Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -14,170 +19,516 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f6;
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
+            background: #f3f6fb;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 20px;
+            justify-content: center;
+            padding: 30px 18px;
+            color: #172033;
         }
 
-        .register-container {
+        .register-wrapper {
             width: 100%;
-            max-width: 450px;
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
         }
 
-        .logo {
-            text-align: center;
-            font-size: 45px;
-            margin-bottom: 10px;
+        /* BRANDING SECTION */
+
+        .brand-section {
+            background: linear-gradient(145deg, #101d36, #172e4d);
+            padding: 55px 42px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
         }
 
-        h2 {
-            text-align: center;
-            color: #198754;
-            margin-bottom: 10px;
+        .brand-section::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(20, 184, 166, 0.09);
+            top: -100px;
+            right: -130px;
         }
 
-        .subtitle {
-            text-align: center;
-            color: #777;
+        .brand-section::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(20, 184, 166, 0.07);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .brand-content,
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 75px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #14b8a6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .brand-name span {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #9fb4cb;
+        }
+
+        .brand-heading {
+            font-size: 34px;
+            line-height: 1.4;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .brand-heading span {
+            color: #2dd4bf;
+        }
+
+        .brand-description {
+            color: #b8c7d9;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .brand-features {
+            margin-top: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #dce7f3;
+            font-size: 12px;
+        }
+
+        .feature-icon {
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            background: rgba(45, 212, 191, 0.15);
+            color: #2dd4bf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-footer {
+            color: #8fa5bd;
+            font-size: 10px;
+            margin-top: 45px;
+        }
+
+        /* REGISTRATION FORM */
+
+        .form-section {
+            padding: 48px 55px;
+        }
+
+        .welcome-label {
+            color: #0d9488;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .form-heading {
+            font-size: 28px;
+            font-weight: 800;
+            color: #172033;
+            margin-bottom: 9px;
+        }
+
+        .form-subtitle {
+            color: #8490a3;
+            font-size: 12px;
+            line-height: 1.7;
             margin-bottom: 25px;
         }
 
-        label {
-            display: block;
-            margin: 15px 0 8px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #198754;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 22px;
-            border: none;
-            border-radius: 6px;
-            background: #198754;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #146c43;
-        }
-
         .messages {
-            background: #fff3cd;
-            color: #856404;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 15px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .error-summary {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: #be123c;
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label,
+        .django-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #344054;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .django-field input,
+        .django-field select,
+        .django-field textarea {
+            width: 100%;
+            min-height: 46px;
+            border: 1px solid #dce2eb;
+            border-radius: 9px;
+            padding: 11px 13px;
+            font-family: inherit;
+            font-size: 12px;
+            color: #172033;
+            background: #fbfcfe;
+            transition: 0.2s;
+        }
+
+        .form-control:focus,
+        .django-field input:focus,
+        .django-field select:focus,
+        .django-field textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
+        }
+
+        .form-control::placeholder,
+        .django-field input::placeholder {
+            color: #aab3c0;
+        }
+
+        .django-field {
+            margin-bottom: 17px;
+        }
+
+        .django-field ul {
+            padding-left: 18px;
+            margin-top: 7px;
+            color: #8490a3;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .django-field .help,
+        .help {
+            color: #8490a3;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 6px;
         }
 
         .errors {
             color: #dc3545;
-            margin: 10px 0;
-            font-size: 14px;
+            font-size: 11px;
+            margin-top: 6px;
+            line-height: 1.6;
         }
 
-        .login {
+        .register-button {
+            width: 100%;
+            height: 49px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 9px;
+            background: #0d9488;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 14px rgba(13, 148, 136, 0.2);
+        }
+
+        .register-button:hover {
+            background: #0f766e;
+            transform: translateY(-1px);
+        }
+
+        .login-section {
             text-align: center;
-            margin-top: 20px;
-            color: #666;
+            margin-top: 22px;
+            color: #8490a3;
+            font-size: 11px;
         }
 
-        .login a {
-            color: #198754;
+        .login-section a {
+            color: #0d9488;
+            font-weight: 800;
             text-decoration: none;
-            font-weight: bold;
+            margin-left: 4px;
         }
 
-        .help {
-            color: #777;
-            font-size: 12px;
-            margin-top: 5px;
+        .login-section a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 10px;
+            color: #a0aaba;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .register-wrapper {
+                max-width: 550px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-section {
+                padding: 28px 30px;
+            }
+
+            .brand-logo {
+                margin-bottom: 30px;
+            }
+
+            .brand-heading {
+                font-size: 26px;
+            }
+
+            .brand-description,
+            .brand-features,
+            .brand-footer {
+                display: none;
+            }
+
+            .form-section {
+                padding: 38px 30px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .form-section {
+                padding: 30px 22px;
+            }
+
+            .brand-section {
+                padding: 24px 22px;
+            }
+
+            .form-heading {
+                font-size: 24px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="register-container">
+<div class="register-wrapper">
 
-    <div class="logo">📚</div>
+    <!-- LEFT BRANDING SECTION -->
 
-    <h2>Student Registration</h2>
-    <p class="subtitle">Create your library account</p>
+    <section class="brand-section">
 
-    {% if messages %}
-        <div class="messages">
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
+        <div class="brand-content">
+
+            <div class="brand-logo">
+                <div class="logo-icon">📚</div>
+
+                <div class="brand-name">
+                    MY LIBRARY
+                    <span>MANAGEMENT SYSTEM</span>
+                </div>
+            </div>
+
+            <h1 class="brand-heading">
+                Start Your
+                <span>Reading Journey.</span>
+            </h1>
+
+            <p class="brand-description">
+                Create your student account and become part of your
+                digital library community. Explore books and manage
+                your reading records easily.
+            </p>
+
+            <div class="brand-features">
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Easy Student Registration
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Access Available Books
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Track Your Issued Books
+                </div>
+
+            </div>
+
         </div>
-    {% endif %}
 
-    <form method="POST">
-        {% csrf_token %}
+        <div class="brand-footer">
+            © 2026 My Library Management System. All rights reserved.
+        </div>
 
-        <label for="student_id">Student ID</label>
-        <input
-            type="text"
-            name="student_id"
-            id="student_id"
-            placeholder="Enter your Student ID"
-            required
-        >
+    </section>
 
-        {% if form.errors %}
-            <div class="errors">
-                {{ form.errors }}
+
+    <!-- REGISTRATION FORM SECTION -->
+
+    <section class="form-section">
+
+        <p class="welcome-label">STUDENT ACCOUNT</p>
+
+        <h2 class="form-heading">Create Account</h2>
+
+        <p class="form-subtitle">
+            Register with your student information to access the library.
+        </p>
+
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
             </div>
         {% endif %}
 
-        {% for field in form %}
-            <label for="{{ field.id_for_label }}">
-                {{ field.label }}
-            </label>
 
-            {{ field }}
+        <form method="POST">
+            {% csrf_token %}
 
-            {% if field.help_text %}
-                <p class="help">{{ field.help_text }}</p>
+
+            {% if form.errors %}
+                <div class="error-summary">
+                    <strong>Registration Error</strong>
+                    <p>Please check the information entered below.</p>
+                </div>
             {% endif %}
 
-            {% for error in field.errors %}
-                <p class="errors">{{ error }}</p>
+
+            <!-- STUDENT ID -->
+
+            <div class="form-group">
+
+                <label for="student_id">Student ID</label>
+
+                <input
+                    type="text"
+                    name="student_id"
+                    id="student_id"
+                    class="form-control"
+                    placeholder="Enter your Student ID"
+                    value="{{ request.POST.student_id|default:'' }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DJANGO REGISTRATION FIELDS -->
+
+            {% for field in form %}
+
+                <div class="django-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <p class="help">{{ field.help_text|safe }}</p>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="errors">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
             {% endfor %}
-        {% endfor %}
 
-        <button type="submit">Create Account</button>
-    </form>
 
-    <div class="login">
-        Already have an account?
-        <a href="{% url 'login' %}">Login Now</a>
-    </div>
+            <button type="submit" class="register-button">
+                Create Student Account →
+            </button>
+
+        </form>
+
+
+        <div class="login-section">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign In</a>
+        </div>
+
+        <div class="security-note">
+            🔒 Your registration information is protected.
+        </div>
+
+    </section>
 
 </div>
 

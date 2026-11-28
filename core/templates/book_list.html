@@ -4,9 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Books | My Library</title>
+    <title>Books | My Library Management System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --navy: #14243a;
+            --navy-light: #1d3553;
+            --teal: #14b8a6;
+            --teal-dark: #0d9488;
+            --background: #f3f6fa;
+            --white: #ffffff;
+            --text: #243247;
+            --muted: #8491a5;
+            --border: #e8edf3;
+            --blue: #3b82f6;
+            --red: #ef4444;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -14,171 +30,742 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7f6;
-            color: #333;
-        }
-
-        header {
-            background: #176b45;
-            color: white;
-            padding: 22px 35px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-
-        h2 {
-            color: #176b45;
+            font-family: 'Inter', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
         }
 
         a {
             text-decoration: none;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 10px 16px;
-            border-radius: 6px;
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 255px;
+            background: var(--navy);
             color: white;
-            background: #176b45;
-            margin: 3px;
+            padding: 28px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
         }
 
-        .edit {
-            background: #2878c8;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 30px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
         }
 
-        .delete {
-            background: #dc3545;
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--teal);
+            border-radius: 12px;
+            font-size: 23px;
         }
 
-        .search {
+        .brand h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #aab8ca;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            color: #8393a9;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 30px 12px 13px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            color: #c1ccda;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            transition: .2s;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .menu a.active {
+            background: rgba(20,184,166,.17);
+            color: #5eead4;
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-footer {
+            margin-top: 35px;
+            padding: 17px 12px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            color: #8fa0b6;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* Main */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 30px 36px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             background: white;
-            padding: 18px;
-            border-radius: 10px;
-            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 30px;
+            color: #526176;
+            font-size: 11px;
+            font-weight: 700;
         }
 
-        .search input {
-            padding: 11px;
-            width: 70%;
-            max-width: 400px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        /* Page heading */
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 23px;
+        }
+
+        .page-heading h2 {
+            font-size: 21px;
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--teal);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .add-btn:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Statistics */
+
+        .stats-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 12px rgba(20,36,58,.025);
+        }
+
+        .stats-icon {
+            width: 49px;
+            height: 49px;
+            background: #e7f8f5;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .stats-card p {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+        }
+
+        .stats-card h3 {
+            font-size: 23px;
+            margin-top: 5px;
+            color: var(--navy);
+        }
+
+        /* Content Card */
+
+        .content-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(20,36,58,.03);
+        }
+
+        .card-header {
+            padding: 21px 23px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-header h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .card-header p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* Search */
+
+        .search-form {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            width: 270px;
+            max-width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .search-form input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(20,184,166,.1);
+        }
+
+        .search-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .search-btn:hover {
+            background: var(--navy-light);
+        }
+
+        .clear-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 13px;
+            border-radius: 8px;
+            background: #f0f2f5;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            background: white;
+            min-width: 760px;
         }
 
-        th, td {
-            padding: 14px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
+        thead {
+            background: #f7f9fc;
         }
 
         th {
-            background: #176b45;
+            text-align: left;
+            padding: 15px 20px;
+            font-size: 10px;
+            color: #738197;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 16px 20px;
+            font-size: 12px;
+            color: #536176;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fbfc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .book-name {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .isbn {
+            font-family: monospace;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .quantity {
+            display: inline-block;
+            min-width: 32px;
+            text-align: center;
+            background: #e8f7f5;
+            color: #0d9488;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .edit-btn {
+            background: #eaf2ff;
+            color: #2563eb;
+        }
+
+        .edit-btn:hover {
+            background: #2563eb;
             color: white;
         }
 
-        .table-box {
-            overflow-x: auto;
-            border-radius: 10px;
+        .delete-btn {
+            background: #fff0f0;
+            color: #dc2626;
         }
 
-        .back {
+        .delete-btn:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+
+        .back-link {
             display: inline-block;
-            margin-top: 25px;
-            color: #176b45;
-            font-weight: bold;
+            margin-top: 23px;
+            color: var(--teal-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 38px;
+            padding: 18px 0;
+            border-top: 1px solid var(--border);
+            color: #94a0b1;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 215px;
+            }
+
+            .main {
+                margin-left: 215px;
+                width: calc(100% - 215px);
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                padding: 17px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+            }
+
+            .menu-title {
+                margin-top: 18px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px;
+            }
+
+            .menu a {
+                font-size: 11px;
+                padding: 10px 8px;
+                gap: 7px;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 22px 14px;
+            }
+
+            .topbar h1 {
+                font-size: 20px;
+            }
+
+            .page-heading h2 {
+                font-size: 18px;
+            }
+
+            .card-header {
+                align-items: flex-start;
+            }
+
+            .search-form {
+                width: 100%;
+            }
+
+            .search-form input {
+                width: 100%;
+                flex: 1;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <h1>📚 My Library</h1>
-    <p>Library Book Management System</p>
-</header>
+<div class="layout">
 
-<div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-    <div class="top">
-        <h2>📖 Library Book List</h2>
-        <a href="{% url 'add_book' %}" class="btn">
-            ➕ Add New Book
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div>
+                <h2>My Library</h2>
+                <p>MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="menu">
+            <a href="{% url 'home' %}">
+                <span class="menu-icon">🏠</span> Dashboard
+            </a>
+
+            <a href="{% url 'book_list' %}" class="active">
+                <span class="menu-icon">📖</span> Books
+            </a>
+
+            <a href="{% url 'add_book' %}">
+                <span class="menu-icon">➕</span> Add Book
+            </a>
+
+            <a href="{% url 'student_list' %}">
+                <span class="menu-icon">👨‍🎓</span> Students
+            </a>
+
+            <a href="{% url 'add_student' %}">
+                <span class="menu-icon">➕</span> Add Student
+            </a>
+
+            <a href="{% url 'issue_book' %}">
+                <span class="menu-icon">📤</span> Issue Books
+            </a>
+
+            <a href="{% url 'issue_list' %}">
+                <span class="menu-icon">📥</span> Issue / Return
+            </a>
+
+            <a href="{% url 'fine_report' %}">
+                <span class="menu-icon">💰</span> Fine Report
+            </a>
+
+            <a href="{% url 'fine_payment' %}">
+                <span class="menu-icon">💳</span> Fine Payment
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>📘 Library Workspace</strong><br>
+            Manage your books, students and daily library activities.
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Book Management</h1>
+                <p>Manage, search and organize your library collection.</p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
+
+        <div class="page-heading">
+            <div>
+                <h2>📖 Library Book List</h2>
+                <p>View and manage all books available in your library.</p>
+            </div>
+
+            <a href="{% url 'add_book' %}" class="add-btn">
+                ➕ Add New Book
+            </a>
+        </div>
+
+        <!-- Book Statistics -->
+        <div class="stats-card">
+            <div class="stats-icon">📚</div>
+            <div>
+                <p>TOTAL BOOK RECORDS</p>
+                <h3>{{ books|length }}</h3>
+            </div>
+        </div>
+
+        <!-- Book Table -->
+        <section class="content-card">
+
+            <div class="card-header">
+                <div>
+                    <h3>All Library Books</h3>
+                    <p>Search by book title or author name.</p>
+                </div>
+
+                <!-- FIXED SEARCH FORM -->
+                <form method="GET" action="{% url 'book_list' %}" class="search-form">
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="🔍 Search books or authors..."
+                        value="{{ query }}"
+                    >
+
+                    <button type="submit" class="search-btn">
+                        Search
+                    </button>
+
+                    <a href="{% url 'book_list' %}" class="clear-btn">
+                        Clear
+                    </a>
+                </form>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Name</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Quantity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for book in books %}
+                        <tr>
+                            <td>
+                                <span class="book-name">
+                                    {{ book.title }}
+                                </span>
+                            </td>
+
+                            <td>{{ book.author }}</td>
+
+                            <td>
+                                <span class="isbn">{{ book.isbn }}</span>
+                            </td>
+
+                            <td>
+                                <span class="quantity">
+                                    {{ book.quantity }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="actions">
+                                    <a
+                                        href="{% url 'edit_book' book.id %}"
+                                        class="action-btn edit-btn"
+                                    >
+                                        ✏️ Edit
+                                    </a>
+
+                                    <a
+                                        href="{% url 'delete_book' book.id %}"
+                                        class="action-btn delete-btn"
+                                    >
+                                        🗑 Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty">
+                                    <div class="empty-icon">📚</div>
+                                    <strong>No books found</strong>
+                                    <p style="margin-top:7px;">
+                                        Try another search or add a new book.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to Dashboard
         </a>
-    </div>
 
-    <form method="GET" class="search">
-        <input
-            type="text"
-            name="q"
-            placeholder="Search by book name or author"
-            value="{{ request.GET.q }}"
-        >
-        <button type="submit" class="btn">🔍 Search</button>
-        <a href="{% url 'book_list' %}" class="btn" style="background:#777;">
-            Clear
-        </a>
-    </form>
+        <footer class="footer">
+            © 2026 My Library Management System. All rights reserved.
+        </footer>
 
-    <div class="table-box">
-        <table>
-            <thead>
-                <tr>
-                    <th>Book Name</th>
-                    <th>Author</th>
-                    <th>ISBN</th>
-                    <th>Quantity</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for book in books %}
-                <tr>
-                    <td><strong>{{ book.title }}</strong></td>
-                    <td>{{ book.author }}</td>
-                    <td>{{ book.isbn }}</td>
-                    <td>{{ book.quantity }}</td>
-                    <td>
-                        <a href="{% url 'edit_book' book.id %}"
-                           class="btn edit">Edit</a>
-
-                        <a href="{% url 'delete_book' book.id %}"
-                           class="btn delete">Delete</a>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="5">No books found.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-
-    <a href="{% url 'home' %}" class="back">
-        ← Back to Dashboard
-    </a>
+    </main>
 
 </div>
 
