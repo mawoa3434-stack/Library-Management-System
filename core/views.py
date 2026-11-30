@@ -1,4 +1,3 @@
-
 from datetime import timedelta
 
 from django.contrib import messages
@@ -17,6 +16,34 @@ from .models import Book, Student, Issue
 
 def is_admin(user):
     return user.is_authenticated and user.is_staff
+
+
+
+
+# =====================================
+# PUBLIC HOME PAGE
+# =====================================
+
+def public_home(request):
+    query = request.GET.get('search', '').strip()
+
+    books = Book.objects.all().order_by('title')
+
+    if query:
+        books = books.filter(
+            title__icontains=query
+        ) | books.filter(
+            author__icontains=query
+        )
+
+    context = {
+        'books': books[:12],
+        'query': query,
+        'total_books': Book.objects.count(),
+        'available_books': Book.objects.filter(quantity__gt=0).count(),
+    }
+
+    return render(request, 'public_home.html', context)
 
 
 # =====================================
@@ -474,7 +501,7 @@ class CustomLoginView(LoginView):
     def get_success_url(self):
 
         if self.request.user.is_superuser or self.request.user.is_staff:
-            return '/'
+            return '/admin-dashboard/'
 
         return '/user-dashboard/'
 

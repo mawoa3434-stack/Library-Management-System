@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Library | Digital Library</title>
+<style>
+:root{--navy:#101b35;--navy2:#172747;--teal:#159b91;--ink:#172033;--muted:#64748b;--line:#e7edf3;--bg:#f5f8fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{text-decoration:none}
+.topbar{background:var(--navy);color:white}.nav{max-width:1160px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{color:white;font-size:20px;font-weight:800}.brand span{color:#5bd1c5}.navlinks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.navlinks a{color:#e7eef8;font-size:14px;font-weight:600;padding:10px 14px;border-radius:9px}.navlinks a.login{background:var(--teal);color:white}
+.hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:72px 24px 82px}.hero-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.eyebrow{color:#7de0d5;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:16px 0;max-width:680px}
+.hero p{color:#d3deec;font-size:17px;line-height:1.75;max-width:650px;margin:0 0 26px}.primary{display:inline-block;background:var(--teal);color:white;padding:13px 20px;border-radius:10px;font-weight:700}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:28px;border-radius:20px}.hero-card .big{font-size:46px;font-weight:800;color:#7de0d5}
+.hero-card p{font-size:14px;margin:4px 0 20px}.hero-card p:last-child{margin-bottom:0}
+main{max-width:1160px;margin:-28px auto 0;padding:0 24px 60px;position:relative}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:38px}
+.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 8px 24px rgba(16,27,53,.05)}.stat strong{display:block;font-size:27px;color:var(--navy)}.stat span{color:var(--muted);font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:28px 0 18px;flex-wrap:wrap}h2{margin:0;font-size:25px;color:var(--navy)}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.search{display:flex;gap:8px;width:min(100%,390px)}.search input{flex:1;min-width:0;border:1px solid #d8e1eb;border-radius:10px;padding:12px 14px;font-size:14px;outline-color:var(--teal)}
+.search button{border:0;border-radius:10px;padding:0 17px;color:white;background:var(--navy);font-weight:700;cursor:pointer}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.book{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:150px}
+.book .tag{display:inline-block;background:#e8f7f5;color:#087c73;font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;margin-bottom:13px}
+.book h3{margin:0 0 8px;font-size:17px;color:var(--navy)}.book p{margin:0 0 13px;color:var(--muted);font-size:13px}.availability{font-size:12px;font-weight:700;color:#138477}
+.empty{grid-column:1/-1;background:white;padding:28px;border-radius:14px;color:var(--muted);text-align:center;border:1px solid var(--line)}
+footer{background:var(--navy);color:#cbd5e1;padding:24px;text-align:center;font-size:13px}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.hero{padding:52px 0 70px}.books{grid-template-columns:repeat(2,1fr)}.nav{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.books,.stats{grid-template-columns:1fr}main{padding-left:16px;padding-right:16px}.nav{padding:16px}.hero-inner{padding:0 16px}.section-head{align-items:stretch}.search{width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav">
+<a class="brand" href="{% url 'public_home' %}">📚 MY <span>LIBRARY</span></a>
+<div class="navlinks">
+<a href="#books">Browse Books</a><a href="{% url 'register' %}">Student Registration</a>
+{% if user.is_authenticated %}
+    {% if user.is_staff %}<a class="login" href="{% url 'home' %}">Admin Dashboard</a>
+    {% else %}<a class="login" href="{% url 'user_dashboard' %}">My Dashboard</a>{% endif %}
+{% else %}<a class="login" href="{% url 'login' %}">Login</a>{% endif %}
+</div></nav></header>
+<section class="hero"><div class="hero-inner">
+<div><div class="eyebrow">Read • Learn • Grow</div><h1>Welcome to Your Digital Library</h1>
+<p>Explore our book collection, discover your next great read, and access library services in one simple place.</p>
+<a class="primary" href="#books">Explore Books&nbsp; →</a></div>
+<div class="hero-card"><div class="big">📖</div><h2 style="color:white;margin:8px 0 10px;">Knowledge for Everyone</h2>
+<p>Browse the available collection without signing in. Students can log in to view their personal library records.</p></div>
+</div></section>
+<main>
+<section class="stats"><div class="stat"><strong>{{ total_books }}</strong><span>Total books in the library</span></div>
+<div class="stat"><strong>{{ available_books }}</strong><span>Book titles currently available</span></div></section>
+<section id="books"><div class="section-head"><div><h2>Explore Our Books</h2><p>Search by book title or author name.</p></div>
+<form class="search" method="get" action="{% url 'public_home' %}">
+<input type="search" name="search" value="{{ query }}" placeholder="Search books or authors..." aria-label="Search books or authors"><button type="submit">Search</button>
+</form></div>
+<div class="books">{% for book in books %}<article class="book"><span class="tag">BOOK</span><h3>{{ book.title }}</h3><p>By {{ book.author }}</p>
+{% if book.quantity > 0 %}<span class="availability">● Available</span>{% else %}<span class="availability" style="color:#b45309;">● Currently unavailable</span>{% endif %}
+</article>{% empty %}<div class="empty">No books found. Try another title or author.</div>{% endfor %}</div>
+</section></main>
+<footer>© {% now "Y" %} My Library Management System. All rights reserved.</footer>
+</body></html>
