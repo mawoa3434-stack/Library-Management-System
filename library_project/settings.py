@@ -57,7 +57,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # Existing app
     'core',
+
+    # New multi-institution app
+    'institutions',
 ]
 
 
@@ -199,13 +203,14 @@ if RENDER_EXTERNAL_HOSTNAME:
     )
 
 
+
 # ==========================================
 # PRODUCTION SECURITY
 # ==========================================
 
 SECURE_PROXY_SSL_HEADER = (
     "HTTP_X_FORWARDED_PROTO",
-    "https"
+    "https",
 )
 
 SECURE_SSL_REDIRECT = not DEBUG
@@ -216,12 +221,12 @@ CSRF_COOKIE_SECURE = not DEBUG
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
-X_FRAME_OPTIONS = 'DENY'
+X_FRAME_OPTIONS = "DENY"
 
 if not DEBUG:
     SECURE_HSTS_SECONDS = 31536000
-    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False
 
 # ==========================================
 # EMAIL CONFIGURATION

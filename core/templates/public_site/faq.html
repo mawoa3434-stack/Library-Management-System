@@ -1,0 +1,34 @@
+
+{% extends "public_site/base.html" %}
+{% block title %}FAQ | {{ institution.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Help and information</span>
+        <h1>Frequently Asked <span class="gold-text">Questions.</span></h1>
+        <p>Some useful information about using our digital library.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="content-panel">
+            <h3>How can I search for books?</h3>
+            <p>Open the Browse Books page and search using a book title, author name or ISBN.</p>
+
+            <h3>How can I check book availability?</h3>
+            <p>Open a book's Details page to see its current available copy count.</p>
+
+            <h3>How can students access their library account?</h3>
+            <p>Students can use the Student Login link to access their existing account.</p>
+
+            <h3>How can I register as a student?</h3>
+            <p>Student registration requires a valid student profile and the Institution Code provided by the institution.</p>
+
+            <h3>How can I contact the library?</h3>
+            <p>Visit the Contact page to view the available email, phone number and address.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

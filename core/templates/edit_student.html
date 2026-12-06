@@ -1,628 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Edit Student | My Library</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Edit Student | My Library Management System</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --navy:#101b35; --teal:#0d9488; --teal-dark:#0f766e;
+            --bg:#f4f7fb; --text:#1e293b; --muted:#64748b;
+            --border:#e2e8f0; --red:#dc2626;
         }
-
-        body {
-            font-family: 'Inter', Arial, sans-serif;
-            background: #f3f6fb;
-            color: #172b46;
-            min-height: 100vh;
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:Inter,sans-serif; background:var(--bg); color:var(--text); }
+        .layout { display:flex; min-height:100vh; }
+        .sidebar { width:250px; flex-shrink:0; background:var(--navy); color:white; padding:26px 16px; }
+        .brand { font-size:19px; font-weight:800; line-height:1.5; padding:0 12px 30px; }
+        .brand span { color:#5eead4; }
+        .nav-label { color:#94a3b8; font-size:11px; font-weight:700; letter-spacing:1.2px; padding:0 12px; margin:18px 0 10px; }
+        .nav-link { display:block; padding:12px; margin:4px 0; color:#cbd5e1; text-decoration:none; border-radius:9px; font-size:13px; }
+        .nav-link:hover,.nav-link.active { color:white; background:#1b2b4b; }
+        .nav-link.active { border-left:3px solid #5eead4; padding-left:9px; }
+        .main { flex:1; min-width:0; }
+        .topbar { background:white; padding:20px 32px; border-bottom:1px solid var(--border); }
+        .topbar h1 { margin:0; color:var(--navy); font-size:20px; }
+        .topbar small { color:var(--muted); font-size:12px; }
+        .content { max-width:900px; padding:30px 32px; margin:auto; }
+        .banner { background:linear-gradient(115deg,#142544,#0f766e); color:white; border-radius:15px; padding:25px 28px; margin-bottom:22px; }
+        .banner h2 { margin:0 0 8px; font-size:21px; }
+        .banner p { margin:0; color:#d1fae5; font-size:12px; line-height:1.6; }
+        .panel { background:white; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+        .panel-head { padding:21px 24px; border-bottom:1px solid var(--border); }
+        .panel-head h3 { margin:0; color:var(--navy); font-size:16px; }
+        .panel-head p { margin:6px 0 0; color:var(--muted); font-size:11px; }
+        .form-body { padding:24px; }
+        .field { margin-bottom:18px; }
+        .field label { display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+        .field input,.field select,.field textarea {
+            width:100%; padding:12px 13px; border:1px solid var(--border);
+            border-radius:8px; font-family:inherit; font-size:12px; color:var(--text);
+            outline:none; background:white;
         }
-
-        .sidebar {
-            width: 280px;
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            background: #14263e;
-            padding: 28px 20px;
-            overflow-y: auto;
-            z-index: 100;
+        .field input:focus,.field select:focus,.field textarea:focus {
+            border-color:var(--teal); box-shadow:0 0 0 3px rgba(13,148,136,.1);
         }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 5px 8px 32px;
-            border-bottom: 1px solid #ffffff18;
-            margin-bottom: 28px;
-        }
-
-        .brand-icon {
-            font-size: 35px;
-        }
-
-        .brand h2 {
-            color: white;
-            font-size: 21px;
-            font-weight: 800;
-        }
-
-        .brand p {
-            color: #aab8ca;
-            font-size: 10px;
-            letter-spacing: 2px;
-            margin-top: 4px;
-            font-weight: 700;
-        }
-
-        .menu-title {
-            color: #8fa1b8;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            padding: 0 12px;
-            margin-bottom: 14px;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            padding: 16px 15px;
-            margin-bottom: 7px;
-            color: #dce5f0;
-            text-decoration: none;
-            border-radius: 11px;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-
-        .nav-link:hover {
-            background: #ffffff12;
-            color: white;
-        }
-
-        .nav-link.active {
-            background: #10998e;
-            color: white;
-        }
-
-        .nav-icon {
-            font-size: 19px;
-            width: 23px;
-            text-align: center;
-        }
-
-        .main-content {
-            margin-left: 280px;
-            padding: 35px 45px;
-            min-height: 100vh;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            gap: 15px;
-        }
-
-        .topbar h1 {
-            font-size: 25px;
-            font-weight: 800;
-            color: #172b46;
-        }
-
-        .topbar p {
-            color: #8291a6;
-            font-size: 13px;
-            margin-top: 7px;
-        }
-
-        .status {
-            background: #e5f8f2;
-            color: #11956e;
-            padding: 10px 16px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .breadcrumb {
-            color: #8a98aa;
-            font-size: 13px;
-            margin-bottom: 22px;
-        }
-
-        .breadcrumb strong {
-            color: #10998e;
-        }
-
-        .welcome-banner {
-            background: linear-gradient(120deg, #172b46, #25476b);
-            padding: 28px 32px;
-            border-radius: 17px;
-            color: white;
-            margin-bottom: 28px;
-        }
-
-        .welcome-banner h2 {
-            font-size: 23px;
-            margin-bottom: 9px;
-        }
-
-        .welcome-banner p {
-            color: #d1ddeb;
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .form-card {
-            background: white;
-            border-radius: 17px;
-            padding: 38px;
-            border: 1px solid #e7edf5;
-            box-shadow: 0 8px 30px #172b4609;
-            max-width: 1000px;
-        }
-
-        .card-heading {
-            display: flex;
-            align-items: center;
-            gap: 17px;
-            padding-bottom: 27px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #e7edf5;
-        }
-
-        .heading-icon {
-            width: 62px;
-            height: 62px;
-            background: #e5f7f5;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 29px;
-            flex-shrink: 0;
-        }
-
-        .card-heading h2 {
-            font-size: 22px;
-            color: #172b46;
-            margin-bottom: 7px;
-        }
-
-        .card-heading p {
-            color: #8291a6;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px 28px;
-        }
-
-        .form-group {
-            min-width: 0;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 700;
-            color: #29415f;
-            margin-bottom: 11px;
-        }
-
-        .required {
-            color: #e05252;
-        }
-
-        .input-wrapper {
-            position: relative;
-        }
-
-        .input-icon {
-            position: absolute;
-            left: 17px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 18px;
-            pointer-events: none;
-        }
-
-        input {
-            width: 100%;
-            padding: 18px 17px 18px 53px;
-            border: 1px solid #dce5f0;
-            border-radius: 12px;
-            background: #fbfcfe;
-            color: #172b46;
-            font-family: inherit;
-            font-size: 15px;
-            outline: none;
-            transition: 0.2s;
-        }
-
-        input:focus {
-            border-color: #10998e;
-            background: white;
-            box-shadow: 0 0 0 4px #10998e16;
-        }
-
-        input::placeholder {
-            color: #aab5c3;
-        }
-
-        .button-area {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            padding-top: 28px;
-            margin-top: 30px;
-            border-top: 1px solid #e7edf5;
-        }
-
-        .button {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 9px;
-            padding: 15px 23px;
-            border: none;
-            border-radius: 11px;
-            text-decoration: none;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .update-button {
-            flex: 1;
-            background: #10998e;
-            color: white;
-        }
-
-        .update-button:hover {
-            background: #087f76;
-            transform: translateY(-2px);
-        }
-
-        .cancel-button {
-            background: white;
-            color: #52647b;
-            border: 1px solid #dce5f0;
-        }
-
-        .cancel-button:hover {
-            background: #f3f6fb;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 25px;
-            color: #10998e;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .back-link:hover {
-            color: #087f76;
-        }
-
-        .footer {
-            text-align: center;
-            color: #96a3b4;
-            font-size: 12px;
-            margin-top: 45px;
-            padding-bottom: 15px;
-        }
-
-        @media (max-width: 1000px) {
-            .sidebar {
-                width: 235px;
-            }
-
-            .main-content {
-                margin-left: 235px;
-                padding: 28px;
-            }
-        }
-
-        @media (max-width: 700px) {
-            .sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                padding: 18px;
-            }
-
-            .brand {
-                padding-bottom: 18px;
-                margin-bottom: 18px;
-            }
-
-            .menu-title {
-                margin-bottom: 10px;
-            }
-
-            .nav-link {
-                display: inline-flex;
-                padding: 11px 13px;
-                margin: 3px;
-                font-size: 12px;
-            }
-
-            .main-content {
-                margin-left: 0;
-                padding: 22px 16px;
-            }
-
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .topbar h1 {
-                font-size: 21px;
-            }
-
-            .welcome-banner {
-                padding: 23px;
-            }
-
-            .form-card {
-                padding: 23px 18px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 22px;
-            }
-
-            .form-group.full-width {
-                grid-column: auto;
-            }
-
-            .card-heading h2 {
-                font-size: 19px;
-            }
-
-            .button-area {
-                flex-direction: column;
-            }
-
-            .button {
-                width: 100%;
-            }
+        .error { color:var(--red); font-size:11px; margin-top:6px; }
+        .errorlist { color:var(--red); font-size:11px; padding-left:18px; margin:6px 0; }
+        .non-field-errors { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:12px; border-radius:8px; margin-bottom:18px; font-size:12px; }
+        .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+        .btn { border:0; border-radius:8px; padding:11px 17px; font-family:inherit; font-size:12px; font-weight:700; text-decoration:none; cursor:pointer; }
+        .btn-primary { background:var(--teal); color:white; }
+        .btn-primary:hover { background:var(--teal-dark); }
+        .btn-light { background:#f1f5f9; color:var(--navy); }
+        .messages { margin-bottom:18px; }
+        .message { padding:12px 15px; border-radius:8px; margin-bottom:8px; font-size:12px; background:#e0f2fe; color:#075985; }
+        .message.error { background:#fee2e2; color:#991b1b; }
+        .message.success { background:#dcfce7; color:#166534; }
+        @media(max-width:700px) {
+            .layout { display:block; }
+            .sidebar { width:100%; padding:15px; }
+            .brand { padding-bottom:12px; }
+            .nav-label { display:none; }
+            .sidebar nav { display:flex; overflow-x:auto; gap:5px; }
+            .nav-link { white-space:nowrap; padding:9px; }
+            .nav-link.active { border-left:0; padding-left:9px; }
+            .content { padding:16px 12px; }
+            .topbar { padding:15px; }
+            .form-body { padding:18px; }
         }
     </style>
 </head>
-
 <body>
-
+<div class="layout">
     <aside class="sidebar">
-
-        <div class="brand">
-            <span class="brand-icon">📚</span>
-            <div>
-                <h2>My Library</h2>
-                <p>MANAGEMENT SYSTEM</p>
-            </div>
-        </div>
-
-        <div class="menu-title">MAIN MENU</div>
-
+        <div class="brand">MY <span>LIBRARY</span><br>MANAGEMENT</div>
+        <div class="nav-label">MAIN MENU</div>
         <nav>
-            <a href="{% url 'home' %}" class="nav-link">
-                <span class="nav-icon">🏠</span>
-                Dashboard
-            </a>
-
-            <a href="{% url 'book_list' %}" class="nav-link">
-                <span class="nav-icon">📖</span>
-                Books
-            </a>
-
-            <a href="{% url 'add_book' %}" class="nav-link">
-                <span class="nav-icon">➕</span>
-                Add Book
-            </a>
-
-            <a href="{% url 'student_list' %}" class="nav-link active">
-                <span class="nav-icon">👨‍🎓</span>
-                Students
-            </a>
-
-            <a href="{% url 'add_student' %}" class="nav-link">
-                <span class="nav-icon">➕</span>
-                Add Student
-            </a>
-
-            <a href="{% url 'issue_book' %}" class="nav-link">
-                <span class="nav-icon">📤</span>
-                Issue Books
-            </a>
-
-            <a href="{% url 'issue_list' %}" class="nav-link">
-                <span class="nav-icon">📥</span>
-                Issue / Return
-            </a>
-
-            <a href="{% url 'fine_report' %}" class="nav-link">
-                <span class="nav-icon">💰</span>
-                Fine Report
-            </a>
-
-            <a href="{% url 'fine_payment' %}" class="nav-link">
-                <span class="nav-icon">💳</span>
-                Fine Payment
-            </a>
+            <a class="nav-link" href="{% url 'home' %}">Dashboard</a>
+            <a class="nav-link" href="{% url 'book_list' %}">Books</a>
+            <a class="nav-link" href="{% url 'add_book' %}">Add Book</a>
+            <a class="nav-link active" href="{% url 'student_list' %}">Students</a>
+            <a class="nav-link" href="{% url 'add_student' %}">Add Student</a>
+            <a class="nav-link" href="{% url 'issue_book' %}">Issue Books</a>
+            <a class="nav-link" href="{% url 'issue_list' %}">Issue / Return</a>
+            <a class="nav-link" href="{% url 'fine_report' %}">Fine Report</a>
+            <a class="nav-link" href="{% url 'fine_payment' %}">Fine Payment</a>
         </nav>
-
     </aside>
 
-    <main class="main-content">
+    <main class="main">
+        <header class="topbar">
+            <h1>Edit Student</h1>
+            <small>Update student information securely</small>
+        </header>
 
-        <div class="topbar">
-            <div>
-                <h1>Edit Student Information</h1>
-                <p>Manage your students and update their records.</p>
+        <div class="content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
             </div>
+            {% endif %}
 
-            <div class="status">● SYSTEM ONLINE</div>
+            <section class="banner">
+                <h2>Update Student Profile</h2>
+                <p>Changes will apply only to this institution's student record.</p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h3>{{ student.name }}</h3>
+                    <p>Student ID: {{ student.student_id }}</p>
+                </div>
+
+                <form method="post" class="form-body" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="non-field-errors">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    {% for field in form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                        <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a href="{% url 'student_detail' student.id %}" class="btn btn-light">Cancel</a>
+                    </div>
+                </form>
+            </section>
         </div>
-
-        <div class="breadcrumb">
-            Library Workspace / <strong>Edit Student</strong>
-        </div>
-
-        <section class="welcome-banner">
-            <h2>✏️ Update Student Information</h2>
-            <p>
-                Review the existing student information, make the necessary
-                changes and save the updated record.
-            </p>
-        </section>
-
-        <section class="form-card">
-
-            <div class="card-heading">
-                <div class="heading-icon">👨‍🎓</div>
-
-                <div>
-                    <h2>Student Information</h2>
-                    <p>Update the student details below.</p>
-                </div>
-            </div>
-
-            <form method="POST">
-
-                {% csrf_token %}
-
-                <div class="form-grid">
-
-                    <div class="form-group full-width">
-                        <label for="name">
-                            👤 Student Name <span class="required">*</span>
-                        </label>
-
-                        <div class="input-wrapper">
-                            <span class="input-icon">👤</span>
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                value="{{ student.name }}"
-                                placeholder="Enter student name"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="student_id">
-                            🆔 Student ID <span class="required">*</span>
-                        </label>
-
-                        <div class="input-wrapper">
-                            <span class="input-icon">🆔</span>
-                            <input
-                                type="text"
-                                id="student_id"
-                                name="student_id"
-                                value="{{ student.student_id }}"
-                                placeholder="Enter student ID"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="department">
-                            🏫 Department <span class="required">*</span>
-                        </label>
-
-                        <div class="input-wrapper">
-                            <span class="input-icon">🏫</span>
-                            <input
-                                type="text"
-                                id="department"
-                                name="department"
-                                value="{{ student.department }}"
-                                placeholder="Enter department"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="phone">
-                            📞 Phone Number <span class="required">*</span>
-                        </label>
-
-                        <div class="input-wrapper">
-                            <span class="input-icon">📞</span>
-                            <input
-                                type="text"
-                                id="phone"
-                                name="phone"
-                                value="{{ student.phone }}"
-                                placeholder="Enter phone number"
-                                required
-                            >
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="button-area">
-
-                    <button type="submit" class="button update-button">
-                        💾 Update Student
-                    </button>
-
-                    <a href="{% url 'student_list' %}"
-                       class="button cancel-button">
-                        ✖ Cancel
-                    </a>
-
-                </div>
-
-            </form>
-
-        </section>
-
-        <a href="{% url 'home' %}" class="back-link">
-            ← Back to Dashboard
-        </a>
-
-        <footer class="footer">
-            © 2026 My Library Management System. All rights reserved.
-        </footer>
-
     </main>
-
+</div>
 </body>
 </html>

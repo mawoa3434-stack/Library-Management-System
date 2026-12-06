@@ -1,62 +1,1524 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Library | Digital Library</title>
-<style>
-:root{--navy:#101b35;--navy2:#172747;--teal:#159b91;--ink:#172033;--muted:#64748b;--line:#e7edf3;--bg:#f5f8fb}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{text-decoration:none}
-.topbar{background:var(--navy);color:white}.nav{max-width:1160px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{color:white;font-size:20px;font-weight:800}.brand span{color:#5bd1c5}.navlinks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.navlinks a{color:#e7eef8;font-size:14px;font-weight:600;padding:10px 14px;border-radius:9px}.navlinks a.login{background:var(--teal);color:white}
-.hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:72px 24px 82px}.hero-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
-.eyebrow{color:#7de0d5;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:16px 0;max-width:680px}
-.hero p{color:#d3deec;font-size:17px;line-height:1.75;max-width:650px;margin:0 0 26px}.primary{display:inline-block;background:var(--teal);color:white;padding:13px 20px;border-radius:10px;font-weight:700}
-.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:28px;border-radius:20px}.hero-card .big{font-size:46px;font-weight:800;color:#7de0d5}
-.hero-card p{font-size:14px;margin:4px 0 20px}.hero-card p:last-child{margin-bottom:0}
-main{max-width:1160px;margin:-28px auto 0;padding:0 24px 60px;position:relative}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:38px}
-.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 8px 24px rgba(16,27,53,.05)}.stat strong{display:block;font-size:27px;color:var(--navy)}.stat span{color:var(--muted);font-size:13px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:28px 0 18px;flex-wrap:wrap}h2{margin:0;font-size:25px;color:var(--navy)}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.search{display:flex;gap:8px;width:min(100%,390px)}.search input{flex:1;min-width:0;border:1px solid #d8e1eb;border-radius:10px;padding:12px 14px;font-size:14px;outline-color:var(--teal)}
-.search button{border:0;border-radius:10px;padding:0 17px;color:white;background:var(--navy);font-weight:700;cursor:pointer}
-.books{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.book{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-height:150px}
-.book .tag{display:inline-block;background:#e8f7f5;color:#087c73;font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;margin-bottom:13px}
-.book h3{margin:0 0 8px;font-size:17px;color:var(--navy)}.book p{margin:0 0 13px;color:var(--muted);font-size:13px}.availability{font-size:12px;font-weight:700;color:#138477}
-.empty{grid-column:1/-1;background:white;padding:28px;border-radius:14px;color:var(--muted);text-align:center;border:1px solid var(--line)}
-footer{background:var(--navy);color:#cbd5e1;padding:24px;text-align:center;font-size:13px}
-@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.hero{padding:52px 0 70px}.books{grid-template-columns:repeat(2,1fr)}.nav{align-items:flex-start;flex-direction:column}}
-@media(max-width:520px){.books,.stats{grid-template-columns:1fr}main{padding-left:16px;padding-right:16px}.nav{padding:16px}.hero-inner{padding:0 16px}.section-head{align-items:stretch}.search{width:100%}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b12">
+
+    <title>My Library | Discover a World of Knowledge</title>
+    <meta name="description" content="Discover libraries, explore book collections and access digital library services.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #080b12;
+            --black-soft: #0d111b;
+            --navy: #111a2b;
+            --navy-light: #192740;
+            --gold: #e5b94f;
+            --gold-light: #f5d982;
+            --white: #ffffff;
+            --text: #e7eaf0;
+            --muted: #9ba6b8;
+            --line: rgba(255,255,255,.09);
+            --card: #111827;
+            --success: #62c9a5;
+            --danger: #e6a35c;
+            --shadow: 0 18px 45px rgba(0,0,0,.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8,11,18,.96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(15px);
+        }
+
+        .nav {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: -.5px;
+            white-space: nowrap;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(229,185,79,.3);
+            border-radius: 13px;
+            background: rgba(229,185,79,.10);
+            font-size: 22px;
+        }
+
+        .brand-name span {
+            color: var(--gold);
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .navlinks a {
+            color: #c6ceda;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 11px 12px;
+            border-radius: 8px;
+            transition: .2s;
+        }
+
+        .navlinks a:hover {
+            color: var(--gold);
+            background: rgba(255,255,255,.05);
+        }
+
+        .navlinks a.login {
+            color: var(--black);
+            background: var(--gold);
+            padding: 12px 18px;
+            margin-left: 5px;
+        }
+
+        .navlinks a.login:hover {
+            background: var(--gold-light);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(229,185,79,.13), transparent 30%),
+                radial-gradient(circle at 5% 90%, rgba(37,68,112,.28), transparent 36%),
+                linear-gradient(125deg, #080b12, #111b2e 65%, #17243a);
+            padding: 100px 0 115px;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(229,185,79,.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 470px;
+            height: 470px;
+            right: -130px;
+            top: -210px;
+        }
+
+        .hero::after {
+            width: 340px;
+            height: 340px;
+            right: -65px;
+            top: -145px;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 14px;
+            color: var(--gold-light);
+            background: rgba(229,185,79,.09);
+            border: 1px solid rgba(229,185,79,.24);
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            max-width: 690px;
+            margin: 25px 0 20px;
+            color: white;
+            font-size: clamp(40px, 5.2vw, 64px);
+            font-weight: 900;
+            line-height: 1.13;
+            letter-spacing: -2.5px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-description {
+            max-width: 580px;
+            color: #b5c0d0;
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            padding: 14px 21px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 900;
+            transition: .22s;
+        }
+
+        .btn-gold {
+            color: var(--black);
+            background: var(--gold);
+            box-shadow: 0 8px 25px rgba(229,185,79,.15);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,.23);
+            background: rgba(255,255,255,.04);
+        }
+
+        .btn-outline:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-glow {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: rgba(229,185,79,.12);
+            filter: blur(40px);
+        }
+
+        .library-art {
+            position: relative;
+            width: min(100%, 370px);
+            padding: 36px;
+            border: 1px solid rgba(229,185,79,.22);
+            border-radius: 23px;
+            background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+            backdrop-filter: blur(12px);
+            box-shadow: 0 30px 75px rgba(0,0,0,.3);
+        }
+
+        .art-icon {
+            width: 75px;
+            height: 75px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(229,185,79,.3);
+            border-radius: 19px;
+            background: rgba(229,185,79,.12);
+            font-size: 38px;
+            margin-bottom: 23px;
+        }
+
+        .library-art h2 {
+            color: white;
+            font-size: 25px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .library-art p {
+            color: #aeb9ca;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .art-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid var(--line);
+            margin-top: 25px;
+            padding-top: 18px;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .8px;
+        }
+
+        /* MAIN */
+
+        main {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* STATISTICS */
+
+        .stats-section {
+            margin-top: -43px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 23px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            transition: .2s;
+        }
+
+        .stat:hover {
+            transform: translateY(-4px);
+            border-color: rgba(229,185,79,.35);
+        }
+
+        .stat-icon {
+            width: 53px;
+            height: 53px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: rgba(229,185,79,.11);
+            font-size: 24px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--gold);
+            font-size: 28px;
+            line-height: 1.3;
+            font-weight: 900;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding-top: 85px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-label {
+            display: block;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .section-heading h2,
+        .features-intro h2 {
+            color: white;
+            font-size: clamp(25px, 3vw, 35px);
+            line-height: 1.3;
+            letter-spacing: -.8px;
+        }
+
+        .section-heading p,
+        .features-intro p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 9px;
+            line-height: 1.9;
+        }
+
+        /* INSTITUTION CARDS */
+
+        .institution-section {
+            padding-top: 85px;
+        }
+
+        .institution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .institution-card {
+            position: relative;
+            overflow: hidden;
+            padding: 27px;
+            background: linear-gradient(145deg, #141f32, #0e1523);
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 17px;
+            transition: .25s;
+        }
+
+        .institution-card::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            right: -85px;
+            top: -90px;
+            border: 1px solid rgba(229,185,79,.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .institution-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(229,185,79,.42);
+            box-shadow: 0 20px 45px rgba(0,0,0,.25);
+        }
+
+        .institution-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 21px;
+        }
+
+        .institution-logo {
+            width: 61px;
+            height: 61px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(229,185,79,.28);
+            border-radius: 14px;
+            background: rgba(229,185,79,.09);
+            color: var(--gold);
+            font-size: 28px;
+        }
+
+        .institution-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+        }
+
+        .institution-info {
+            min-width: 0;
+        }
+
+        .institution-info h3 {
+            color: white;
+            font-size: 17px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .institution-type {
+            display: inline-block;
+            margin-top: 5px;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .institution-code {
+            display: inline-block;
+            padding: 6px 10px;
+            margin-bottom: 19px;
+            color: #b5c0d0;
+            background: rgba(255,255,255,.045);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .6px;
+        }
+
+        .institution-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 23px;
+        }
+
+        .institution-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .institution-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 900;
+            transition: .2s;
+        }
+
+        .institution-btn.primary {
+            color: var(--black);
+            background: var(--gold);
+        }
+
+        .institution-btn.primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .institution-btn.secondary {
+            color: var(--gold);
+            background: rgba(229,185,79,.07);
+            border: 1px solid rgba(229,185,79,.3);
+        }
+
+        .institution-btn.secondary:hover {
+            background: rgba(229,185,79,.15);
+            transform: translateY(-2px);
+        }
+
+        .institution-empty {
+            grid-column: 1 / -1;
+            padding: 45px 20px;
+            text-align: center;
+            background: var(--card);
+            border: 1px dashed rgba(255,255,255,.17);
+            border-radius: 15px;
+        }
+
+        .institution-empty h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .institution-empty p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* BOOK SEARCH */
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            width: min(100%, 410px);
+            gap: 8px;
+            padding: 5px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        .search-form input {
+            min-width: 0;
+            flex: 1;
+            padding: 11px 12px;
+            color: white;
+            background: transparent;
+            border: 0;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .search-form input::placeholder {
+            color: #778397;
+        }
+
+        .search-form button {
+            padding: 12px 18px;
+            color: var(--black);
+            background: var(--gold);
+            border: 0;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .search-form button:hover {
+            background: var(--gold-light);
+        }
+
+        .search-result {
+            margin: -9px 0 20px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .search-result strong {
+            color: var(--gold);
+        }
+
+        /* BOOK COLLECTION */
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .book {
+            min-height: 220px;
+            padding: 23px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            transition: .25s;
+        }
+
+        .book:hover {
+            transform: translateY(-5px);
+            border-color: rgba(229,185,79,.35);
+            box-shadow: var(--shadow);
+        }
+
+        .book-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 21px;
+        }
+
+        .book-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            background: rgba(229,185,79,.10);
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .book-tag {
+            padding: 6px 10px;
+            color: var(--gold);
+            background: rgba(229,185,79,.09);
+            border: 1px solid rgba(229,185,79,.17);
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .6px;
+        }
+
+        .book h3 {
+            color: white;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .book-author {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 17px;
+        }
+
+        .book-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-top: 1px solid var(--line);
+            padding-top: 13px;
+        }
+
+        .availability {
+            color: var(--success);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .availability.unavailable {
+            color: var(--danger);
+        }
+
+        .availability-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 5px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .unavailable .availability-dot {
+            background: var(--danger);
+        }
+
+        .book-number {
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .empty {
+            grid-column: 1/-1;
+            padding: 55px 20px;
+            text-align: center;
+            background: var(--card);
+            border: 1px dashed rgba(255,255,255,.17);
+            border-radius: 15px;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: white;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            padding: 90px 0;
+        }
+
+        .features-intro {
+            max-width: 650px;
+            margin: 0 auto 35px;
+            text-align: center;
+        }
+
+        .features-intro h2 {
+            margin-bottom: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .feature {
+            padding: 25px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            transition: .2s;
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            border-color: rgba(229,185,79,.3);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(229,185,79,.10);
+            font-size: 22px;
+            margin-bottom: 17px;
+        }
+
+        .feature h3 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* CTA */
+
+        .cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 42px;
+            margin-bottom: 85px;
+            background:
+                radial-gradient(circle at 90% 20%, rgba(229,185,79,.13), transparent 35%),
+                linear-gradient(115deg, #131f33, #0d1422);
+            border: 1px solid rgba(229,185,79,.2);
+            border-radius: 19px;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .cta p {
+            color: #aeb9ca;
+            font-size: 12px;
+        }
+
+        .cta .btn {
+            flex-shrink: 0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 48px 0 20px;
+            background: #06080e;
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-brand .brand {
+            margin-bottom: 13px;
+        }
+
+        .footer-brand p {
+            color: #8995a8;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .footer-links h3 {
+            color: white;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #929daf;
+            font-size: 11px;
+            margin: 8px 0;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid var(--line);
+            padding-top: 19px;
+            color: #778397;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .hero-visual {
+                min-height: 270px;
+            }
+
+            .library-art {
+                max-width: 430px;
+            }
+
+            .books {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 30px, 1160px);
+            }
+
+            .nav {
+                min-height: auto;
+                padding: 14px 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .navlinks {
+                width: 100%;
+                gap: 3px;
+            }
+
+            .navlinks a {
+                padding: 9px;
+                font-size: 10px;
+            }
+
+            .navlinks a.login {
+                margin-left: 0;
+            }
+
+            .hero {
+                padding: 65px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+                letter-spacing: -1.6px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .hero-visual {
+                min-height: 230px;
+            }
+
+            .library-art {
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat {
+                padding: 17px;
+            }
+
+            .section,
+            .institution-section {
+                padding-top: 65px;
+            }
+
+            .section-heading {
+                align-items: stretch;
+            }
+
+            .institution-grid,
+            .books,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                width: 100%;
+            }
+
+            .features-section {
+                padding: 70px 0;
+            }
+
+            .cta {
+                padding: 27px 22px;
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 60px;
+            }
+
+            .cta h2 {
+                font-size: 21px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<header class="topbar"><nav class="nav">
-<a class="brand" href="{% url 'public_home' %}">📚 MY <span>LIBRARY</span></a>
-<div class="navlinks">
-<a href="#books">Browse Books</a><a href="{% url 'register' %}">Student Registration</a>
-{% if user.is_authenticated %}
-    {% if user.is_staff %}<a class="login" href="{% url 'home' %}">Admin Dashboard</a>
-    {% else %}<a class="login" href="{% url 'user_dashboard' %}">My Dashboard</a>{% endif %}
-{% else %}<a class="login" href="{% url 'login' %}">Login</a>{% endif %}
-</div></nav></header>
-<section class="hero"><div class="hero-inner">
-<div><div class="eyebrow">Read • Learn • Grow</div><h1>Welcome to Your Digital Library</h1>
-<p>Explore our book collection, discover your next great read, and access library services in one simple place.</p>
-<a class="primary" href="#books">Explore Books&nbsp; →</a></div>
-<div class="hero-card"><div class="big">📖</div><h2 style="color:white;margin:8px 0 10px;">Knowledge for Everyone</h2>
-<p>Browse the available collection without signing in. Students can log in to view their personal library records.</p></div>
-</div></section>
+
+<!-- NAVIGATION -->
+<header class="topbar">
+    <nav class="nav container">
+
+        <a class="brand" href="{% url 'public_home' %}">
+            <span class="brand-icon">📚</span>
+            <span class="brand-name">MY <span>LIBRARY</span></span>
+        </a>
+
+        <div class="navlinks">
+            <a href="{% url 'public_home' %}">Home</a>
+            <a href="#institutions">Institutions</a>
+            <a href="#books">Browse Books</a>
+
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <a class="login" href="{% url 'home' %}">Admin Dashboard →</a>
+                {% else %}
+                    <a class="login" href="{% url 'user_dashboard' %}">My Dashboard →</a>
+                {% endif %}
+            {% else %}
+                <a class="login" href="{% url 'login' %}">Login →</a>
+            {% endif %}
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-inner">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                READ · LEARN · GROW
+            </div>
+
+            <h1>
+                Discover a World of
+                <span>Knowledge.</span>
+            </h1>
+
+            <p class="hero-description">
+                Welcome to My Library — your digital gateway to knowledge.
+                Discover participating libraries, explore book collections
+                and enjoy a smarter library experience.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#institutions" class="btn btn-gold">
+                    Explore Institutions →
+                </a>
+
+                <a href="#books" class="btn btn-outline">
+                    Browse Books
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-glow"></div>
+
+            <div class="library-art">
+                <div class="art-icon">📖</div>
+
+                <h2>Knowledge for Everyone</h2>
+
+                <p>
+                    Every book opens a new door.
+                    Find your library, explore its collection
+                    and discover something meaningful every day.
+                </p>
+
+                <div class="art-bottom">
+                    <span>YOUR DIGITAL LIBRARY</span>
+                    <span>EST. 2026</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
 <main>
-<section class="stats"><div class="stat"><strong>{{ total_books }}</strong><span>Total books in the library</span></div>
-<div class="stat"><strong>{{ available_books }}</strong><span>Book titles currently available</span></div></section>
-<section id="books"><div class="section-head"><div><h2>Explore Our Books</h2><p>Search by book title or author name.</p></div>
-<form class="search" method="get" action="{% url 'public_home' %}">
-<input type="search" name="search" value="{{ query }}" placeholder="Search books or authors..." aria-label="Search books or authors"><button type="submit">Search</button>
-</form></div>
-<div class="books">{% for book in books %}<article class="book"><span class="tag">BOOK</span><h3>{{ book.title }}</h3><p>By {{ book.author }}</p>
-{% if book.quantity > 0 %}<span class="availability">● Available</span>{% else %}<span class="availability" style="color:#b45309;">● Currently unavailable</span>{% endif %}
-</article>{% empty %}<div class="empty">No books found. Try another title or author.</div>{% endfor %}</div>
-</section></main>
-<footer>© {% now "Y" %} My Library Management System. All rights reserved.</footer>
-</body></html>
+
+    <!-- STATISTICS -->
+    <section class="stats-section">
+        <div class="container">
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-icon">📚</div>
+                    <div>
+                        <strong>{{ total_books|default:"0" }}</strong>
+                        <span>Total Book Titles</span>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-icon">✓</div>
+                    <div>
+                        <strong>{{ available_books|default:"0" }}</strong>
+                        <span>Available Book Titles</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CHOOSE YOUR INSTITUTION -->
+    <section class="institution-section container" id="institutions">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">FIND YOUR LIBRARY</span>
+                <h2>Choose Your Institution</h2>
+                <p>
+                    Select your institution to explore its library
+                    and register for student access.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="institution-grid">
+
+            {% for institution in active_institutions %}
+
+                <article class="institution-card">
+
+                    <div class="institution-top">
+
+                        <div class="institution-logo">
+
+                            {% if institution.logo_url %}
+                                <img
+                                    src="{{ institution.logo_url }}"
+                                    alt="{{ institution.name }} logo"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                🏛️
+                            {% endif %}
+
+                        </div>
+
+                        <div class="institution-info">
+                            <h3>{{ institution.name }}</h3>
+
+                            <span class="institution-type">
+                                {{ institution.get_institution_type_display }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <span class="institution-code">
+                        CODE: {{ institution.institution_code }}
+                    </span>
+
+                    <p class="institution-description">
+                        Explore the book collection and digital
+                        library services of {{ institution.name }}.
+                    </p>
+
+                    <div class="institution-actions">
+
+                        <a
+                            class="institution-btn primary"
+                            href="{% url 'institution_public_home' institution.institution_code %}"
+                        >
+                            Visit Library →
+                        </a>
+
+                        <a
+                            class="institution-btn secondary"
+                            href="{% url 'institution_public_register' institution.institution_code %}"
+                        >
+                            Student Registration
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="institution-empty">
+                    <h3>No Active Institutions Yet</h3>
+                    <p>
+                        There are currently no active institutions
+                        available. Please check again later.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOK COLLECTION -->
+    <section class="section container" id="books">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">OUR COLLECTION</span>
+                <h2>Explore Our Books</h2>
+                <p>
+                    Find your next favourite book from participating libraries.
+                </p>
+            </div>
+
+            <form
+                class="search-form"
+                method="get"
+                action="{% url 'public_home' %}"
+            >
+                <input
+                    type="search"
+                    name="search"
+                    value="{{ query|default:'' }}"
+                    placeholder="Search books or authors..."
+                    aria-label="Search books or authors"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+        </div>
+
+        {% if query %}
+            <p class="search-result">
+                Showing results for:
+                <strong>{{ query }}</strong>
+            </p>
+        {% endif %}
+
+        <div class="books">
+
+            {% for book in books %}
+
+                <article class="book">
+
+                    <div class="book-top">
+                        <div class="book-icon">📘</div>
+                        <span class="book-tag">BOOK</span>
+                    </div>
+
+                    <h3>{{ book.title }}</h3>
+
+                    <p class="book-author">
+                        Written by {{ book.author }}
+                    </p>
+
+                    <div class="book-footer">
+
+                        {% if book.quantity > 0 %}
+                            <span class="availability">
+                                <span class="availability-dot"></span>
+                                Available
+                            </span>
+                        {% else %}
+                            <span class="availability unavailable">
+                                <span class="availability-dot"></span>
+                                Currently Unavailable
+                            </span>
+                        {% endif %}
+
+                        <span class="book-number">
+                            {{ book.institution.name|default:"Library" }}
+                        </span>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty">
+                    <div class="empty-icon">🔎</div>
+                    <h3>No Books Found</h3>
+                    <p>
+                        We could not find any matching books.
+                        Try another title or author name.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features-section">
+        <div class="container">
+
+            <div class="features-intro">
+                <span class="section-label">WHY MY LIBRARY</span>
+
+                <h2>A Smarter Library Experience</h2>
+
+                <p>
+                    Discover books, connect with your institution
+                    and manage your library activities through
+                    a convenient digital platform.
+                </p>
+            </div>
+
+            <div class="features">
+
+                <article class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Easy Book Discovery</h3>
+                    <p>
+                        Search book titles and authors and discover
+                        books from participating libraries.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Student Access</h3>
+                    <p>
+                        Students can access their personal dashboard
+                        and view their own library records.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-icon">📋</div>
+                    <h3>Digital Book Records</h3>
+                    <p>
+                        Keep track of issued books, returns,
+                        reservations and library activities.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="container">
+
+        <div class="cta">
+
+            <div>
+                <h2>Ready to Explore Your Library?</h2>
+
+                <p>
+                    Choose your institution and become part
+                    of its digital reading community.
+                </p>
+            </div>
+
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <a href="{% url 'home' %}" class="btn btn-gold">
+                        Open Admin Dashboard →
+                    </a>
+                {% else %}
+                    <a href="{% url 'user_dashboard' %}" class="btn btn-gold">
+                        Open My Dashboard →
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="#institutions" class="btn btn-gold">
+                    Choose Your Institution →
+                </a>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a class="brand" href="{% url 'public_home' %}">
+                    <span class="brand-icon">📚</span>
+                    <span class="brand-name">MY <span>LIBRARY</span></span>
+                </a>
+
+                <p>
+                    A digital library platform designed to make
+                    knowledge accessible, organized and easier
+                    to discover across institutions.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="{% url 'public_home' %}">Home</a>
+                <a href="#institutions">Choose Institution</a>
+                <a href="#books">Browse Books</a>
+                <a href="{% url 'login' %}">Login</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Library Services</h3>
+                <a href="#institutions">Visit a Library</a>
+                <a href="#institutions">Student Registration</a>
+                <a href="#books">Book Collection</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © {% now "Y" %} My Library Management System.
+            All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

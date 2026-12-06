@@ -1,0 +1,1181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+
+    <title>Reservation Management | My Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080d19;
+            --surface: #101827;
+            --surface-2: #151f31;
+            --surface-3: #1b2940;
+            --gold: #f5c542;
+            --gold-dark: #dcae28;
+            --gold-soft: rgba(245,197,66,.12);
+            --white: #f8fafc;
+            --text: #dce4ef;
+            --muted: #8997aa;
+            --border: rgba(255,255,255,.09);
+            --green: #34d399;
+            --red: #fb7185;
+            --blue: #60a5fa;
+            --orange: #fbbf24;
+            --shadow: 0 18px 45px rgba(0,0,0,.22);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 28px 20px 60px;
+            background:
+                radial-gradient(ellipse at top right, rgba(245,197,66,.07), transparent 35%),
+                var(--bg);
+            color: var(--text);
+            font-family: Inter, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: auto;
+        }
+
+        /* TOP BRAND */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--white);
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: .7px;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 41px;
+            height: 41px;
+            background: var(--gold);
+            color: #101827;
+            border-radius: 11px;
+            font-size: 21px;
+        }
+
+        .brand small {
+            display: block;
+            color: var(--gold);
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-top: 3px;
+        }
+
+        .system-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            background: rgba(52,211,153,.07);
+            border: 1px solid rgba(52,211,153,.17);
+            padding: 9px 12px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(52,211,153,.6);
+        }
+
+        /* HERO */
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #111d30, #17263b 65%, #202b3d);
+            border: 1px solid rgba(245,197,66,.22);
+            padding: 34px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 19px;
+            box-shadow: var(--shadow);
+        }
+
+        .header::after {
+            content: "▤";
+            position: absolute;
+            right: 65px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 120px;
+            font-weight: 900;
+            color: white;
+            opacity: .055;
+            pointer-events: none;
+        }
+
+        .breadcrumb {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .header h1 {
+            position: relative;
+            z-index: 1;
+            font-size: 27px;
+            font-weight: 900;
+            margin: 0 0 10px;
+        }
+
+        .header p {
+            position: relative;
+            z-index: 1;
+            color: #b3c0d0;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .institution-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 19px;
+            padding: 9px 13px;
+            background: rgba(245,197,66,.10);
+            border: 1px solid rgba(245,197,66,.20);
+            color: var(--gold);
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .hero-line {
+            width: 52px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        /* NAVIGATION */
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 23px;
+        }
+
+        .nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 11px 15px;
+            border-radius: 9px;
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .nav a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-soft);
+            transform: translateY(-1px);
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 19px;
+        }
+
+        .message {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 13px 16px;
+            border-radius: 9px;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .message.success {
+            color: var(--green);
+            background: rgba(52,211,153,.07);
+            border-color: rgba(52,211,153,.23);
+        }
+
+        .message.error {
+            color: var(--red);
+            background: rgba(251,113,133,.07);
+            border-color: rgba(251,113,133,.23);
+        }
+
+        .message.warning {
+            color: var(--orange);
+            background: rgba(251,191,36,.07);
+            border-color: rgba(251,191,36,.23);
+        }
+
+        .message.info {
+            color: var(--blue);
+            background: rgba(96,165,250,.07);
+            border-color: rgba(96,165,250,.23);
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, var(--surface), #131f32);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 19px;
+            box-shadow: var(--shadow);
+            transition: .2s;
+        }
+
+        .stat:hover {
+            border-color: rgba(245,197,66,.35);
+            transform: translateY(-3px);
+        }
+
+        .stat::after {
+            content: "";
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            right: -22px;
+            bottom: -28px;
+            border: 11px solid rgba(245,197,66,.06);
+            border-radius: 50%;
+        }
+
+        .stat-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .8px;
+            margin-bottom: 14px;
+        }
+
+        .stat-icon {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            background: var(--gold-soft);
+            color: var(--gold);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--gold);
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .stat-description {
+            margin-top: 7px;
+            color: #718198;
+            font-size: 9px;
+        }
+
+        /* TABLE PANEL */
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 21px;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panel-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--gold-soft);
+            color: var(--gold);
+            font-size: 19px;
+        }
+
+        .panel-top h2 {
+            font-size: 17px;
+            color: var(--white);
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .panel-subtitle {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .result-count {
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid rgba(245,197,66,.17);
+            border-radius: 20px;
+            padding: 9px 13px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: grid;
+            grid-template-columns: minmax(180px, 1fr) 190px auto auto;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #0c1422;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .filters input,
+        .filters select {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 13px;
+            border: 1px solid #29374c;
+            border-radius: 8px;
+            background: #111d2e;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .filters input::placeholder {
+            color: #718096;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245,197,66,.09);
+        }
+
+        .filters select option {
+            background: #111d2e;
+            color: white;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 11px 15px;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #101827;
+        }
+
+        .btn-primary:hover {
+            background: #ffda68;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(245,197,66,.15);
+        }
+
+        .btn-light {
+            background: #1b2940;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-light:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* TABLE */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #0c1422;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1a273b;
+            color: #9eacc0;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            text-align: left;
+            padding: 16px 14px;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid rgba(255,255,255,.055);
+            font-size: 10px;
+            vertical-align: middle;
+            color: #b8c5d5;
+        }
+
+        tbody tr {
+            transition: .18s;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tbody tr:hover {
+            background: rgba(245,197,66,.035);
+        }
+
+        td strong {
+            display: block;
+            color: var(--white);
+            font-size: 11px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .muted {
+            display: block;
+            color: #78889e;
+            font-size: 9px;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .student-id {
+            display: inline-block;
+            background: rgba(96,165,250,.09);
+            color: #93c5fd;
+            border: 1px solid rgba(96,165,250,.17);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .date-cell {
+            white-space: nowrap;
+            line-height: 1.7;
+            color: #aab8ca;
+        }
+
+        .date-empty {
+            color: #607087;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 20px;
+            padding: 7px 10px;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .4px;
+            white-space: nowrap;
+        }
+
+        .status-WAITING {
+            background: rgba(251,191,36,.10);
+            color: #fbbf24;
+            border: 1px solid rgba(251,191,36,.22);
+        }
+
+        .status-READY {
+            background: rgba(52,211,153,.10);
+            color: #34d399;
+            border: 1px solid rgba(52,211,153,.22);
+        }
+
+        .status-FULFILLED {
+            background: rgba(96,165,250,.10);
+            color: #60a5fa;
+            border: 1px solid rgba(96,165,250,.22);
+        }
+
+        .status-CANCELLED,
+        .status-EXPIRED {
+            background: rgba(148,163,184,.10);
+            color: #aab5c5;
+            border: 1px solid rgba(148,163,184,.18);
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 50px 18px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+            background: #0c1422;
+            border: 1px dashed #35445a;
+            border-radius: 12px;
+        }
+
+        .empty-icon {
+            display: grid;
+            place-items: center;
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 16px;
+            border-radius: 18px;
+            background: var(--gold-soft);
+            color: var(--gold);
+            font-size: 27px;
+        }
+
+        .empty strong {
+            display: block;
+            color: var(--white);
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 24px;
+        }
+
+        .pagination a,
+        .pagination span {
+            min-width: 38px;
+            padding: 10px 12px;
+            text-align: center;
+            border-radius: 7px;
+            font-size: 10px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+        }
+
+        .pagination a {
+            background: #18253a;
+            color: var(--text);
+        }
+
+        .pagination a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .pagination .current {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #101827;
+            font-weight: 900;
+        }
+
+        .pagination .disabled {
+            color: #65748a;
+            background: #111b2b;
+        }
+
+        /* FOOTER */
+
+        .footer-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px 16px;
+            background: rgba(245,197,66,.06);
+            border: 1px solid rgba(245,197,66,.15);
+            border-radius: 10px;
+            color: #b7b39e;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .footer-note strong {
+            color: var(--gold);
+        }
+
+        .footer-note-icon {
+            color: var(--gold);
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #65748a;
+            font-size: 9px;
+            margin-top: 30px;
+            letter-spacing: .5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 850px) {
+            .filters {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filters input {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px 40px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header {
+                padding: 25px 21px;
+            }
+
+            .header::after {
+                right: 12px;
+                font-size: 75px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .header p {
+                max-width: 90%;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .stat {
+                padding: 15px;
+            }
+
+            .stat strong {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 17px 13px;
+            }
+
+            .panel-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+                padding: 11px;
+            }
+
+            .filters input {
+                grid-column: auto;
+            }
+
+            .nav a {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .system-status {
+                font-size: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- BRAND HEADER -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+
+            <div>
+                MY LIBRARY
+                <small>MANAGEMENT SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="online-dot"></span>
+            SYSTEM WORKSPACE
+        </div>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="header">
+
+        <div class="breadcrumb">
+            ADMIN WORKSPACE / LIBRARY OPERATIONS
+        </div>
+
+        <h1>Reservation Management</h1>
+
+        <p>
+            Monitor student reservations, track book availability,
+            and manage reservation queues for your institution.
+        </p>
+
+        <div class="institution-label">
+            ◈ {{ institution.name }}
+        </div>
+
+        <div class="hero-line"></div>
+
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" aria-label="Admin navigation">
+
+        <a href="{% url 'home' %}">
+            ◫ Admin Dashboard
+        </a>
+
+        <a href="{% url 'book_list' %}">
+            ▤ Manage Books
+        </a>
+
+        <a href="{% url 'issue_list' %}">
+            ⇄ Issue Records
+        </a>
+
+    </nav>
+
+    <!-- DJANGO MESSAGES -->
+    {% if messages %}
+    <div class="messages" aria-live="polite">
+
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endif %}
+
+    <!-- RESERVATION STATISTICS -->
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-label">
+                <span class="stat-icon">◷</span>
+                WAITING
+            </div>
+
+            <strong>{{ status_counts.waiting }}</strong>
+            <div class="stat-description">Students in queue</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">
+                <span class="stat-icon">✓</span>
+                READY
+            </div>
+
+            <strong>{{ status_counts.ready }}</strong>
+            <div class="stat-description">Ready for collection</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">
+                <span class="stat-icon">▣</span>
+                FULFILLED
+            </div>
+
+            <strong>{{ status_counts.fulfilled }}</strong>
+            <div class="stat-description">Successfully collected</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">
+                <span class="stat-icon">✕</span>
+                CANCELLED
+            </div>
+
+            <strong>{{ status_counts.cancelled }}</strong>
+            <div class="stat-description">Cancelled reservations</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">
+                <span class="stat-icon">⌛</span>
+                EXPIRED
+            </div>
+
+            <strong>{{ status_counts.expired }}</strong>
+            <div class="stat-description">Collection period expired</div>
+        </div>
+
+    </section>
+
+    <!-- MAIN RESERVATION PANEL -->
+    <section class="panel">
+
+        <div class="panel-top">
+
+            <div class="panel-title">
+
+                <div class="panel-icon">▤</div>
+
+                <div>
+                    <h2>Reservation Queue</h2>
+                    <div class="panel-subtitle">
+                        Monitor and review student reservation records
+                    </div>
+                </div>
+
+            </div>
+
+            <span class="result-count">
+                {{ filtered_count }} result(s) / {{ total_reservations }} total
+            </span>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <form method="get" class="filters">
+
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search student, ID, book, author or ISBN..."
+                aria-label="Search reservations"
+            >
+
+            <select name="status" aria-label="Filter by reservation status">
+
+                <option value="">All Reservations</option>
+
+                {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                ⌕ Search / Filter
+            </button>
+
+            <a href="{% url 'reservation_admin_list' %}" class="btn btn-light">
+                ↻ Clear
+            </a>
+
+        </form>
+
+        <!-- RESERVATION TABLE -->
+        {% if reservations %}
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Book Information</th>
+                        <th>Student</th>
+                        <th>Student ID</th>
+                        <th>Requested</th>
+                        <th>Ready At</th>
+                        <th>Hold Expiry</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for reservation in reservations %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ reservation.book.title }}
+                            </strong>
+
+                            <span class="muted">
+                                ISBN: {{ reservation.book.isbn }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ reservation.student.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="student-id">
+                                {{ reservation.student.student_id }}
+                            </span>
+                        </td>
+
+                        <td class="date-cell">
+                            {{ reservation.created_at|date:"d M Y, h:i A" }}
+                        </td>
+
+                        <td class="date-cell">
+                            {% if reservation.ready_at %}
+                                {{ reservation.ready_at|date:"d M Y, h:i A" }}
+                            {% else %}
+                                <span class="date-empty">Not ready</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="date-cell">
+                            {% if reservation.expires_at and reservation.status == "READY" %}
+                                {{ reservation.expires_at|date:"d M Y, h:i A" }}
+                            {% else %}
+                                <span class="date-empty">—</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="status status-{{ reservation.status }}">
+                                {{ reservation.get_status_display }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="empty">
+
+            <div class="empty-icon">▤</div>
+
+            <strong>
+                {% if search_query or selected_status %}
+                    No Matching Reservations Found
+                {% else %}
+                    No Reservations Yet
+                {% endif %}
+            </strong>
+
+            {% if search_query or selected_status %}
+                Try changing your search keywords or status filter.
+            {% else %}
+                Student reservation requests will appear here.
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+        <!-- PAGINATION -->
+        {% if page_obj.has_other_pages %}
+
+        <nav class="pagination" aria-label="Reservation pages">
+
+            {% if page_obj.has_previous %}
+
+            <a href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&page=1">
+                First
+            </a>
+
+            <a href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.previous_page_number }}">
+                Previous
+            </a>
+
+            {% else %}
+
+            <span class="disabled">First</span>
+            <span class="disabled">Previous</span>
+
+            {% endif %}
+
+            <span class="current">
+                {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+
+            <a href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.next_page_number }}">
+                Next
+            </a>
+
+            <a href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&page={{ page_obj.paginator.num_pages }}">
+                Last
+            </a>
+
+            {% else %}
+
+            <span class="disabled">Next</span>
+            <span class="disabled">Last</span>
+
+            {% endif %}
+
+        </nav>
+
+        {% endif %}
+
+        <!-- INSTITUTION NOTICE -->
+        <div class="footer-note">
+
+            <div class="footer-note-icon">ⓘ</div>
+
+            <div>
+                <strong>INSTITUTION DATA SECURITY</strong><br>
+                Reservation records are displayed only for the currently selected institution.
+                Queue allocation follows reservation creation order.
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        © MY LIBRARY MANAGEMENT SYSTEM · ADMIN RESERVATION WORKSPACE
+    </footer>
+
+</div>
+</body>
+</html>

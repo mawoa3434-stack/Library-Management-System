@@ -1,25 +1,34 @@
-
 from django.contrib import admin
 from django.urls import path, include
 
 from core.views import CustomLoginView
 
-urlpatterns = [
 
-    # Django Admin
-    path('admin/', admin.site.urls),
+urlpatterns = [
+    path("admin/", admin.site.urls),
 
     # Custom Login
     path(
-        'accounts/login/',
+        "accounts/login/",
         CustomLoginView.as_view(),
-        name='login'
+        name="login",
     ),
 
-    # Authentication URLs
-    path('accounts/', include('django.contrib.auth.urls')),
+    # Django Authentication URLs
+    path("accounts/", include("django.contrib.auth.urls")),
 
-    # Core App URLs
-    path('', include('core.urls')),
+    # Platform Admin
+    path(
+        "platform-admin/",
+        include("institutions.urls"),
+    ),
 
+    # Institution-wise Public Websites
+    path(
+        "library/",
+        include("core.public_urls"),
+    ),
+
+    # Existing Core URLs — preserved
+    path("", include("core.urls")),
 ]

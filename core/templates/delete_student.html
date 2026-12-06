@@ -1,351 +1,314 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Student | My Library</title>
-
+    <title>Delete Student | My Library Management System</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --navy: #14263d;
-            --teal: #0d9488;
-            --bg: #f4f7fb;
-            --text: #26364a;
-            --muted: #8491a3;
-            --border: #e8edf3;
-            --red: #dc2626;
-            --red-dark: #b91c1c;
+            --navy:#101b35;
+            --teal:#0d9488;
+            --bg:#f4f7fb;
+            --text:#1e293b;
+            --muted:#64748b;
+            --border:#e2e8f0;
+            --red:#dc2626;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { box-sizing:border-box; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
+            margin:0;
+            font-family:Inter,sans-serif;
+            background:var(--bg);
+            color:var(--text);
         }
 
-        .topbar {
-            background: var(--navy);
-            color: white;
-            padding: 20px 35px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
+        .layout { display:flex; min-height:100vh; }
+
+        .sidebar {
+            width:250px;
+            flex-shrink:0;
+            background:var(--navy);
+            color:white;
+            padding:26px 16px;
         }
 
         .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            font-size:19px;
+            font-weight:800;
+            line-height:1.5;
+            padding:0 12px 30px;
         }
 
-        .brand-icon {
-            font-size: 32px;
+        .brand span { color:#5eead4; }
+
+        .nav-label {
+            color:#94a3b8;
+            font-size:11px;
+            font-weight:700;
+            letter-spacing:1.2px;
+            padding:0 12px;
+            margin:18px 0 10px;
         }
 
-        .brand h1 {
-            font-size: 20px;
-            font-weight: 800;
+        .nav-link {
+            display:block;
+            padding:12px;
+            margin:4px 0;
+            color:#cbd5e1;
+            text-decoration:none;
+            border-radius:9px;
+            font-size:13px;
         }
 
-        .brand p {
-            color: #a9bdce;
-            font-size: 10px;
-            letter-spacing: 1.3px;
-            margin-top: 4px;
+        .nav-link:hover,.nav-link.active {
+            color:white;
+            background:#1b2b4b;
         }
 
-        .status {
-            background: rgba(13,148,136,.2);
-            color: #99f6e4;
-            padding: 9px 13px;
-            border-radius: 25px;
-            font-size: 10px;
-            font-weight: 700;
+        .nav-link.active {
+            border-left:3px solid #5eead4;
+            padding-left:9px;
         }
 
-        .breadcrumb {
-            max-width: 1100px;
-            margin: 28px auto 0;
-            padding: 0 20px;
-            color: var(--muted);
-            font-size: 12px;
+        .main { flex:1; min-width:0; }
+
+        .topbar {
+            background:white;
+            padding:20px 32px;
+            border-bottom:1px solid var(--border);
         }
 
-        .breadcrumb strong {
-            color: var(--navy);
+        .topbar h1 { margin:0; font-size:20px; color:var(--navy); }
+        .topbar small { color:var(--muted); font-size:12px; }
+
+        .content {
+            max-width:850px;
+            padding:35px 25px;
+            margin:auto;
         }
 
-        .container {
-            max-width: 560px;
-            margin: 50px auto;
-            padding: 0 20px;
-        }
-
-        .delete-box {
-            background: white;
-            padding: 36px 32px;
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 30px rgba(20,38,61,.07);
-        }
-
-        .icon-box {
-            width: 85px;
-            height: 85px;
-            background: #fee2e2;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            margin: 0 auto 22px;
-            font-size: 39px;
-        }
-
-        .delete-box h2 {
-            color: var(--navy);
-            font-size: 24px;
-            font-weight: 800;
-            margin-bottom: 13px;
-        }
-
-        .message {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-            margin-bottom: 23px;
-        }
-
-        .student-label {
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-            text-align: left;
-        }
-
-        .student-info {
-            background: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 8px 17px;
-            margin-bottom: 22px;
-            text-align: left;
-        }
-
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 15px;
-            padding: 13px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 12px;
-        }
-
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-label {
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .info-value {
-            color: var(--navy);
-            font-weight: 700;
-            text-align: right;
-            overflow-wrap: anywhere;
+        .panel {
+            background:white;
+            border:1px solid var(--border);
+            border-radius:15px;
+            overflow:hidden;
         }
 
         .warning {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            color: #92400e;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 11px;
-            line-height: 1.7;
-            margin-bottom: 25px;
+            padding:25px;
+            background:#fff7ed;
+            border-bottom:1px solid #fed7aa;
         }
 
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
+        .warning h2 {
+            color:#9a3412;
+            margin:0 0 8px;
+            font-size:19px;
         }
 
-        .button {
-            flex: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 13px 15px;
-            border: none;
-            border-radius: 8px;
-            text-decoration: none;
-            color: white;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 700;
-            transition: .2s;
+        .warning p {
+            color:#9a3412;
+            font-size:12px;
+            line-height:1.7;
+            margin:0;
         }
 
-        .delete-button {
-            background: var(--red);
+        .details { padding:22px 25px; }
+
+        .details h3 {
+            margin:0 0 15px;
+            color:var(--navy);
+            font-size:15px;
         }
 
-        .delete-button:hover {
-            background: var(--red-dark);
+        .detail-row {
+            display:flex;
+            justify-content:space-between;
+            gap:15px;
+            padding:12px 0;
+            border-bottom:1px solid #edf1f5;
+            font-size:12px;
         }
 
-        .cancel-button {
-            background: var(--navy);
+        .detail-row:last-child { border-bottom:0; }
+        .detail-row span { color:var(--muted); }
+        .detail-row strong { color:var(--navy); text-align:right; }
+
+        .notice {
+            margin:0 25px 20px;
+            padding:14px 16px;
+            background:#fef2f2;
+            border:1px solid #fecaca;
+            border-radius:9px;
+            color:#991b1b;
+            font-size:11px;
+            line-height:1.7;
         }
 
-        .cancel-button:hover {
-            background: var(--teal);
+        .actions {
+            padding:20px 25px;
+            background:#f8fafc;
+            border-top:1px solid var(--border);
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
         }
 
-        footer {
-            text-align: center;
-            color: #9aa6b5;
-            font-size: 11px;
-            padding: 20px;
+        .btn {
+            display:inline-flex;
+            justify-content:center;
+            align-items:center;
+            padding:11px 17px;
+            border:0;
+            border-radius:8px;
+            font-family:inherit;
+            font-size:12px;
+            font-weight:700;
+            text-decoration:none;
+            cursor:pointer;
         }
 
-        @media (max-width: 500px) {
-            .topbar {
-                padding: 17px 20px;
-            }
+        .btn-danger { background:var(--red); color:white; }
+        .btn-danger:hover { background:#b91c1c; }
+        .btn-light { background:#e2e8f0; color:var(--navy); }
 
-            .status {
-                font-size: 9px;
-            }
+        .messages { margin-bottom:18px; }
+        .message {
+            padding:12px 15px;
+            border-radius:8px;
+            margin-bottom:8px;
+            font-size:12px;
+            background:#e0f2fe;
+            color:#075985;
+        }
+        .message.error { background:#fee2e2; color:#991b1b; }
+        .message.success { background:#dcfce7; color:#166534; }
 
-            .container {
-                margin: 30px auto;
-            }
-
-            .delete-box {
-                padding: 28px 18px;
-            }
-
-            .delete-box h2 {
-                font-size: 21px;
-            }
-
-            .buttons {
-                flex-direction: column;
-            }
-
-            .info-row {
-                font-size: 11px;
-            }
+        @media(max-width:700px) {
+            .layout { display:block; }
+            .sidebar { width:100%; padding:15px; }
+            .brand { padding-bottom:12px; }
+            .nav-label { display:none; }
+            .sidebar nav { display:flex; overflow-x:auto; gap:5px; }
+            .nav-link { white-space:nowrap; padding:9px; }
+            .nav-link.active { border-left:0; padding-left:9px; }
+            .content { padding:18px 12px; }
+            .topbar { padding:15px; }
         }
     </style>
 </head>
 
 <body>
+<div class="layout">
 
-    <header class="topbar">
-        <div class="brand">
-            <span class="brand-icon">📚</span>
-            <div>
-                <h1>My Library</h1>
-                <p>MANAGEMENT SYSTEM</p>
+    <aside class="sidebar">
+        <div class="brand">MY <span>LIBRARY</span><br>MANAGEMENT</div>
+        <div class="nav-label">MAIN MENU</div>
+        <nav>
+            <a class="nav-link" href="{% url 'home' %}">Dashboard</a>
+            <a class="nav-link" href="{% url 'book_list' %}">Books</a>
+            <a class="nav-link" href="{% url 'add_book' %}">Add Book</a>
+            <a class="nav-link active" href="{% url 'student_list' %}">Students</a>
+            <a class="nav-link" href="{% url 'add_student' %}">Add Student</a>
+            <a class="nav-link" href="{% url 'issue_book' %}">Issue Books</a>
+            <a class="nav-link" href="{% url 'issue_list' %}">Issue / Return</a>
+            <a class="nav-link" href="{% url 'fine_report' %}">Fine Report</a>
+            <a class="nav-link" href="{% url 'fine_payment' %}">Fine Payment</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h1>Delete Student</h1>
+            <small>Review the student record before continuing</small>
+        </header>
+
+        <div class="content">
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
             </div>
-        </div>
+            {% endif %}
 
-        <div class="status">● SYSTEM ONLINE</div>
-    </header>
+            <section class="panel">
 
-    <div class="breadcrumb">
-        Library Workspace / Students / <strong>Delete Student</strong>
-    </div>
-
-    <main class="container">
-
-        <section class="delete-box">
-
-            <div class="icon-box">⚠️</div>
-
-            <h2>Delete Student?</h2>
-
-            <p class="message">
-                Are you sure you want to permanently delete this
-                student from your library management system?
-            </p>
-
-            <div class="student-label">SELECTED STUDENT INFORMATION</div>
-
-            <div class="student-info">
-
-                <div class="info-row">
-                    <span class="info-label">Student Name</span>
-                    <span class="info-value">{{ student.name }}</span>
+                <div class="warning">
+                    <h2>Confirm Student Deletion</h2>
+                    <p>
+                        You are about to request deletion of this student profile.
+                        Student profiles with library issue history or linked login
+                        accounts cannot be deleted. This protection prevents loss
+                        of library records and orphaned user accounts.
+                    </p>
                 </div>
 
-                <div class="info-row">
-                    <span class="info-label">Student ID</span>
-                    <span class="info-value">{{ student.student_id }}</span>
+                <div class="details">
+                    <h3>Student Information</h3>
+
+                    <div class="detail-row">
+                        <span>Student Name</span>
+                        <strong>{{ student.name }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Student ID</span>
+                        <strong>{{ student.student_id }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Department</span>
+                        <strong>{{ student.department }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Phone</span>
+                        <strong>{{ student.phone }}</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Account Status</span>
+                        <strong>
+                            {% if student.user_id %}
+                                Linked
+                            {% else %}
+                                Not Linked
+                            {% endif %}
+                        </strong>
+                    </div>
                 </div>
 
-                <div class="info-row">
-                    <span class="info-label">Department</span>
-                    <span class="info-value">{{ student.department }}</span>
+                <div class="notice">
+                    <strong>Important:</strong>
+                    If this student has any issue history, the deletion request
+                    will be rejected. If the student has a linked account, unlink
+                    that account before attempting deletion.
                 </div>
 
-                <div class="info-row">
-                    <span class="info-label">Phone Number</span>
-                    <span class="info-value">{{ student.phone }}</span>
-                </div>
-
-            </div>
-
-            <div class="warning">
-                ⚠️ <strong>Important:</strong>
-                This action cannot be undone. The selected student
-                record will be permanently deleted.
-            </div>
-
-            <form method="POST">
-                {% csrf_token %}
-
-                <div class="buttons">
-
-                    <button type="submit" class="button delete-button">
-                        🗑️ Yes, Delete Student
+                <form method="post" class="actions">
+                    {% csrf_token %}
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('Are you sure you want to request deletion of this student profile?');"
+                    >
+                        Confirm Delete
                     </button>
 
-                    <a href="{% url 'student_list' %}" class="button cancel-button">
-                        ← Cancel
+                    <a href="{% url 'student_detail' student.id %}" class="btn btn-light">
+                        Cancel
                     </a>
+                </form>
 
-                </div>
-            </form>
-
-        </section>
-
+            </section>
+        </div>
     </main>
-
-    <footer>
-        © 2026 My Library Management System. All rights reserved.
-    </footer>
-
+</div>
 </body>
 </html>

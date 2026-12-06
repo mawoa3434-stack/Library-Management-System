@@ -1,0 +1,76 @@
+
+{% extends "public_site/base.html" %}
+
+{% block title %}{{ book.title }} | {{ institution.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Book information</span>
+        <h1>Book <span class="gold-text">Details.</span></h1>
+        <p>Explore information about this title in our library collection.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="detail-panel">
+            <div class="detail-cover">📖</div>
+
+            <div class="detail-content">
+                {% if book.category %}
+                    <span class="book-category">{{ book.category.name }}</span>
+                {% else %}
+                    <span class="book-category">Library Collection</span>
+                {% endif %}
+
+                <h2>{{ book.title }}</h2>
+                <p>Written by {{ book.author }}</p>
+
+                <div class="detail-row">
+                    <span>Book Title</span>
+                    <strong>{{ book.title }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Author</span>
+                    <strong>{{ book.author }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>ISBN</span>
+                    <strong>{{ book.isbn }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Category</span>
+                    <strong>{% if book.category %}{{ book.category.name }}{% else %}Not specified{% endif %}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Available Copies</span>
+                    <strong>{{ book.quantity }}</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Availability</span>
+                    {% if book.quantity > 0 %}
+                        <strong class="available">Available</strong>
+                    {% else %}
+                        <strong class="unavailable">Currently Unavailable</strong>
+                    {% endif %}
+                </div>
+
+                <div class="actions" style="margin-top:25px;">
+                    <a class="btn btn-gold" href="{% url 'login' %}">Student Login ↗</a>
+                    <a class="btn btn-outline" href="{% url 'institution_public_books' institution.institution_code %}">← Back to Books</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

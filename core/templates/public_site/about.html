@@ -1,0 +1,33 @@
+
+{% extends "public_site/base.html" %}
+{% block title %}About | {{ institution.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Who we are</span>
+        <h1>About <span class="gold-text">Our Library.</span></h1>
+        <p>Learn more about {{ institution.name }}.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="content-panel">
+            <h2 style="margin-bottom:18px;">{{ institution.name }}</h2>
+            <p>
+                Welcome to the digital library of {{ institution.name }}.
+                Our library provides access to an organized collection of books
+                to support learning, reading and knowledge discovery.
+            </p>
+            <p>
+                Visitors can explore the available collection, search for books
+                and learn about library services through this website.
+            </p>
+            <a class="btn btn-gold" href="{% url 'institution_public_books' institution.institution_code %}">
+                Explore Our Books →
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

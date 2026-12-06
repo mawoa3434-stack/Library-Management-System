@@ -1,4 +1,5 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,18 +13,21 @@
 
     <style>
         :root {
-            --navy: #101c35;
-            --navy-light: #1c3150;
-            --teal: #07877e;
-            --teal-light: #e7f7f4;
-            --text: #19263c;
-            --muted: #8390a4;
-            --border: #e8edf4;
-            --background: #f4f7fb;
+            --black: #080b12;
+            --navy: #101a2d;
+            --navy-light: #192943;
+            --gold: #d6aa45;
+            --gold-light: #fff4d7;
+            --gold-dark: #a87920;
+            --bg: #f5f3ee;
             --white: #ffffff;
-            --success: #087d61;
-            --warning: #b56c12;
-            --shadow: 0 5px 22px rgba(20, 35, 65, 0.045);
+            --text: #202638;
+            --muted: #788092;
+            --border: #e9e3d7;
+            --green: #16845b;
+            --red: #dc5252;
+            --orange: #d97706;
+            --shadow: 0 8px 28px rgba(8, 13, 24, .06);
         }
 
         * {
@@ -39,120 +43,148 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--background);
+            background: var(--bg);
             color: var(--text);
         }
 
-        /* Sidebar */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font-family: inherit;
+        }
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
 
         .sidebar {
             width: 260px;
-            height: 100vh;
+            flex-shrink: 0;
+            background: var(--black);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
             position: fixed;
             top: 0;
+            bottom: 0;
             left: 0;
-            background: var(--navy);
-            color: white;
-            padding: 28px 20px;
-            overflow-y: auto;
             z-index: 100;
+            overflow-y: auto;
         }
 
         .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 0 8px;
-            margin-bottom: 42px;
-        }
-
-        .brand-icon {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: rgba(255,255,255,0.10);
-            border-radius: 12px;
-            font-size: 25px;
+            padding: 0 12px 28px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
         }
 
         .brand h2 {
-            font-size: 19px;
+            font-size: 22px;
             font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand span {
+            color: var(--gold);
         }
 
         .brand p {
-            color: #9eabc2;
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            margin-top: 5px;
-        }
-
-        .menu-label {
-            color: #8290a9;
             font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.6px;
-            padding: 0 12px;
-            margin-bottom: 15px;
+            color: #9da9bb;
+            margin-top: 7px;
+            letter-spacing: 1.8px;
+            font-weight: 600;
         }
 
-        .sidebar a {
+        .nav-title {
+            font-size: 10px;
+            color: #8490a3;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 25px 12px 13px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 45px;
+            padding: 12px 13px;
+            border-radius: 9px;
+            color: #c5ccda;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(214,170,69,.12);
+            color: #f3d58f;
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(110deg, #b88930, #e7bd60);
+            color: #111827;
+            box-shadow: 0 5px 15px rgba(214,170,69,.18);
+        }
+
+        .nav-icon {
+            width: 22px;
+            flex-shrink: 0;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 18px;
+        }
+
+        .logout-btn {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 14px;
-            margin-bottom: 7px;
-            color: #c2cce0;
-            text-decoration: none;
-            border-radius: 10px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,.16);
+            background: rgba(255,255,255,.05);
+            color: white;
+            padding: 13px;
+            border-radius: 9px;
             font-size: 12px;
             font-weight: 600;
-            transition: 0.25s;
-        }
-
-        .sidebar a:hover {
-            background: #203451;
-            color: white;
-            transform: translateX(3px);
-        }
-
-        .sidebar a.active {
-            background: var(--teal);
-            color: white;
-            box-shadow: 0 5px 15px rgba(7,135,126,0.22);
-        }
-
-        .sidebar form {
-            margin-top: 35px;
-        }
-
-        .logout-button {
-            width: 100%;
-            padding: 14px;
-            background: #263650;
-            color: #ffb4b4;
-            border: 1px solid #394862;
-            border-radius: 10px;
             cursor: pointer;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 700;
             text-align: left;
-            transition: 0.2s;
+            transition: .2s;
         }
 
-        .logout-button:hover {
-            background: #493044;
+        .logout-btn:hover {
+            background: rgba(214,170,69,.15);
+            border-color: var(--gold);
+            color: #f3d58f;
         }
 
-        /* Main Layout */
+        /* MAIN CONTENT */
 
         .main {
             margin-left: 260px;
-            padding: 32px 38px;
-            min-height: 100vh;
+            width: calc(100% - 260px);
+            min-width: 0;
+            padding: 30px 36px;
         }
 
         .topbar {
@@ -163,593 +195,761 @@
             margin-bottom: 27px;
         }
 
-        .page-label {
-            color: var(--muted);
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.7px;
-            margin-bottom: 8px;
-        }
-
-        .topbar h2 {
-            font-size: 23px;
+        .topbar h1 {
+            font-size: 25px;
             font-weight: 800;
             color: var(--navy);
         }
 
-        .online-status {
-            background: #e5f7f1;
-            color: var(--success);
-            padding: 10px 15px;
-            border-radius: 30px;
-            font-size: 10px;
-            font-weight: 800;
-            white-space: nowrap;
+        .topbar p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 7px;
         }
 
-        /* Welcome Banner */
+        .profile-chip {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
 
-        .welcome-banner {
+        .avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            background: var(--gold-light);
+            color: var(--gold-dark);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .profile-chip strong {
+            font-size: 12px;
+            display: block;
+            color: var(--navy);
+        }
+
+        .profile-chip small {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(115deg, #080b12, #1b2d49);
+            padding: 30px;
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 27px;
             position: relative;
             overflow: hidden;
-            background: linear-gradient(120deg, #101c35, #1c405a);
-            padding: 38px;
-            border-radius: 17px;
-            margin-bottom: 25px;
-            color: white;
-            box-shadow: 0 10px 30px rgba(16,28,53,0.13);
+            border: 1px solid rgba(214,170,69,.22);
         }
 
-        .welcome-banner::after {
+        .welcome::after {
             content: "📚";
             position: absolute;
             right: 45px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 95px;
-            opacity: 0.13;
+            font-size: 75px;
+            opacity: .14;
         }
 
-        .welcome-tag {
-            display: inline-block;
-            background: rgba(255,255,255,0.12);
-            color: #70e0c2;
-            padding: 8px 12px;
-            border-radius: 7px;
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            margin-bottom: 17px;
+        .welcome::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(214,170,69,.15);
+            border-radius: 50%;
+            right: -65px;
+            top: -100px;
         }
 
-        .welcome-banner h1 {
-            font-size: 27px;
-            margin-bottom: 12px;
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
             position: relative;
             z-index: 1;
         }
 
-        .welcome-banner p {
-            max-width: 570px;
-            color: #c0ccdf;
+        .welcome h2 span {
+            color: #edc76f;
+        }
+
+        .welcome p {
             font-size: 12px;
-            line-height: 1.9;
+            color: #d0d8e5;
+            line-height: 1.8;
+            max-width: 570px;
             position: relative;
             z-index: 1;
         }
 
-        /* Statistics */
+        /* SECTIONS */
+
+        .section {
+            margin-bottom: 29px;
+            scroll-margin-top: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .section-heading h2::after {
+            content: "";
+            display: block;
+            width: 35px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+
+        /* STATISTICS */
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 17px;
-            margin-bottom: 25px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
         }
 
         .stat-card {
             background: white;
-            padding: 22px;
+            padding: 20px;
             border: 1px solid var(--border);
             border-radius: 13px;
             box-shadow: var(--shadow);
-            transition: 0.25s;
+            transition: .2s;
         }
 
         .stat-card:hover {
             transform: translateY(-3px);
+            border-color: var(--gold);
         }
 
         .stat-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 16px;
         }
 
         .stat-icon {
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 40px;
+            height: 40px;
             border-radius: 11px;
-            font-size: 21px;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            background: var(--gold-light);
+            color: var(--gold-dark);
         }
 
-        .icon-teal {
-            background: #e7f7f4;
-        }
-
-        .icon-blue {
-            background: #edf2ff;
-        }
-
-        .icon-orange {
-            background: #fff3e5;
-        }
-
-        .stat-card h3 {
-            font-size: 25px;
-            color: var(--navy);
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .stat-card p {
+        .stat-label {
             color: var(--muted);
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .stat-caption {
-            color: #a0aaba;
-            font-size: 9px;
+            font-size: 10px;
             font-weight: 700;
+            line-height: 1.5;
         }
 
-        /* Sections */
-
-        .section {
-            background: white;
-            padding: 28px;
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            margin-bottom: 25px;
-            box-shadow: var(--shadow);
-            scroll-margin-top: 20px;
-        }
-
-        .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 23px;
-            flex-wrap: wrap;
-        }
-
-        .section h2 {
+        .stat-value {
             color: var(--navy);
-            font-size: 17px;
+            font-size: 27px;
             font-weight: 800;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
         }
 
-        .section-subtitle {
+        .stat-note {
             color: var(--muted);
             font-size: 10px;
             margin-top: 7px;
         }
 
-        .section-badge {
-            background: var(--teal-light);
-            color: var(--teal);
-            padding: 8px 12px;
-            border-radius: 7px;
-            font-size: 10px;
-            font-weight: 800;
-        }
+        /* MINI STATS */
 
-        /* Profile */
-
-        .profile-info {
+        .mini-stats {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 14px;
         }
 
-        .info-box {
-            background: #f8fafc;
-            border: 1px solid #edf0f5;
-            padding: 19px;
-            border-radius: 11px;
-            transition: 0.2s;
-            min-width: 0;
+        .mini-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 18px 19px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
         }
 
-        .info-box:hover {
-            border-color: #9adbd0;
-            transform: translateY(-2px);
-        }
-
-        .info-box h4 {
+        .mini-card span {
             color: var(--muted);
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            margin-bottom: 11px;
+            font-size: 11px;
         }
 
-        .info-box p {
+        .mini-card strong {
+            display: block;
+            font-size: 21px;
+            color: var(--navy);
+            margin-top: 8px;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        /* PROFILE */
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .profile-item label {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 8px;
+        }
+
+        .profile-item p {
             color: var(--navy);
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 600;
             overflow-wrap: anywhere;
         }
 
-        .profile-message {
-            background: #fff8e9;
-            color: #94600b;
-            border: 1px solid #f5e4bc;
-            padding: 16px;
-            border-radius: 9px;
-            font-size: 12px;
-        }
-
-        /* Fine Card */
-
-        .fine-box {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            background: linear-gradient(110deg, #fff8eb, #fffdf7);
-            border: 1px solid #f3dfb9;
-            padding: 23px;
-            border-radius: 12px;
-            margin-top: 22px;
-        }
-
-        .fine-box h3 {
-            color: #94600b;
-            font-size: 12px;
-            margin-bottom: 9px;
-        }
-
-        .fine-box p {
-            color: #a47a3c;
-            font-size: 10px;
-            line-height: 1.7;
-        }
-
-        .fine-amount {
-            color: #9a5a06;
-            font-size: 25px;
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        /* Search */
+        /* SEARCH */
 
         .search-form {
             display: flex;
-            gap: 10px;
-            margin-bottom: 23px;
+            gap: 9px;
+            max-width: 500px;
         }
 
         .search-form input {
             flex: 1;
             min-width: 0;
-            padding: 14px 16px;
-            border: 1px solid #dfe5ed;
-            border-radius: 9px;
-            font-family: inherit;
-            font-size: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             outline: none;
-            transition: 0.2s;
+            font-size: 12px;
+            background: #fffefa;
         }
 
         .search-form input:focus {
-            border-color: var(--teal);
-            box-shadow: 0 0 0 3px rgba(7,135,126,0.08);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(214,170,69,.13);
         }
 
-        .search-form button {
-            padding: 13px 22px;
-            background: var(--teal);
-            color: white;
+        .search-btn {
             border: none;
-            border-radius: 9px;
+            background: var(--navy);
+            color: white;
+            padding: 0 19px;
+            min-height: 40px;
+            border-radius: 8px;
             cursor: pointer;
-            font-family: inherit;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
-            transition: 0.2s;
+            transition: .2s;
         }
 
-        .search-form button:hover {
-            background: #06665f;
+        .search-btn:hover {
+            background: var(--gold);
+            color: var(--black);
         }
 
-        /* Book Cards */
+        .clear-search {
+            font-size: 11px;
+            color: var(--gold-dark);
+            font-weight: 700;
+            align-self: center;
+        }
+
+        /* BOOKS */
 
         .book-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 17px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 19px;
         }
 
         .book-card {
             border: 1px solid var(--border);
-            padding: 21px;
-            border-radius: 12px;
-            transition: 0.25s;
-            background: white;
+            border-radius: 11px;
+            padding: 17px;
+            transition: .2s;
+            background: #fff;
             min-width: 0;
         }
 
         .book-card:hover {
-            transform: translateY(-4px);
-            border-color: #a5dcd2;
-            box-shadow: 0 9px 22px rgba(20,35,65,0.07);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
         }
 
-        .book-icon {
-            width: 43px;
-            height: 43px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--teal-light);
-            border-radius: 10px;
-            font-size: 21px;
-            margin-bottom: 15px;
+        .book-symbol {
+            width: 38px;
+            height: 38px;
+            background: var(--gold-light);
+            color: var(--gold-dark);
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            font-size: 18px;
+            margin-bottom: 13px;
         }
 
         .book-card h3 {
+            font-size: 13px;
             color: var(--navy);
-            font-size: 14px;
-            margin-bottom: 14px;
             line-height: 1.6;
+            margin-bottom: 6px;
             overflow-wrap: anywhere;
         }
 
-        .book-card p {
-            margin-bottom: 10px;
-            color: #718096;
+        .book-card .author {
             font-size: 11px;
-            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 13px;
             overflow-wrap: anywhere;
         }
 
-        .book-card strong {
-            color: #34445c;
+        .book-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 9px;
+            padding-top: 11px;
+            border-top: 1px solid var(--border);
         }
 
-        .quantity {
-            display: inline-block;
-            background: #e5f7f1;
-            color: var(--success);
-            padding: 8px 10px;
-            border-radius: 6px;
-            font-size: 9px;
-            font-weight: 800;
-            margin-top: 6px;
+        .book-meta small {
+            font-size: 10px;
+            color: var(--muted);
+            overflow-wrap: anywhere;
         }
 
-        /* Tables */
+        .stock {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: #e7f8ef;
+            color: var(--green);
+        }
 
-        .table-container {
+        .stock.empty {
+            background: #fff0f0;
+            color: var(--red);
+        }
+
+        .reserve-action {
             width: 100%;
+            margin-top: 12px;
+        }
+
+        .reserve-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--gold-dark);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* TABLE */
+
+        .table-wrap {
             overflow-x: auto;
-            border-radius: 9px;
+            width: 100%;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 680px;
-        }
-
-        th, td {
-            padding: 16px 13px;
-            text-align: left;
-            border-bottom: 1px solid #edf0f5;
-            font-size: 11px;
+            min-width: 800px;
         }
 
         th {
-            background: var(--navy);
-            color: white;
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
+            text-align: left;
+            color: #687286;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            padding: 14px 12px;
+            background: #f8f6f0;
+            border-bottom: 1px solid var(--border);
             white-space: nowrap;
         }
 
-        th:first-child {
-            border-radius: 7px 0 0 0;
-        }
-
-        th:last-child {
-            border-radius: 0 7px 0 0;
-        }
-
         td {
-            color: #536176;
+            padding: 15px 12px;
+            font-size: 11px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
         }
 
         tbody tr:hover {
-            background: #f8fafc;
+            background: #fffdf7;
+        }
+
+        .book-title {
+            color: var(--navy);
+            font-weight: 700;
         }
 
         .status {
             display: inline-block;
-            background: #e5f7f1;
-            color: var(--success);
-            padding: 7px 10px;
-            border-radius: 6px;
-            font-size: 9px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-issued {
+            background: #fff3df;
+            color: #b76b00;
+        }
+
+        .status-returned,
+        .status-paid {
+            background: #e5f8ee;
+            color: #13814f;
+        }
+
+        .status-due {
+            background: #fff0f0;
+            color: #c03939;
+        }
+
+        .status-none {
+            background: #eef2f7;
+            color: #64748b;
+        }
+
+        .fine-amount {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* FINE */
+
+        .fine-box {
+            background: linear-gradient(115deg, #080b12, #1b2d49);
+            border: 1px solid rgba(214,170,69,.22);
+            border-radius: 14px;
+            padding: 25px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .fine-box h3 {
+            font-size: 14px;
+            margin-bottom: 9px;
+            color: #f0cd7c;
+        }
+
+        .fine-box p {
+            font-size: 11px;
+            color: #c9d4e3;
+            line-height: 1.8;
+            max-width: 520px;
+        }
+
+        .fine-number {
+            font-size: 31px;
             font-weight: 800;
+            white-space: nowrap;
+            color: #f0cd7c;
         }
 
-        .not-returned {
-            background: #fff3e5;
-            color: var(--warning);
+        .fine-number small {
+            font-size: 13px;
+            font-weight: 500;
         }
 
-        .empty-message {
+        /* EMPTY */
+
+        .empty {
             text-align: center;
-            padding: 28px;
+            padding: 36px 15px;
             color: var(--muted);
             font-size: 12px;
+            line-height: 1.8;
         }
 
-        /* Footer */
+        .empty-icon {
+            font-size: 33px;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
 
         .footer {
+            border-top: 1px solid var(--border);
+            margin-top: 36px;
+            padding-top: 19px;
             text-align: center;
-            color: #98a3b2;
+            color: var(--muted);
             font-size: 10px;
-            padding: 25px 10px;
         }
 
-        /* Responsive */
+        /* TABLET */
 
         @media (max-width: 1100px) {
-            .profile-info {
+            .stats-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .stats-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 850px) {
-            .sidebar {
-                width: 220px;
+            .book-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .main {
-                margin-left: 220px;
-                padding: 24px;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .stat-card:last-child {
-                grid-column: span 2;
+                padding: 26px 24px;
             }
         }
 
-        @media (max-width: 650px) {
+        /* MOBILE NAVIGATION */
+
+        @media (max-width: 760px) {
+            .layout {
+                display: block;
+            }
+
             .sidebar {
+                position: sticky;
+                top: 0;
+                bottom: auto;
                 width: 100%;
                 height: auto;
-                position: relative;
-                padding: 18px;
+                padding: 10px 12px;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+                overflow: visible;
             }
 
-            .brand {
-                margin-bottom: 20px;
+            .brand,
+            .nav-title {
+                display: none;
             }
 
-            .menu-label {
-                margin-top: 10px;
+            .nav-links {
+                flex: 1;
+                min-width: 0;
+                flex-direction: row;
+                gap: 6px;
+                overflow-x: auto;
+                scrollbar-width: thin;
+                scrollbar-color: var(--gold) transparent;
+                padding: 2px 0 6px;
             }
 
-            .sidebar a {
-                display: inline-flex;
-                padding: 10px;
-                margin: 3px 2px;
-                font-size: 10px;
+            .nav-links a {
+                flex: 0 0 auto;
+                min-height: 39px;
+                padding: 10px 12px;
+                gap: 7px;
+                font-size: 11px;
+                white-space: nowrap;
             }
 
-            .sidebar form {
-                margin-top: 15px;
+            .nav-icon {
+                width: auto;
+                font-size: 15px;
             }
 
-            .logout-button {
-                text-align: center;
+            .sidebar-bottom {
+                flex-shrink: 0;
+                margin-top: 0;
+                border-top: none;
+                border-left: 1px solid rgba(255,255,255,.15);
+                padding: 0 0 0 9px;
+            }
+
+            .logout-btn {
+                width: auto;
+                min-height: 39px;
+                padding: 9px 11px;
+                justify-content: center;
+                font-size: 11px;
             }
 
             .main {
                 margin-left: 0;
-                padding: 16px;
+                width: 100%;
+                padding: 22px 17px;
             }
 
-            .topbar h2 {
-                font-size: 18px;
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .welcome {
+                padding: 24px 20px;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
+            }
+
+            .welcome::after {
+                right: 15px;
+                font-size: 48px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 480px) {
+            .main {
+                padding: 19px 12px;
             }
 
             .topbar {
                 align-items: flex-start;
             }
 
-            .welcome-banner {
-                padding: 25px;
+            .topbar h1 {
+                font-size: 18px;
             }
 
-            .welcome-banner::after {
-                right: 10px;
-                font-size: 65px;
-            }
-
-            .welcome-banner h1 {
-                font-size: 21px;
-            }
-
-            .welcome-banner p {
+            .topbar p {
                 font-size: 11px;
-                max-width: 90%;
+            }
+
+            .profile-chip {
+                padding: 6px;
+            }
+
+            .profile-chip > div:last-child {
+                display: none;
+            }
+
+            .avatar {
+                width: 35px;
+                height: 35px;
             }
 
             .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .stat-value {
+                font-size: 22px;
+            }
+
+            .stat-label {
+                font-size: 9px;
+            }
+
+            .stat-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .book-grid {
                 grid-template-columns: 1fr;
             }
 
-            .stat-card:last-child {
-                grid-column: auto;
+            .panel {
+                padding: 15px;
             }
 
-            .section {
-                padding: 19px;
-            }
-
-            .profile-info {
+            .profile-grid {
                 grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .mini-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
             }
 
             .search-form {
-                flex-direction: column;
+                width: 100%;
+                flex-wrap: wrap;
             }
 
-            .search-form button {
+            .search-form input {
                 width: 100%;
+                flex-basis: 100%;
+            }
+
+            .search-btn {
+                min-height: 39px;
             }
 
             .fine-box {
-                flex-direction: column;
                 align-items: flex-start;
+                flex-direction: column;
+                padding: 20px;
             }
 
-            .online-status {
-                font-size: 8px;
-                padding: 8px 10px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
+            .fine-number {
+                font-size: 27px;
             }
 
-            * {
-                transition: none !important;
+            .nav-links a {
+                padding: 9px 10px;
             }
         }
     </style>
@@ -757,350 +957,567 @@
 
 <body>
 
-    <!-- Sidebar -->
+<div class="layout">
+
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
         <div class="brand">
-            <div class="brand-icon">📚</div>
-            <div>
-                <h2>My Library</h2>
-                <p>MANAGEMENT SYSTEM</p>
-            </div>
+            <h2>MY <span>LIBRARY</span></h2>
+            <p>STUDENT PORTAL</p>
         </div>
 
-        <div class="menu-label">STUDENT MENU</div>
+        <div class="nav-title">MAIN MENU</div>
 
-        <a href="#dashboard" class="active">🏠 Dashboard</a>
-        <a href="#profile">👤 My Profile</a>
-        <a href="#books">📖 Available Books</a>
-        <a href="#issued">📋 My Issued Books</a>
-        <a href="#fine">💰 Fine Information</a>
+        <nav class="nav-links">
 
-        <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="logout-button">
-                🚪 Logout
-            </button>
-        </form>
+            <a href="#dashboard" class="active">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#profile">
+                <span class="nav-icon">♙</span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#books">
+                <span class="nav-icon">▤</span>
+                <span>Browse Books</span>
+            </a>
+
+            <a href="{% url 'my_reservations' %}">
+                <span class="nav-icon">📚</span>
+                <span>My Reservations</span>
+            </a>
+
+            <a href="#issued">
+                <span class="nav-icon">▣</span>
+                <span>My Issue History</span>
+            </a>
+
+            <a href="#fine">
+                <span class="nav-icon">৳</span>
+                <span>My Fine</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    <span>↪</span>
+                    <span class="logout-text">Logout</span>
+                </button>
+            </form>
+        </div>
 
     </aside>
 
-
-    <!-- Main Content -->
+    <!-- MAIN CONTENT -->
 
     <main class="main">
 
-        <!-- Topbar -->
+        <header class="topbar" id="dashboard">
 
-        <div class="topbar">
             <div>
-                <div class="page-label">STUDENT WORKSPACE</div>
-                <h2>My Dashboard</h2>
+                <h1>Student Dashboard</h1>
+                <p>Welcome to your personal library portal.</p>
             </div>
 
-            <div class="online-status">● SYSTEM ONLINE</div>
-        </div>
+            {% if student %}
+            <div class="profile-chip">
+                <div class="avatar">
+                    {{ student.name|first|upper }}
+                </div>
+                <div>
+                    <strong>{{ student.name }}</strong>
+                    <small>{{ student.student_id }}</small>
+                </div>
+            </div>
+            {% endif %}
 
+        </header>
 
-        <!-- Welcome Banner -->
+        <!-- WELCOME -->
 
-        <section class="welcome-banner" id="dashboard">
+        <section class="welcome">
 
-            <div class="welcome-tag">STUDENT PORTAL</div>
+            {% if student %}
 
-            <h1>Welcome, {{ request.user.username }}! 👋</h1>
+                <h2>Hello, <span>{{ student.name }}</span>! 👋</h2>
 
-            <p>
-                Welcome to your Student Library Dashboard.
-                Explore available books, manage your reading activities
-                and check your library information.
-            </p>
+                <p>
+                    Welcome back to your library. Explore available books,
+                    check your issued books, and keep track of your library records.
+                </p>
+
+            {% else %}
+
+                <h2>Welcome to My Library!</h2>
+
+                <p>
+                    Your student profile is not linked yet.
+                    Please contact your institution administrator.
+                </p>
+
+            {% endif %}
 
         </section>
 
+        {% if student %}
 
-        <!-- Statistics Cards -->
+        <!-- MAIN STATISTICS -->
 
-        <div class="stats-grid">
+        <section class="section">
 
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon icon-teal">📚</div>
-                    <span class="stat-caption">LIBRARY</span>
+            <div class="section-heading">
+                <div>
+                    <h2>Library Overview</h2>
+                    <p>Your institution's current library statistics</p>
                 </div>
-
-                <h3>{{ books|length }}</h3>
-                <p>Available Books</p>
             </div>
 
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon icon-blue">📋</div>
-                    <span class="stat-caption">ACTIVITY</span>
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL BOOK TITLES</span>
+                        <div class="stat-icon">📚</div>
+                    </div>
+                    <div class="stat-value">{{ total_book_titles }}</div>
+                    <div class="stat-note">Total different books</div>
                 </div>
 
-                <h3>{{ issues|length }}</h3>
-                <p>My Book Records</p>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon icon-orange">💰</div>
-                    <span class="stat-caption">PAYMENT</span>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">AVAILABLE TITLES</span>
+                        <div class="stat-icon">✓</div>
+                    </div>
+                    <div class="stat-value">{{ available_titles }}</div>
+                    <div class="stat-note">Titles currently in stock</div>
                 </div>
 
-                <h3>{{ total_fine }} ৳</h3>
-                <p>My Total Fine</p>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">CURRENTLY ISSUED</span>
+                        <div class="stat-icon">📖</div>
+                    </div>
+                    <div class="stat-value">{{ currently_issued }}</div>
+                    <div class="stat-note">Books not yet returned</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">OUTSTANDING FINE</span>
+                        <div class="stat-icon">৳</div>
+                    </div>
+                    <div class="stat-value">{{ total_fine }} ৳</div>
+                    <div class="stat-note">Unpaid calculated fine</div>
+                </div>
+
             </div>
 
-        </div>
+        </section>
 
+        <!-- ADDITIONAL STATISTICS -->
 
-        <!-- Student Profile -->
+        <section class="section">
+
+            <div class="mini-stats">
+
+                <div class="mini-card">
+                    <span>Total Book Copies in Stock</span>
+                    <strong>{{ available_copies }}</strong>
+                </div>
+
+                <div class="mini-card">
+                    <span>Total Issue Records</span>
+                    <strong>{{ total_issue_records }}</strong>
+                </div>
+
+                <div class="mini-card">
+                    <span>Returned Books</span>
+                    <strong>{{ returned_books }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
 
         <section class="section" id="profile">
 
             <div class="section-heading">
                 <div>
-                    <h2>👤 My Profile</h2>
-                    <p class="section-subtitle">
-                        Your registered student information
-                    </p>
+                    <h2>My Profile</h2>
+                    <p>Your registered student information</p>
                 </div>
-
-                <span class="section-badge">STUDENT PROFILE</span>
             </div>
 
-            {% if student %}
+            <div class="panel">
 
-            <div class="profile-info">
+                <div class="profile-grid">
 
-                <div class="info-box">
-                    <h4>STUDENT NAME</h4>
-                    <p>{{ student.name }}</p>
-                </div>
+                    <div class="profile-item">
+                        <label>Full Name</label>
+                        <p>{{ student.name|default:"Not available" }}</p>
+                    </div>
 
-                <div class="info-box">
-                    <h4>STUDENT ID</h4>
-                    <p>{{ student.student_id }}</p>
-                </div>
+                    <div class="profile-item">
+                        <label>Student ID</label>
+                        <p>{{ student.student_id|default:"Not available" }}</p>
+                    </div>
 
-                <div class="info-box">
-                    <h4>DEPARTMENT</h4>
-                    <p>{{ student.department }}</p>
-                </div>
+                    <div class="profile-item">
+                        <label>Department</label>
+                        <p>{{ student.department|default:"Not available" }}</p>
+                    </div>
 
-                <div class="info-box">
-                    <h4>PHONE NUMBER</h4>
-                    <p>{{ student.phone }}</p>
-                </div>
+                    <div class="profile-item">
+                        <label>Phone Number</label>
+                        <p>{{ student.phone|default:"Not available" }}</p>
+                    </div>
 
-            </div>
+                    <div class="profile-item">
+                        <label>Institution</label>
+                        <p>{{ student.institution.name|default:"Not available" }}</p>
+                    </div>
 
-            {% else %}
+                    <div class="profile-item">
+                        <label>Username</label>
+                        <p>{{ request.user.username }}</p>
+                    </div>
 
-            <div class="profile-message">
-                Your student profile is not linked to this account.
-            </div>
-
-            {% endif %}
-
-
-            <!-- Fine Information -->
-
-            <div class="fine-box" id="fine">
-
-                <div>
-                    <h3>💰 MY TOTAL FINE</h3>
-                    <p>
-                        Your current calculated library fine amount.
-                        Please contact the library administrator for payment assistance.
-                    </p>
-                </div>
-
-                <div class="fine-amount">
-                    {{ total_fine }} Taka
                 </div>
 
             </div>
 
         </section>
 
-
-        <!-- Available Books -->
+        <!-- BOOK COLLECTION -->
 
         <section class="section" id="books">
 
             <div class="section-heading">
                 <div>
-                    <h2>📖 Available Books</h2>
-                    <p class="section-subtitle">
-                        Explore and search books in the library
+                    <h2>Browse Library Books</h2>
+                    <p>
+                        {{ total_book_titles }} total titles ·
+                        {{ available_titles }} available ·
+                        {{ unavailable_titles }} unavailable
                     </p>
                 </div>
-
-                <span class="section-badge">
-                    {{ books|length }} BOOKS
-                </span>
             </div>
 
+            <div class="panel">
 
-            <form method="GET" class="search-form">
+                <form method="GET" action="{% url 'user_dashboard' %}" class="search-form">
 
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Search by book title or author..."
-                    value="{{ query }}"
-                >
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search by book title or author..."
+                        value="{{ query }}"
+                    >
 
-                <button type="submit">🔍 Search Books</button>
+                    <button type="submit" class="search-btn">Search</button>
 
-            </form>
+                    {% if query %}
+                    <a href="{% url 'user_dashboard' %}" class="clear-search">
+                        Clear
+                    </a>
+                    {% endif %}
 
+                </form>
 
-            <div class="book-grid">
+                {% if books %}
 
-                {% for book in books %}
+                <div class="book-grid">
 
-                <div class="book-card">
+                    {% for book in books %}
 
-                    <div class="book-icon">📚</div>
+                    <article class="book-card">
 
-                    <h3>{{ book.title }}</h3>
+                        <div class="book-symbol">📘</div>
 
-                    <p>
-                        <strong>Author:</strong>
-                        {{ book.author }}
-                    </p>
+                        <h3>{{ book.title }}</h3>
 
-                    <p>
-                        <strong>ISBN:</strong>
-                        {{ book.isbn }}
-                    </p>
+                        <p class="author">By {{ book.author }}</p>
 
-                    <span class="quantity">
-                        Available Quantity: {{ book.quantity }}
-                    </span>
+                        <div class="book-meta">
+
+                            <small>ISBN: {{ book.isbn }}</small>
+
+                            {% if book.available_to_borrow > 0 %}
+
+                                <span class="stock">
+                                    {{ book.available_to_borrow }} Available
+                                </span>
+
+                            {% else %}
+
+                                <span class="stock empty">Out of Stock</span>
+
+                            {% endif %}
+
+                        </div>
+
+                        {% if book.available_to_borrow <= 0 %}
+
+                            {% if not book.has_active_reservation %}
+
+                                <form method="post"
+                                      action="{% url 'reserve_book' book.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="search-btn reserve-action">
+                                        Reserve Book
+                                    </button>
+                                </form>
+
+                            {% else %}
+
+                                <a href="{% url 'my_reservations' %}" class="reserve-link">
+                                    View My Reservation →
+                                </a>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </article>
+
+                    {% endfor %}
 
                 </div>
 
-                {% empty %}
+                {% else %}
 
-                <p class="empty-message">No books found.</p>
+                <div class="empty">
+                    <div class="empty-icon">🔍</div>
 
-                {% endfor %}
+                    {% if query %}
+                        No books found matching "{{ query }}".
+                    {% else %}
+                        No books are currently registered in your institution's library.
+                    {% endif %}
+                </div>
+
+                {% endif %}
 
             </div>
 
         </section>
 
-
-        <!-- My Issued Books -->
+        <!-- ISSUE HISTORY -->
 
         <section class="section" id="issued">
 
             <div class="section-heading">
                 <div>
-                    <h2>📋 My Issued Books</h2>
-                    <p class="section-subtitle">
-                        Your book issue and return history
+                    <h2>My Issue History</h2>
+                    <p>
+                        {{ total_issue_records }} total records ·
+                        {{ currently_issued }} currently issued ·
+                        {{ returned_books }} returned
                     </p>
                 </div>
-
-                <span class="section-badge">
-                    {{ issues|length }} RECORDS
-                </span>
             </div>
 
+            <div class="panel">
 
-            <div class="table-container">
+                {% if issues %}
 
-                <table>
+                <div class="table-wrap">
 
-                    <thead>
-                        <tr>
-                            <th>BOOK NAME</th>
-                            <th>AUTHOR</th>
-                            <th>ISSUE DATE</th>
-                            <th>RETURN DATE</th>
-                            <th>STATUS</th>
-                            <th>FINE</th>
-                        </tr>
-                    </thead>
+                    <table>
 
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Book Status</th>
+                                <th>Fine</th>
+                                <th>Payment Status</th>
+                            </tr>
+                        </thead>
 
-                    <tbody>
+                        <tbody>
 
-                        {% for issue in issues %}
+                            {% for issue in issues %}
 
-                        <tr>
+                            <tr>
 
-                            <td>{{ issue.book.title }}</td>
+                                <td>
+                                    <span class="book-title">{{ issue.book.title }}</span>
+                                </td>
 
-                            <td>{{ issue.book.author }}</td>
+                                <td>{{ issue.issue_date|date:"d M Y" }}</td>
 
-                            <td>{{ issue.issue_date }}</td>
+                                <td>{{ issue.due_date|date:"d M Y" }}</td>
 
-                            <td>
-                                {% if issue.return_date %}
-                                    {{ issue.return_date }}
-                                {% else %}
-                                    Not Returned Yet
-                                {% endif %}
-                            </td>
+                                <td>
+                                    {% if issue.return_date %}
+                                        {{ issue.return_date|date:"d M Y" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
 
-                            <td>
+                                <td>
+                                    {% if issue.return_date %}
+                                        <span class="status status-returned">Returned</span>
+                                    {% else %}
+                                        <span class="status status-issued">Issued</span>
+                                    {% endif %}
+                                </td>
 
-                                {% if issue.return_date %}
-
-                                    <span class="status">
-                                        Returned
+                                <td>
+                                    <span class="fine-amount">
+                                        {{ issue.fine_amount }} ৳
                                     </span>
+                                </td>
 
-                                {% else %}
+                                <td>
+                                    {% if issue.fine_status == "Paid" %}
+                                        <span class="status status-paid">Paid</span>
+                                    {% elif issue.fine_status == "Due" %}
+                                        <span class="status status-due">Unpaid</span>
+                                    {% else %}
+                                        <span class="status status-none">No Fine</span>
+                                    {% endif %}
+                                </td>
 
-                                    <span class="status not-returned">
-                                        Issued
-                                    </span>
+                            </tr>
 
-                                {% endif %}
+                            {% endfor %}
 
-                            </td>
+                        </tbody>
 
-                            <td>
-                                {{ issue.calculate_fine }} Taka
-                            </td>
+                    </table>
 
-                        </tr>
+                </div>
 
-                        {% empty %}
+                {% else %}
 
-                        <tr>
-                            <td colspan="6" class="empty-message">
-                                You have not issued any books yet.
-                            </td>
-                        </tr>
+                <div class="empty">
+                    <div class="empty-icon">📖</div>
+                    You have not issued any books yet.
+                </div>
 
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
+                {% endif %}
 
             </div>
 
         </section>
 
+        <!-- FINE INFORMATION -->
 
-        <!-- Footer -->
+        <section class="section" id="fine">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Fine Information</h2>
+                    <p>Your calculated outstanding library fine</p>
+                </div>
+            </div>
+
+            <div class="fine-box">
+
+                <div>
+                    <h3>Outstanding Fine Balance</h3>
+                    <p>
+                        This amount includes only unpaid calculated fines.
+                        If you have a fine, please contact your library administrator
+                        for payment.
+                    </p>
+                </div>
+
+                <div class="fine-number">
+                    {{ total_fine }} <small>৳</small>
+                </div>
+
+            </div>
+
+            <div class="mini-stats" style="margin-top: 15px;">
+
+                <div class="mini-card">
+                    <span>Records with Unpaid Fine</span>
+                    <strong>{{ fine_due_records }}</strong>
+                </div>
+
+                <div class="mini-card">
+                    <span>Paid Fine Records</span>
+                    <strong>{{ paid_fine_records }}</strong>
+                </div>
+
+                <div class="mini-card">
+                    <span>Current Outstanding Amount</span>
+                    <strong>{{ total_fine }} ৳</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
 
         <footer class="footer">
             © 2026 My Library Management System. All rights reserved.
         </footer>
 
     </main>
+
+</div>
+
+<script>
+    // Highlight the dashboard section currently being viewed.
+    const sections = document.querySelectorAll(
+        "main section[id], main header[id]"
+    );
+
+    const navLinks = document.querySelectorAll(
+        '.nav-links a[href^="#"]'
+    );
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        navLinks.forEach(link => {
+                            link.classList.remove("active");
+
+                            if (
+                                link.getAttribute("href") ===
+                                "#" + entry.target.id
+                            ) {
+                                link.classList.add("active");
+                            }
+                        });
+
+                    }
+
+                });
+
+            },
+            {
+                rootMargin: "-25% 0px -65% 0px"
+            }
+        );
+
+        sections.forEach(section => observer.observe(section));
+    }
+</script>
 
 </body>
 </html>

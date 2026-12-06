@@ -15,13 +15,12 @@
             --navy: #14243a;
             --navy-light: #1e3553;
             --teal: #0d9488;
-            --teal-light: #ccfbf1;
             --background: #f4f7fb;
             --white: #ffffff;
             --text: #253449;
             --muted: #8491a3;
             --border: #e8edf3;
-            --shadow: 0 8px 28px rgba(20, 36, 58, 0.06);
+            --shadow: 0 8px 28px rgba(20,36,58,.06);
         }
 
         * {
@@ -44,7 +43,7 @@
             top: 0;
             left: 0;
             background: var(--navy);
-            color: var(--white);
+            color: white;
             padding: 28px 18px;
             display: flex;
             flex-direction: column;
@@ -57,7 +56,7 @@
             align-items: center;
             gap: 12px;
             padding: 5px 10px 30px;
-            border-bottom: 1px solid rgba(255,255,255,0.10);
+            border-bottom: 1px solid rgba(255,255,255,.1);
             margin-bottom: 27px;
         }
 
@@ -74,7 +73,6 @@
         .brand h2 {
             font-size: 19px;
             font-weight: 800;
-            letter-spacing: -0.5px;
         }
 
         .brand p {
@@ -103,7 +101,7 @@
             margin-bottom: 5px;
             font-size: 13px;
             font-weight: 500;
-            transition: 0.25s;
+            transition: .25s;
         }
 
         .sidebar nav a span {
@@ -129,8 +127,8 @@
         }
 
         .sidebar-note {
-            background: rgba(255,255,255,0.07);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.08);
             border-radius: 12px;
             padding: 15px;
             margin-bottom: 17px;
@@ -155,19 +153,18 @@
         .logout-button {
             width: 100%;
             padding: 13px;
-            background: rgba(239,68,68,0.12);
+            background: rgba(239,68,68,.12);
             color: #fca5a5;
-            border: 1px solid rgba(239,68,68,0.15);
+            border: 1px solid rgba(239,68,68,.15);
             border-radius: 9px;
             cursor: pointer;
             text-align: left;
             font-size: 13px;
             font-weight: 600;
-            transition: 0.25s;
         }
 
         .logout-button:hover {
-            background: rgba(239,68,68,0.22);
+            background: rgba(239,68,68,.22);
         }
 
         .main {
@@ -188,7 +185,6 @@
             font-size: 25px;
             font-weight: 800;
             color: var(--navy);
-            letter-spacing: -0.8px;
         }
 
         .page-heading p {
@@ -201,7 +197,7 @@
             display: flex;
             align-items: center;
             gap: 11px;
-            background: var(--white);
+            background: white;
             padding: 9px 15px;
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -210,7 +206,7 @@
         .avatar {
             width: 36px;
             height: 36px;
-            background: var(--teal-light);
+            background: #ccfbf1;
             color: #0f766e;
             display: grid;
             place-items: center;
@@ -229,7 +225,7 @@
         }
 
         .welcome-banner {
-            background: linear-gradient(115deg, #14243a, #24506b);
+            background: linear-gradient(115deg,#14243a,#24506b);
             color: white;
             padding: 30px 32px;
             border-radius: 17px;
@@ -238,8 +234,8 @@
             justify-content: space-between;
             align-items: center;
             gap: 20px;
-            overflow: hidden;
             position: relative;
+            overflow: hidden;
             box-shadow: var(--shadow);
         }
 
@@ -250,7 +246,7 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: 75px;
-            opacity: 0.13;
+            opacity: .13;
         }
 
         .welcome-banner h2 {
@@ -265,8 +261,8 @@
         }
 
         .welcome-tag {
-            background: rgba(45,212,191,0.16);
-            border: 1px solid rgba(45,212,191,0.3);
+            background: rgba(45,212,191,.16);
+            border: 1px solid rgba(45,212,191,.3);
             color: #99f6e4;
             border-radius: 30px;
             padding: 9px 14px;
@@ -275,6 +271,10 @@
             white-space: nowrap;
             position: relative;
             z-index: 1;
+        }
+
+        .section {
+            margin-bottom: 32px;
         }
 
         .section-heading {
@@ -299,23 +299,23 @@
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(5,minmax(0,1fr));
             gap: 17px;
         }
 
         .card {
-            background: var(--white);
+            background: white;
             border: 1px solid var(--border);
             padding: 21px 18px;
             border-radius: 14px;
             box-shadow: var(--shadow);
-            transition: 0.25s;
+            transition: .25s;
             min-width: 0;
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(20,36,58,0.10);
+            box-shadow: 0 12px 30px rgba(20,36,58,.1);
         }
 
         .card-top {
@@ -333,6 +333,7 @@
             place-items: center;
             border-radius: 12px;
             font-size: 20px;
+            flex-shrink: 0;
         }
 
         .blue { background: #e8f0ff; }
@@ -340,20 +341,20 @@
         .orange { background: #fff1df; }
         .green { background: #e0f7ed; }
         .red { background: #ffe9e9; }
+        .teal { background: #ccfbf1; }
 
         .card-label {
             color: var(--muted);
-            font-size: 11px;
-            font-weight: 600;
+            font-size: 10px;
+            font-weight: 700;
             line-height: 1.5;
         }
 
         .card h3 {
             color: var(--navy);
-            font-size: 29px;
+            font-size: 28px;
             font-weight: 800;
             margin-top: 8px;
-            letter-spacing: -1px;
             overflow-wrap: anywhere;
         }
 
@@ -361,6 +362,7 @@
             font-size: 10px;
             color: #9aa6b5;
             margin-top: 7px;
+            line-height: 1.5;
         }
 
         .quick-section {
@@ -369,7 +371,7 @@
 
         .quick-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3,minmax(0,1fr));
             gap: 16px;
         }
 
@@ -383,7 +385,7 @@
             border-radius: 12px;
             text-decoration: none;
             color: var(--text);
-            transition: 0.25s;
+            transition: .25s;
         }
 
         .quick-link:hover {
@@ -414,6 +416,82 @@
             margin-top: 5px;
         }
 
+        .activity-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .activity-table th {
+            background: #f8fafc;
+            color: #718096;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: 15px 18px;
+        }
+
+        .activity-table td {
+            padding: 15px 18px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text);
+        }
+
+        .activity-table tr:hover td {
+            background: #fbfdff;
+        }
+
+        .activity-table strong {
+            font-size: 11px;
+            color: var(--navy);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-issued {
+            background: #fff1df;
+            color: #b45309;
+        }
+
+        .status-returned {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-paid {
+            background: #ccfbf1;
+            color: #0f766e;
+        }
+
+        .empty-state {
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .empty-state span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
         .footer {
             text-align: center;
             margin-top: 45px;
@@ -423,13 +501,13 @@
             font-size: 11px;
         }
 
-        @media (max-width: 1250px) {
+        @media(max-width:1250px) {
             .cards {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(3,minmax(0,1fr));
             }
         }
 
-        @media (max-width: 850px) {
+        @media(max-width:850px) {
             .sidebar {
                 width: 220px;
             }
@@ -440,19 +518,18 @@
             }
 
             .cards {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2,minmax(0,1fr));
             }
 
             .quick-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2,minmax(0,1fr));
             }
         }
 
-        @media (max-width: 600px) {
+        @media(max-width:600px) {
             .sidebar {
                 width: 100%;
                 height: auto;
-                max-height: none;
                 position: relative;
                 padding: 18px;
             }
@@ -464,7 +541,7 @@
 
             .sidebar nav {
                 display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2,minmax(0,1fr));
                 gap: 5px;
             }
 
@@ -472,10 +549,6 @@
                 font-size: 11px;
                 padding: 11px 8px;
                 margin: 0;
-            }
-
-            .nav-label {
-                margin-bottom: 10px;
             }
 
             .sidebar-bottom {
@@ -518,7 +591,7 @@
             }
 
             .cards {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2,minmax(0,1fr));
                 gap: 11px;
             }
 
@@ -527,19 +600,23 @@
             }
 
             .card h3 {
-                font-size: 25px;
-            }
-
-            .card-label {
-                font-size: 10px;
+                font-size: 24px;
             }
 
             .quick-grid {
                 grid-template-columns: 1fr;
             }
+
+            .activity-box {
+                overflow-x: auto;
+            }
+
+            .activity-table {
+                min-width: 620px;
+            }
         }
 
-        @media (max-width: 360px) {
+        @media(max-width:360px) {
             .cards {
                 grid-template-columns: 1fr;
             }
@@ -549,180 +626,308 @@
 
 <body>
 
-    <aside class="sidebar">
+<aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">📚</div>
+    <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+            <h2>My Library</h2>
+            <p>MANAGEMENT SYSTEM</p>
+        </div>
+    </div>
+
+    <p class="nav-label">MAIN MENU</p>
+
+    <nav>
+        <a href="/" class="active"><span>🏠</span> Dashboard</a>
+        <a href="{% url 'book_list' %}"><span>📖</span> Books</a>
+        <a href="{% url 'add_book' %}"><span>➕</span> Add Book</a>
+        <a href="{% url 'student_list' %}"><span>👨‍🎓</span> Students</a>
+        <a href="{% url 'add_student' %}"><span>➕</span> Add Student</a>
+        <a href="{% url 'issue_book' %}"><span>📤</span> Issue Books</a>
+        <a href="{% url 'issue_list' %}"><span>📥</span> Issue / Return</a>
+        <a href="{% url 'fine_report' %}"><span>💰</span> Fine Report</a>
+        <a href="{% url 'fine_payment' %}"><span>💳</span> Fine Payment</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-note">
+            <strong>📘 Library Workspace</strong>
+            <p>Manage your books, students and daily library activities from one place.</p>
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">
+                🚪 &nbsp; Logout
+            </button>
+        </form>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="page-heading">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome back! Here's what's happening in your library.</p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="avatar">A</div>
             <div>
-                <h2>My Library</h2>
-                <p>MANAGEMENT SYSTEM</p>
+                <strong>Administrator</strong>
+                <small>Library Management</small>
+            </div>
+        </div>
+    </header>
+
+    <section class="welcome-banner">
+        <div>
+            <h2>Welcome to Your Library! 👋</h2>
+            <p>
+                Manage your library operations efficiently.<br>
+                Monitor books, students, issued books and fine records.
+            </p>
+        </div>
+        <div class="welcome-tag">● SYSTEM ONLINE</div>
+    </section>
+
+    <!-- BOOK AND MEMBER STATISTICS -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>📊 Library Overview</h2>
+                <p>A quick summary of your library statistics</p>
             </div>
         </div>
 
-        <p class="nav-label">MAIN MENU</p>
+        <div class="cards">
 
-        <nav>
-            <a href="/" class="active"><span>🏠</span> Dashboard</a>
-            <a href="{% url 'book_list' %}"><span>📖</span> Books</a>
-            <a href="{% url 'add_book' %}"><span>➕</span> Add Book</a>
-            <a href="{% url 'student_list' %}"><span>👨‍🎓</span> Students</a>
-            <a href="{% url 'add_student' %}"><span>➕</span> Add Student</a>
-            <a href="{% url 'issue_book' %}"><span>📤</span> Issue Books</a>
-            <a href="{% url 'issue_list' %}"><span>📥</span> Issue / Return</a>
-            <a href="{% url 'fine_report' %}"><span>💰</span> Fine Report</a>
-            <a href="{% url 'fine_payment' %}"><span>💳</span> Fine Payment</a>
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="sidebar-note">
-                <strong>📘 Library Workspace</strong>
-                <p>Manage your books, students and daily library activities from one place.</p>
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">TOTAL BOOK TITLES</span>
+                    <div class="card-icon blue">📚</div>
+                </div>
+                <h3>{{ total_books|default:0 }}</h3>
+                <p class="card-caption">Book titles in the library</p>
             </div>
 
-            <form method="POST" action="{% url 'logout' %}" class="logout-form">
-                {% csrf_token %}
-                <button type="submit" class="logout-button">
-                    🚪 &nbsp; Logout
-                </button>
-            </form>
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">AVAILABLE TITLES</span>
+                    <div class="card-icon teal">📖</div>
+                </div>
+                <h3>{{ available_titles|default:0 }}</h3>
+                <p class="card-caption">Titles currently available</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">AVAILABLE COPIES</span>
+                    <div class="card-icon green">📗</div>
+                </div>
+                <h3>{{ available_copies|default:0 }}</h3>
+                <p class="card-caption">Total copies available to issue</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">TOTAL STUDENTS</span>
+                    <div class="card-icon purple">👨‍🎓</div>
+                </div>
+                <h3>{{ total_students|default:0 }}</h3>
+                <p class="card-caption">Registered students</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">CURRENTLY ISSUED</span>
+                    <div class="card-icon orange">📤</div>
+                </div>
+                <h3>{{ issued_books|default:0 }}</h3>
+                <p class="card-caption">Books not yet returned</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">RETURNED BOOKS</span>
+                    <div class="card-icon green">✅</div>
+                </div>
+                <h3>{{ returned_books|default:0 }}</h3>
+                <p class="card-caption">Successfully returned records</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">TOTAL FINE</span>
+                    <div class="card-icon red">💰</div>
+                </div>
+                <h3>{{ total_fine|default:0 }} ৳</h3>
+                <p class="card-caption">Calculated fine amount</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">PAID FINE</span>
+                    <div class="card-icon teal">💳</div>
+                </div>
+                <h3>{{ paid_fine|default:0 }} ৳</h3>
+                <p class="card-caption">Fine payments recorded</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">PENDING FINE</span>
+                    <div class="card-icon orange">⏳</div>
+                </div>
+                <h3>{{ pending_fine|default:0 }} ৳</h3>
+                <p class="card-caption">Unpaid fine amount</p>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <span class="card-label">OVERDUE BOOKS</span>
+                    <div class="card-icon red">⚠️</div>
+                </div>
+                <h3>{{ overdue_books|default:0 }}</h3>
+                <p class="card-caption">Books past their due date</p>
+            </div>
 
         </div>
 
-    </aside>
+    </section>
 
-    <main class="main">
+    <!-- QUICK ACTIONS -->
 
-        <header class="topbar">
+    <section class="section quick-section">
 
-            <div class="page-heading">
-                <h1>Dashboard Overview</h1>
-                <p>Welcome back! Here's what's happening in your library.</p>
-            </div>
-
-            <div class="admin-profile">
-                <div class="avatar">A</div>
-                <div>
-                    <strong>Administrator</strong>
-                    <small>Library Management</small>
-                </div>
-            </div>
-
-        </header>
-
-        <section class="welcome-banner">
+        <div class="section-heading">
             <div>
-                <h2>Welcome to Your Library! 👋</h2>
-                <p>Manage your library operations efficiently.<br>
-                Monitor books, students, issued books and fine records.</p>
+                <h2>⚡ Quick Actions</h2>
+                <p>Frequently used library operations</p>
             </div>
-            <div class="welcome-tag">● SYSTEM ONLINE</div>
-        </section>
+        </div>
 
-        <section>
+        <div class="quick-grid">
 
-            <div class="section-heading">
+            <a href="{% url 'add_book' %}" class="quick-link">
+                <div class="quick-icon">📚</div>
                 <div>
-                    <h2>📊 Library Overview</h2>
-                    <p>A quick summary of your library statistics</p>
+                    <strong>Add New Book</strong>
+                    <small>Add a book to your library</small>
                 </div>
-            </div>
+            </a>
 
-            <div class="cards">
-
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-label">TOTAL BOOKS</span>
-                        <div class="card-icon blue">📚</div>
-                    </div>
-                    <h3>{{ total_books }}</h3>
-                    <p class="card-caption">Books in the library</p>
-                </div>
-
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-label">TOTAL STUDENTS</span>
-                        <div class="card-icon purple">👨‍🎓</div>
-                    </div>
-                    <h3>{{ total_students }}</h3>
-                    <p class="card-caption">Registered students</p>
-                </div>
-
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-label">ISSUED BOOKS</span>
-                        <div class="card-icon orange">📤</div>
-                    </div>
-                    <h3>{{ issued_books }}</h3>
-                    <p class="card-caption">Currently issued records</p>
-                </div>
-
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-label">RETURNED BOOKS</span>
-                        <div class="card-icon green">✅</div>
-                    </div>
-                    <h3>{{ returned_books }}</h3>
-                    <p class="card-caption">Successfully returned records</p>
-                </div>
-
-                <div class="card">
-                    <div class="card-top">
-                        <span class="card-label">TOTAL FINE</span>
-                        <div class="card-icon red">💰</div>
-                    </div>
-                    <h3>{{ total_fine }} ৳</h3>
-                    <p class="card-caption">Calculated fine amount</p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="quick-section">
-
-            <div class="section-heading">
+            <a href="{% url 'add_student' %}" class="quick-link">
+                <div class="quick-icon">👨‍🎓</div>
                 <div>
-                    <h2>⚡ Quick Actions</h2>
-                    <p>Frequently used library operations</p>
+                    <strong>Register Student</strong>
+                    <small>Add a new student record</small>
                 </div>
+            </a>
+
+            <a href="{% url 'issue_book' %}" class="quick-link">
+                <div class="quick-icon">📤</div>
+                <div>
+                    <strong>Issue a Book</strong>
+                    <small>Assign a book to a student</small>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- RECENT ISSUE ACTIVITIES -->
+
+    <section class="section">
+
+        <div class="section-heading">
+            <div>
+                <h2>🕒 Recent Issue Activities</h2>
+                <p>Latest book issue and return records</p>
+            </div>
+            <a href="{% url 'issue_list' %}"
+               style="color:#0d9488;text-decoration:none;font-size:11px;font-weight:700;">
+                View All →
+            </a>
+        </div>
+
+        <div class="activity-box">
+
+            {% if recent_issues %}
+
+            <table class="activity-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th>Fine</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for issue in recent_issues %}
+                    <tr>
+                        <td>
+                            <strong>{{ issue.student.name }}</strong>
+                        </td>
+
+                        <td>{{ issue.book.title }}</td>
+
+                        <td>{{ issue.issue_date|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if issue.return_date %}
+                                {{ issue.return_date|date:"d M Y" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>{{ issue.calculate_fine }} ৳</td>
+
+                        <td>
+                            {% if issue.return_date %}
+                                <span class="status status-returned">Returned</span>
+                            {% else %}
+                                <span class="status status-issued">Issued</span>
+                            {% endif %}
+
+                            {% if issue.fine_paid %}
+                                <span class="status status-paid">Paid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+            <div class="empty-state">
+                <span>📚</span>
+                No issue activities available yet.
             </div>
 
-            <div class="quick-grid">
+            {% endif %}
 
-                <a href="{% url 'add_book' %}" class="quick-link">
-                    <div class="quick-icon">📚</div>
-                    <div>
-                        <strong>Add New Book</strong>
-                        <small>Add a book to your library</small>
-                    </div>
-                </a>
+        </div>
 
-                <a href="{% url 'add_student' %}" class="quick-link">
-                    <div class="quick-icon">👨‍🎓</div>
-                    <div>
-                        <strong>Register Student</strong>
-                        <small>Add a new student record</small>
-                    </div>
-                </a>
+    </section>
 
-                <a href="{% url 'issue_book' %}" class="quick-link">
-                    <div class="quick-icon">📤</div>
-                    <div>
-                        <strong>Issue a Book</strong>
-                        <small>Assign a book to a student</small>
-                    </div>
-                </a>
+    <footer class="footer">
+        <p>© 2026 My Library Management System. All rights reserved.</p>
+    </footer>
 
-            </div>
-
-        </section>
-
-        <footer class="footer">
-            <p>© 2026 My Library Management System. All rights reserved.</p>
-        </footer>
-
-    </main>
+</main>
 
 </body>
 </html>

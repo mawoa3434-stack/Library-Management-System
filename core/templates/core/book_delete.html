@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Book | My Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #14243a;
+            --teal: #0d9488;
+            --bg: #f4f7fb;
+            --text: #253247;
+            --muted: #8491a5;
+            --border: #e6ebf2;
+            --white: #ffffff;
+            --danger: #c83d4b;
+            --danger-bg: #fff0f0;
+            --success-bg: #e8f8f4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: var(--navy);
+            color: #ffffff;
+            padding: 25px 17px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            padding: 8px 10px 25px;
+            border-bottom: 1px solid #ffffff20;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand small {
+            display: block;
+            color: #aab8c9;
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #8292a8;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+            font-weight: 700;
+        }
+
+        nav a {
+            display: block;
+            color: #c2ccda;
+            text-decoration: none;
+            padding: 12px 13px;
+            border-radius: 8px;
+            margin: 4px 0;
+            font-size: 13px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--teal);
+            color: #ffffff;
+        }
+
+        .sidebar-foot {
+            margin-top: auto;
+            color: #91a1b5;
+            font-size: 11px;
+            line-height: 1.7;
+            padding: 18px 10px 0;
+            border-top: 1px solid #ffffff20;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 34px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 27px;
+        }
+
+        .crumb {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0 0 8px;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px #14243a08;
+            max-width: 750px;
+        }
+
+        .panel h2 {
+            margin: 0 0 10px;
+            color: var(--navy);
+            font-size: 19px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* BOOK DETAILS */
+
+        .book-details {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin: 22px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--muted);
+        }
+
+        .detail-value {
+            color: var(--navy);
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        /* ALERTS */
+
+        .notice {
+            padding: 13px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .notice.success {
+            background: var(--success-bg);
+            color: #08766c;
+        }
+
+        .notice.danger {
+            background: var(--danger-bg);
+            color: #a52834;
+            border: 1px solid #f5cccc;
+        }
+
+        .notice.warning {
+            background: #fff8e8;
+            color: #946200;
+            border: 1px solid #f2e1b5;
+        }
+
+        /* BUTTONS */
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 22px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            background: var(--teal);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #0f766e;
+        }
+
+        .btn.secondary {
+            background: #eef2f7;
+            color: #435268;
+        }
+
+        .btn.secondary:hover {
+            background: #dfe6ef;
+        }
+
+        .btn.danger {
+            background: var(--danger);
+        }
+
+        .btn.danger:hover {
+            background: #a92e3b;
+        }
+
+        @media (max-width: 800px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 17px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4px;
+            }
+
+            .sidebar-foot {
+                display: none;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .panel {
+                padding: 19px;
+            }
+
+            .detail-row {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            📚 My Library
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav>
+            <a href="{% url 'home' %}">🏠 Dashboard</a>
+            <a href="{% url 'book_list' %}" class="active">📖 Books</a>
+            <a href="{% url 'add_book' %}">➕ Add Book</a>
+            <a href="{% url 'category_list' %}">🏷 Categories</a>
+            <a href="{% url 'student_list' %}">👨‍🎓 Students</a>
+            <a href="{% url 'add_student' %}">➕ Add Student</a>
+            <a href="{% url 'issue_book' %}">📤 Issue Books</a>
+            <a href="{% url 'issue_list' %}">📥 Issue / Return</a>
+            <a href="{% url 'fine_report' %}">💰 Fine Report</a>
+            <a href="{% url 'fine_payment' %}">💳 Fine Payment</a>
+        </nav>
+
+        <div class="sidebar-foot">
+            📚 Library Workspace
+            <br>
+            Manage books, categories and library activities.
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <p class="crumb">Library Workspace / Book Management / Delete Book</p>
+                <h1>Delete Book</h1>
+            </div>
+        </div>
+
+
+        <!-- DJANGO MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="notice {% if message.tags == 'error' %}danger{% else %}success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <section class="panel">
+
+            {% if has_issue_history %}
+
+                <h2>Book Cannot Be Deleted</h2>
+
+                <div class="notice danger">
+                    This book has existing issue history. Deleting it could damage
+                    the library's transaction records.
+                    <strong>This book is protected and cannot be deleted.</strong>
+                </div>
+
+                <p class="muted">
+                    Keep this book record to preserve previous issue and return information.
+                </p>
+
+                <div class="toolbar">
+                    <a href="{% url 'book_list' %}" class="btn secondary">
+                        Back to Book Management
+                    </a>
+                </div>
+
+            {% else %}
+
+                <h2>Confirm Book Deletion</h2>
+
+                <p>
+                    Are you sure you want to delete
+                    <strong>{{ book.title }}</strong>?
+                </p>
+
+                <div class="notice warning">
+                    Warning: This action cannot be undone.
+                    Please review the book information before confirming.
+                </div>
+
+
+                <!-- BOOK INFORMATION -->
+                <div class="book-details">
+
+                    <div class="detail-row">
+                        <span class="detail-label">Book Title</span>
+                        <span class="detail-value">{{ book.title }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Author</span>
+                        <span class="detail-value">{{ book.author }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">ISBN</span>
+                        <span class="detail-value">{{ book.isbn }}</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Category</span>
+                        <span class="detail-value">
+                            {% if book.category %}
+                                {{ book.category.name }}
+                            {% else %}
+                                Uncategorized
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Quantity</span>
+                        <span class="detail-value">{{ book.quantity }}</span>
+                    </div>
+
+                </div>
+
+
+                <!-- POST-ONLY DELETE FORM -->
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="toolbar">
+
+                        <button
+                            class="btn danger"
+                            type="submit"
+                            onclick="return confirm('Are you absolutely sure you want to delete this book?');"
+                        >
+                            Delete Book
+                        </button>
+
+                        <a href="{% url 'book_list' %}" class="btn secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+                </form>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

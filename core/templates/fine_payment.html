@@ -6,64 +6,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fine Payment | My Library</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --navy: #14263d;
-            --navy-light: #1e3552;
             --teal: #0d9488;
-            --teal-light: #ccfbf1;
-            --bg: #f4f7fb;
+            --bg: #f3f6fb;
             --text: #26364a;
             --muted: #8491a3;
             --border: #e8edf3;
-            --white: #ffffff;
             --green: #15803d;
-            --orange: #d97706;
+            --orange: #b45309;
+            --red: #dc5260;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: Inter, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
         }
 
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
+        .layout { display: flex; min-height: 100vh; }
 
         .sidebar {
             width: 255px;
+            flex-shrink: 0;
             background: var(--navy);
             color: white;
-            padding: 28px 18px;
-            flex-shrink: 0;
+            padding: 26px 17px;
         }
 
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 0 10px 30px;
-            border-bottom: 1px solid rgba(255,255,255,.1);
+            padding: 0 10px 25px;
+            border-bottom: 1px solid #ffffff20;
         }
 
-        .brand-icon {
-            font-size: 30px;
-        }
-
-        .brand h2 {
-            font-size: 19px;
-            font-weight: 800;
-        }
+        .brand-icon { font-size: 29px; }
+        .brand h2 { font-size: 19px; font-weight: 800; }
 
         .brand p {
             font-size: 10px;
@@ -77,25 +63,23 @@
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.5px;
-            margin: 30px 12px 13px;
+            margin: 28px 12px 13px;
         }
 
         .nav-link {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px 13px;
+            gap: 11px;
+            padding: 12px;
             margin-bottom: 5px;
             color: #d3deea;
             text-decoration: none;
             font-size: 13px;
-            font-weight: 500;
             border-radius: 8px;
             transition: .2s;
         }
 
-        .nav-link:hover,
-        .nav-link.active {
+        .nav-link:hover, .nav-link.active {
             background: var(--teal);
             color: white;
         }
@@ -103,24 +87,24 @@
         .main {
             flex: 1;
             min-width: 0;
-            padding: 30px 38px;
+            padding: 30px 35px;
         }
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
             gap: 15px;
+            margin-bottom: 24px;
         }
 
-        .topbar h1 {
+        h1 {
+            color: var(--navy);
             font-size: 25px;
             font-weight: 800;
-            color: var(--navy);
         }
 
-        .topbar p {
+        .subtitle {
             color: var(--muted);
             font-size: 13px;
             margin-top: 7px;
@@ -128,36 +112,30 @@
 
         .online {
             background: #dcfce7;
-            color: #15803d;
+            color: var(--green);
             padding: 9px 14px;
-            border-radius: 30px;
+            border-radius: 25px;
             font-size: 11px;
             font-weight: 700;
-            white-space: nowrap;
         }
 
         .breadcrumb {
             color: var(--muted);
             font-size: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
-        .breadcrumb strong {
-            color: var(--navy);
-        }
+        .breadcrumb strong { color: var(--teal); }
 
         .welcome {
             background: linear-gradient(120deg, #14263d, #24536a);
             color: white;
-            padding: 27px 30px;
+            padding: 25px 28px;
             border-radius: 13px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
 
-        .welcome h2 {
-            font-size: 21px;
-            margin-bottom: 9px;
-        }
+        .welcome h2 { font-size: 20px; margin-bottom: 8px; }
 
         .welcome p {
             color: #d1e1eb;
@@ -167,100 +145,77 @@
 
         .summary {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-            margin-bottom: 27px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 23px;
         }
 
         .card {
             background: white;
-            padding: 23px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(20,38,61,.04);
             border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 15px #14263d08;
         }
 
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 19px;
-        }
-
-        .card h3 {
-            font-size: 12px;
-            color: var(--muted);
-            font-weight: 600;
-        }
-
-        .card-icon {
-            width: 39px;
-            height: 39px;
-            display: grid;
-            place-items: center;
-            border-radius: 10px;
-            background: var(--teal-light);
-            font-size: 19px;
-        }
-
-        .card h2 {
-            color: var(--navy);
-            font-size: 27px;
-            font-weight: 800;
-        }
-
-        .card small {
-            display: block;
+        .card-label {
             color: var(--muted);
             font-size: 11px;
-            margin-top: 8px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .card-value {
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 800;
+            margin-top: 13px;
+        }
+
+        .card-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px;
+            line-height: 1.5;
         }
 
         .actions {
             display: flex;
             gap: 10px;
-            margin-bottom: 25px;
             flex-wrap: wrap;
+            margin-bottom: 22px;
         }
 
         .action-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 16px;
-            border-radius: 8px;
+            display: inline-block;
             background: var(--navy);
             color: white;
             text-decoration: none;
+            padding: 11px 15px;
+            border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
-            transition: .2s;
         }
 
-        .action-btn:hover {
-            background: var(--teal);
-        }
+        .action-btn:hover { background: var(--teal); }
 
-        .messages {
-            margin-bottom: 20px;
-        }
+        .messages { margin-bottom: 18px; }
 
         .message {
-            padding: 13px 16px;
-            margin-bottom: 9px;
+            padding: 12px 15px;
             border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
             background: #e0f2fe;
             color: #075985;
-            border: 1px solid #bae6fd;
-            font-size: 13px;
         }
 
         .table-box {
             background: white;
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 23px;
-            box-shadow: 0 3px 15px rgba(20,38,61,.04);
+            padding: 22px;
+            box-shadow: 0 3px 15px #14263d08;
         }
 
         .table-heading {
@@ -268,7 +223,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .table-heading h2 {
@@ -276,83 +231,91 @@
             font-size: 17px;
         }
 
-        .table-heading span {
+        .table-heading p {
             color: var(--muted);
             font-size: 11px;
+            margin-top: 5px;
         }
 
-        .table-wrapper {
-            overflow-x: auto;
+        .record-count {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 8px 11px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
         }
+
+        .table-wrap { overflow-x: auto; }
 
         table {
             width: 100%;
+            min-width: 1000px;
             border-collapse: collapse;
-            min-width: 850px;
         }
 
         th {
             background: #f3f6fa;
             color: #607086;
-            font-size: 11px;
-            font-weight: 700;
+            padding: 13px 12px;
+            text-align: left;
+            font-size: 10px;
             text-transform: uppercase;
             letter-spacing: .4px;
-            padding: 15px 13px;
-            text-align: left;
             white-space: nowrap;
         }
 
         td {
-            padding: 15px 13px;
+            padding: 14px 12px;
             border-bottom: 1px solid var(--border);
             font-size: 12px;
             color: #536276;
-            white-space: nowrap;
+            vertical-align: middle;
         }
 
-        tbody tr:hover {
-            background: #f8fbfd;
-        }
+        tbody tr:hover { background: #f8fbfd; }
 
         .student-name {
             color: var(--navy);
             font-weight: 700;
         }
 
-        .paid,
-        .pending {
+        .fine {
+            color: var(--red);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status {
             display: inline-block;
-            padding: 6px 10px;
+            padding: 6px 9px;
             border-radius: 20px;
             font-size: 10px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
-        .paid {
-            color: var(--green);
-            background: #dcfce7;
-        }
-
-        .pending {
-            color: var(--orange);
-            background: #fef3c7;
-        }
+        .status-paid { background: #dcfce7; color: var(--green); }
+        .status-pending { background: #fef3c7; color: var(--orange); }
+        .status-active { background: #e0f2fe; color: #075985; }
 
         .pay-btn {
+            border: 0;
             background: var(--teal);
             color: white;
-            border: none;
             padding: 9px 13px;
             border-radius: 6px;
             font-size: 11px;
             font-weight: 700;
             cursor: pointer;
-            transition: .2s;
         }
 
-        .pay-btn:hover {
-            background: #0f766e;
+        .pay-btn:hover { background: #0f766e; }
+
+        .pay-btn:focus-visible {
+            outline: 3px solid #99f6e4;
+            outline-offset: 2px;
         }
 
         .completed {
@@ -361,89 +324,54 @@
             font-weight: 700;
         }
 
-        .empty {
-            text-align: center;
-            padding: 35px !important;
-            color: var(--muted);
-            white-space: normal;
+        .wait-note {
+            color: #075985;
+            font-size: 11px;
+            font-weight: 600;
         }
 
-        .empty-icon {
-            font-size: 27px;
-            display: block;
-            margin-bottom: 10px;
+        .empty {
+            text-align: center;
+            padding: 40px 15px !important;
+            color: var(--muted);
+            white-space: normal;
         }
 
         footer {
             text-align: center;
             color: #9aa6b5;
             font-size: 11px;
-            padding: 28px 0 10px;
+            padding: 25px 0 10px;
         }
 
-        @media (max-width: 950px) {
-            .sidebar {
-                width: 215px;
-            }
-
-            .main {
-                padding: 25px 20px;
-            }
+        @media (max-width: 1100px) {
+            .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
-        @media (max-width: 700px) {
-            .layout {
-                display: block;
-            }
+        @media (max-width: 750px) {
+            .layout { display: block; }
+            .sidebar { width: 100%; padding: 18px; }
+            .brand { padding-bottom: 15px; }
+            .menu-title { margin-top: 18px; }
+            .nav-link { display: inline-flex; padding: 9px 10px; font-size: 11px; }
+            .main { padding: 22px 14px; }
+            .topbar { align-items: flex-start; flex-direction: column; }
+            .summary { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .card { padding: 15px; }
+            .card-value { font-size: 21px; }
+            .table-box { padding: 15px; }
+        }
 
-            .sidebar {
-                width: 100%;
-                padding: 18px;
-            }
-
-            .brand {
-                padding-bottom: 15px;
-            }
-
-            .menu-title {
-                margin-top: 18px;
-            }
-
-            .main {
-                padding: 22px 15px;
-            }
-
-            .summary {
-                grid-template-columns: 1fr;
-                gap: 13px;
-            }
-
-            .topbar h1 {
-                font-size: 21px;
-            }
-
-            .online {
-                font-size: 9px;
-                padding: 8px;
-            }
-
-            .welcome {
-                padding: 22px;
-            }
-
-            .table-box {
-                padding: 15px;
-            }
+        @media (max-width: 420px) {
+            .summary { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 
 <body>
-
 <div class="layout">
 
     <aside class="sidebar">
-
         <div class="brand">
             <span class="brand-icon">📚</span>
             <div>
@@ -455,17 +383,16 @@
         <div class="menu-title">MAIN MENU</div>
 
         <nav>
-            <a href="/" class="nav-link">🏠 Dashboard</a>
-            <a href="/books/" class="nav-link">📖 Books</a>
-            <a href="/add-book/" class="nav-link">➕ Add Book</a>
-            <a href="/students/" class="nav-link">👨‍🎓 Students</a>
-            <a href="/add-student/" class="nav-link">➕ Add Student</a>
-            <a href="/issue-book/" class="nav-link">📤 Issue Books</a>
-            <a href="/issue-list/" class="nav-link">📥 Issue / Return</a>
-            <a href="/fine-report/" class="nav-link">💰 Fine Report</a>
-            <a href="/fine-payment/" class="nav-link active">💳 Fine Payment</a>
+            <a href="{% url 'home' %}" class="nav-link">🏠 Dashboard</a>
+            <a href="{% url 'book_list' %}" class="nav-link">📖 Books</a>
+            <a href="{% url 'add_book' %}" class="nav-link">➕ Add Book</a>
+            <a href="{% url 'student_list' %}" class="nav-link">👨‍🎓 Students</a>
+            <a href="{% url 'add_student' %}" class="nav-link">➕ Add Student</a>
+            <a href="{% url 'issue_book' %}" class="nav-link">📤 Issue Books</a>
+            <a href="{% url 'issue_list' %}" class="nav-link">📥 Issue / Return</a>
+            <a href="{% url 'fine_report' %}" class="nav-link">💰 Fine Report</a>
+            <a href="{% url 'fine_payment' %}" class="nav-link active">💳 Fine Payment</a>
         </nav>
-
     </aside>
 
     <main class="main">
@@ -473,77 +400,73 @@
         <header class="topbar">
             <div>
                 <h1>Fine Payment</h1>
-                <p>Manage and monitor library fine payments.</p>
+                <p>Manage payments for returned books with outstanding fines.</p>
             </div>
-
             <div class="online">● SYSTEM ONLINE</div>
         </header>
 
-        <div class="breadcrumb">
-            Library Workspace / <strong>Fine Payment</strong>
-        </div>
+        <div class="breadcrumb">Library Workspace / <strong>Fine Payment</strong></div>
 
         <section class="welcome">
             <h2>💳 Fine Payment Management</h2>
             <p>
-                Manage student fine payments, review pending amounts,
-                and monitor completed transactions.
+                Only fines for returned books can be paid.
+                Fines on active loans remain visible but cannot be collected yet.
             </p>
         </section>
 
         {% if messages %}
-            <div class="messages">
-                {% for message in messages %}
-                    <div class="message">{{ message }}</div>
-                {% endfor %}
-            </div>
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
         {% endif %}
 
         <section class="summary">
 
             <div class="card">
-                <div class="card-top">
-                    <h3>TOTAL FINE</h3>
-                    <span class="card-icon">💰</span>
-                </div>
-                <h2>৳ {{ total_fine }}</h2>
-                <small>Total calculated fine amount</small>
+                <div class="card-label">TOTAL ACCRUED FINE</div>
+                <div class="card-value">৳ {{ total_accrued }}</div>
+                <div class="card-note">All calculated fines, including active loans</div>
             </div>
 
             <div class="card">
-                <div class="card-top">
-                    <h3>TOTAL PAID</h3>
-                    <span class="card-icon">✅</span>
-                </div>
-                <h2>৳ {{ total_paid }}</h2>
-                <small>Total fine amount already paid</small>
+                <div class="card-label">TOTAL PAID</div>
+                <div class="card-value">৳ {{ total_paid }}</div>
+                <div class="card-note">Fine payments already recorded</div>
             </div>
 
             <div class="card">
-                <div class="card-top">
-                    <h3>TOTAL DUE</h3>
-                    <span class="card-icon">⏳</span>
-                </div>
-                <h2>৳ {{ total_due }}</h2>
-                <small>Outstanding fine amount</small>
+                <div class="card-label">COLLECTIBLE PENDING</div>
+                <div class="card-value">৳ {{ collectible_pending }}</div>
+                <div class="card-note">Returned books with unpaid fines</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">ACTIVE LOAN FINE</div>
+                <div class="card-value">৳ {{ active_loan_fine }}</div>
+                <div class="card-note">Cannot be paid before book return</div>
             </div>
 
         </section>
 
         <div class="actions">
-            <a href="/" class="action-btn">🏠 Back to Dashboard</a>
-            <a href="/fine-report/" class="action-btn">💰 Fine Report</a>
+            <a href="{% url 'home' %}" class="action-btn">🏠 Back to Dashboard</a>
+            <a href="{% url 'fine_report' %}" class="action-btn">💰 Fine Report</a>
         </div>
 
         <section class="table-box">
 
             <div class="table-heading">
-                <h2>📋 Fine Payment List</h2>
-                <span>Student payment records</span>
+                <div>
+                    <h2>📋 Fine Payment Records</h2>
+                    <p>Payment is available only after the book has been returned.</p>
+                </div>
+                <span class="record-count">{{ issues|length }} record(s)</span>
             </div>
 
-            <div class="table-wrapper">
-
+            <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
@@ -558,71 +481,65 @@
                     </thead>
 
                     <tbody>
-
                         {% for issue in issues %}
-
                         <tr>
                             <td class="student-name">{{ issue.student.name }}</td>
                             <td>{{ issue.student.student_id }}</td>
                             <td>{{ issue.book.title }}</td>
-                            <td><strong>৳ {{ issue.fine_amount }}</strong></td>
+                            <td class="fine">৳ {{ issue.fine_amount }}</td>
 
                             <td>
-                                {% if issue.fine_paid %}
-                                    <span class="paid">✓ Paid</span>
+                                {% if issue.fine_status == "Paid" %}
+                                    <span class="status status-paid">✓ Paid</span>
+                                {% elif issue.fine_status == "Pending Payment" %}
+                                    <span class="status status-pending">Pending Payment</span>
                                 {% else %}
-                                    <span class="pending">● Pending</span>
+                                    <span class="status status-active">Awaiting Return</span>
                                 {% endif %}
                             </td>
 
                             <td>
                                 {% if issue.fine_paid_date %}
-                                    {{ issue.fine_paid_date }}
+                                    {{ issue.fine_paid_date|date:"d M Y" }}
                                 {% else %}
-                                    -
+                                    —
                                 {% endif %}
                             </td>
 
                             <td>
-                                {% if not issue.fine_paid %}
-                                    <form method="POST">
+                                {% if issue.can_pay_fine %}
+                                    <form method="POST" action="{% url 'fine_payment' %}"
+                                          onsubmit="return confirm('Confirm that this fine payment has been received?');">
                                         {% csrf_token %}
                                         <input type="hidden" name="issue_id" value="{{ issue.id }}">
-                                        <button type="submit" class="pay-btn">
-                                            Pay Fine
-                                        </button>
+                                        <button type="submit" class="pay-btn">Confirm Payment</button>
                                     </form>
-                                {% else %}
+
+                                {% elif issue.fine_paid %}
                                     <span class="completed">✓ Completed</span>
+
+                                {% else %}
+                                    <span class="wait-note">Available after return</span>
                                 {% endif %}
                             </td>
                         </tr>
 
                         {% empty %}
-
                         <tr>
                             <td colspan="7" class="empty">
-                                <span class="empty-icon">💳</span>
                                 No fine payment records found.
                             </td>
                         </tr>
-
                         {% endfor %}
-
                     </tbody>
                 </table>
-
             </div>
 
         </section>
 
-        <footer>
-            © 2026 My Library Management System. All rights reserved.
-        </footer>
+        <footer>© 2026 My Library Management System. All rights reserved.</footer>
 
     </main>
-
 </div>
-
 </body>
 </html>

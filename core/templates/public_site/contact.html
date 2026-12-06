@@ -1,0 +1,55 @@
+
+{% extends "public_site/base.html" %}
+{% block title %}Contact | {{ institution.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Get in touch</span>
+        <h1>Contact <span class="gold-text">Our Library.</span></h1>
+        <p>Contact {{ institution.name }} for library-related information.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">✉</div>
+                <h3>Email Address</h3>
+                <p>
+                    {% if institution.email %}
+                        <a class="text-link" href="mailto:{{ institution.email }}">{{ institution.email }}</a>
+                    {% else %}
+                        Contact information not provided yet.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">☎</div>
+                <h3>Phone Number</h3>
+                <p>
+                    {% if institution.phone %}
+                        <a class="text-link" href="tel:{{ institution.phone }}">{{ institution.phone }}</a>
+                    {% else %}
+                        Contact information not provided yet.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">⌖</div>
+                <h3>Address</h3>
+                <p>
+                    {% if institution.address %}
+                        {{ institution.address|linebreaksbr }}
+                    {% else %}
+                        Address not provided yet.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
