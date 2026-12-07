@@ -543,13 +543,13 @@
             font-weight: 700;
             letter-spacing: .6px;
         }
-
-        .institution-description {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.9;
-            margin-bottom: 23px;
-            .institution-contact {
+.institution-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-bottom: 23px;
+}
+.institution-contact {
     display: flex;
     flex-direction: column;
     gap: 11px;
@@ -559,6 +559,36 @@
     border: 1px solid rgba(255,255,255,.07);
     border-radius: 10px;
 }
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: #c4ccda;
+    font-size: 11px;
+    line-height: 1.7;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a.contact-item:hover {
+    color: var(--gold);
+}
+
+.contact-label {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.institution-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 
 .contact-item {
     display: flex;
@@ -777,33 +807,44 @@ a.contact-item:hover {
     line-height: 1.6;
 }
 
+
 .book-footer .book-number {
     display: block;
     color: var(--gold);
     font-size: 10px;
     line-height: 1.6;
     overflow-wrap: anywhere;
+}
 
-        }
+.availability {
+    color: var(--success);
+    font-size: 10px;
+    font-weight: 800;
+}
 
-        .availability {
-            color: var(--success);
-            font-size: 10px;
-            font-weight: 800;
-        }
+.availability.unavailable {
+    color: var(--danger);
+}
 
-        .availability.unavailable {
-            color: var(--danger);
-        }
+.availability-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--success);
+}
 
-        .availability-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            margin-right: 5px;
-            border-radius: 50%;
-            background: var(--success);
-        }
+.unavailable .availability-dot {
+    background: var(--danger);
+}
+
+.book-number {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+    text-align: right;
+}
 
         .unavailable .availability-dot {
             background: var(--danger);
