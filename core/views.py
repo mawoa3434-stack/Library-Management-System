@@ -171,66 +171,90 @@ def get_creation_institution(request):
 # =====================================================
 
 
+
 def public_home(request):
-
     query = request.GET.get("search", "").strip()
+    institution_code = request.GET.get("institution", "").strip()
 
-    institution_code = request.GET.get(
-        "institution", ""
-    ).strip()
+    now = timezone.now()
 
-    # Only active institutions will be displayed.
+    # Only active institutions.
     active_institutions = Institution.objects.filter(
         status=Institution.Status.ACTIVE
     ).order_by("name")
 
     institution = None
 
-    # Check whether a specific active institution was selected.
     if institution_code:
         institution = active_institutions.filter(
             institution_code=institution_code
         ).first()
 
-    # Handle invalid or inactive institution codes.
+    # Select books according to institution.
     if institution_code and institution is None:
-        books = Book.objects.none()
         all_books = Book.objects.none()
 
-    # Show books from the selected institution only.
     elif institution:
         all_books = Book.objects.filter(
             institution=institution
         )
-        books = all_books.order_by("title")
 
-    # Show books from all active institutions.
     else:
         all_books = Book.objects.filter(
             institution__in=active_institutions
         )
-        books = all_books.order_by("title")
 
-    # Book search.
-    if query:
-        books = books.filter(
-            Q(title__icontains=query) |
-            Q(author__icontains=query)
+    # Count only valid READY reservations.
+    all_books = all_books.annotate(
+        ready_reservation_count=Count(
+            "reservations",
+            filter=(
+                Q(reservations__status=Reservation.Status.READY)
+                & (
+                    Q(reservations__expires_at__isnull=True)
+                    | Q(reservations__expires_at__gt=now)
+                )
+            ),
+            distinct=True,
         )
+    ).order_by("title")
+
+    # Calculate accurate availability.
+    all_book_list = list(all_books)
+
+    total_available_titles = 0
+    total_available_copies = 0
+
+    for book in all_book_list:
+        book.available_to_borrow = max(
+            book.quantity - book.ready_reservation_count,
+            0
+        )
+
+        if book.available_to_borrow > 0:
+            total_available_titles += 1
+            total_available_copies += book.available_to_borrow
+
+    # Search books.
+    if query:
+        books = [
+            book for book in all_book_list
+            if (
+                query.casefold() in book.title.casefold()
+                or query.casefold() in book.author.casefold()
+            )
+        ]
+    else:
+        books = all_book_list
 
     context = {
         "books": books[:12],
         "query": query,
         "institution": institution,
-
-        # New: active institutions for the chooser section.
         "active_institutions": active_institutions,
-
-        "total_books": all_books.count(),
-
-        "available_books": all_books.filter(
-            quantity__gt=0
-        ).count(),
+        "total_books": len(all_book_list),
+        "available_books": total_available_titles,
+        "available_copies": total_available_copies,
     }
 
     return render(
@@ -238,6 +262,7 @@ def public_home(request):
         "public_home.html",
         context
     )
+
 
 # =====================================================
 # ADMIN DASHBOARD

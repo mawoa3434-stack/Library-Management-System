@@ -7,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080b12">
 
-    <title>My Library | Discover a World of Knowledge</title>
-    <meta name="description" content="Discover libraries, explore book collections and access digital library services.">
+   <title>Unlock the Power of Knowledge | My Library</title>
 
+<meta name="description" content="Unlock the power of knowledge with My Library. Explore multiple libraries, discover books and access digital library services.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -549,9 +549,40 @@
             font-size: 12px;
             line-height: 1.9;
             margin-bottom: 23px;
-        }
+            .institution-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 0 0 23px;
+    padding: 15px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 10px;
+}
 
-        .institution-actions {
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: #c4ccda;
+    font-size: 11px;
+    line-height: 1.7;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a.contact-item:hover {
+    color: var(--gold);
+}
+
+.contact-label {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+ }
+         .institution-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
@@ -729,14 +760,30 @@
             font-size: 11px;
             margin-bottom: 17px;
         }
+.book-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+}
 
-        .book-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            border-top: 1px solid var(--line);
-            padding-top: 13px;
+.book-footer .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.6;
+}
+
+.book-footer .book-number {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
         }
 
         .availability {
@@ -883,62 +930,104 @@
             flex-shrink: 0;
         }
 
-        /* FOOTER */
+/* FOOTER */
 
-        footer {
-            padding: 48px 0 20px;
-            background: #06080e;
-            border-top: 1px solid var(--line);
-        }
+footer {
+    padding: 55px 0 22px;
+    background: #06080e;
+    border-top: 1px solid var(--line);
+}
 
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 30px;
-            padding-bottom: 30px;
-        }
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
 
-        .footer-brand {
-            max-width: 350px;
-        }
+.footer-brand {
+    max-width: 350px;
+}
 
-        .footer-brand .brand {
-            margin-bottom: 13px;
-        }
+.footer-brand .brand {
+    margin-bottom: 15px;
+}
 
-        .footer-brand p {
-            color: #8995a8;
-            font-size: 11px;
-            line-height: 1.9;
-        }
+.footer-brand p {
+    color: #8995a8;
+    font-size: 11px;
+    line-height: 1.9;
+}
 
-        .footer-links h3 {
-            color: white;
-            font-size: 12px;
-            margin-bottom: 12px;
-        }
+.footer-links h3,
+.footer-contact h3 {
+    color: white;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+.footer-links a {
+    display: block;
+    width: fit-content;
+    color: #929daf;
+    font-size: 11px;
+    margin: 12px 0;
+    line-height: 1.8;
+    transition: .2s;
+    overflow-wrap: anywhere;
 
-        .footer-links a {
-            display: block;
-            color: #929daf;
-            font-size: 11px;
-            margin: 8px 0;
-            transition: .2s;
-        }
+}
 
-        .footer-links a:hover {
-            color: var(--gold);
-        }
+.footer-links a:hover,
+.footer-contact .contact-link:hover {
+    color: var(--gold);
+}
 
-        .copyright {
-            border-top: 1px solid var(--line);
-            padding-top: 19px;
-            color: #778397;
-            text-align: center;
-            font-size: 10px;
-        }
+.footer-contact p {
+    color: #929daf;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.footer-contact .contact-link {
+    display: block;
+    color: #c4ccda;
+    font-size: 11px;
+    margin: 11px 0;
+    overflow-wrap: anywhere;
+    transition: .2s;
+}
+
+.footer-contact .contact-heading {
+    display: block;
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.copyright {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    color: #778397;
+    text-align: center;
+    font-size: 10px;
+}
+
+@media (max-width: 850px) {
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
 
         /* RESPONSIVE */
 
@@ -1119,9 +1208,9 @@
             </div>
 
             <h1>
-                Discover a World of
-                <span>Knowledge.</span>
-            </h1>
+    Unlock the Power of
+    <span>Knowledge.</span>
+</h1>
 
             <p class="hero-description">
                 Welcome to My Library — your digital gateway to knowledge.
@@ -1254,7 +1343,30 @@
                         Explore the book collection and digital
                         library services of {{ institution.name }}.
                     </p>
+                    <div class="institution-contact">
 
+    {% if institution.email %}
+        <a href="mailto:{{ institution.email }}" class="contact-item">
+            <span class="contact-label">EMAIL</span>
+            <span>{{ institution.email }}</span>
+        </a>
+    {% endif %}
+
+    {% if institution.phone %}
+        <a href="tel:{{ institution.phone }}" class="contact-item">
+            <span class="contact-label">PHONE</span>
+            <span>{{ institution.phone }}</span>
+        </a>
+    {% endif %}
+
+    {% if institution.address %}
+        <div class="contact-item">
+            <span class="contact-label">ADDRESS</span>
+            <span>{{ institution.address }}</span>
+        </div>
+    {% endif %}
+
+</div>
                     <div class="institution-actions">
 
                         <a
@@ -1331,55 +1443,54 @@
 
         <div class="books">
 
-            {% for book in books %}
+          {% for book in books %}
 
-                <article class="book">
+    <article class="book">
+ <div class="book-top">
+            <div class="book-icon">📘</div>
+            <span class="book-tag">BOOK</span>
+        </div>
 
-                    <div class="book-top">
-                        <div class="book-icon">📘</div>
-                        <span class="book-tag">BOOK</span>
-                    </div>
+        <h3>{{ book.title }}</h3>
 
-                    <h3>{{ book.title }}</h3>
+        <p class="book-author">
+            Written by {{ book.author }}
+        </p>
 
-                    <p class="book-author">
-                        Written by {{ book.author }}
-                    </p>
+        <div class="book-footer">
 
-                    <div class="book-footer">
+            {% if book.available_to_borrow > 0 %}
+                <span class="availability">
+                    <span class="availability-dot"></span>
+                    {{ book.available_to_borrow }} Copies Available
+                </span>
+            {% else %}
+                <span class="availability unavailable">
+                    <span class="availability-dot"></span>
+                    Currently Unavailable
+                </span>
+            {% endif %}
 
-                        {% if book.quantity > 0 %}
-                            <span class="availability">
-                                <span class="availability-dot"></span>
-                                Available
-                            </span>
-                        {% else %}
-                            <span class="availability unavailable">
-                                <span class="availability-dot"></span>
-                                Currently Unavailable
-                            </span>
-                        {% endif %}
+            <span class="book-number">
+                {{ book.institution.name|default:"Library" }}
+            </span>
 
-                        <span class="book-number">
-                            {{ book.institution.name|default:"Library" }}
-                        </span>
+        </div>
 
-                    </div>
+    </article>
 
-                </article>
+{% empty %}
 
-            {% empty %}
+    <div class="empty">
+        <div class="empty-icon">🔎</div>
+        <h3>No Books Found</h3>
+        <p>
+            We could not find any matching books.
+            Try another title or author name.
+        </p>
+    </div>
 
-                <div class="empty">
-                    <div class="empty-icon">🔎</div>
-                    <h3>No Books Found</h3>
-                    <p>
-                        We could not find any matching books.
-                        Try another title or author name.
-                    </p>
-                </div>
-
-            {% endfor %}
+{% endfor %}
 
         </div>
 
@@ -1474,6 +1585,7 @@
 </main>
 
 
+
 <!-- FOOTER -->
 <footer>
     <div class="container">
@@ -1481,7 +1593,6 @@
         <div class="footer-content">
 
             <div class="footer-brand">
-
                 <a class="brand" href="{% url 'public_home' %}">
                     <span class="brand-icon">📚</span>
                     <span class="brand-name">MY <span>LIBRARY</span></span>
@@ -1492,7 +1603,6 @@
                     knowledge accessible, organized and easier
                     to discover across institutions.
                 </p>
-
             </div>
 
             <div class="footer-links">
@@ -1510,6 +1620,25 @@
                 <a href="#books">Book Collection</a>
             </div>
 
+            <div class="footer-contact">
+                <h3>Contact & Institutions</h3>
+
+                <p>
+                    Looking for a library's contact information?
+                    Explore our participating institutions.
+                </p>
+
+                <a class="contact-link" href="#institutions">
+                    <span class="contact-heading">FIND A LIBRARY</span>
+                    View Institution Details →
+                </a>
+
+                <a class="contact-link" href="#institutions">
+                    <span class="contact-heading">CONTACT INFORMATION</span>
+                    Email · Phone · Address
+                </a>
+            </div>
+
         </div>
 
         <div class="copyright">
@@ -1519,6 +1648,7 @@
 
     </div>
 </footer>
+
 
 </body>
 </html>

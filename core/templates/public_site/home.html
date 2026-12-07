@@ -92,7 +92,7 @@
                     <p class="book-author">By {{ book.author }}</p>
 
                     <div class="book-meta">
-                        {% if book.quantity > 0 %}
+                        {% if book.available_to_borrow > 0 %}
                             <span class="available">● Available</span>
                         {% else %}
                             <span class="unavailable">● Unavailable</span>

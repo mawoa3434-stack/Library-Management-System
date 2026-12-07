@@ -6,3 +6,23 @@ db.sqlite3
 .env
 staticfiles/
 media/
+# Backup files and folders
+backups/
+*.backup
+*.sqlite3*
+*.dump
+
+# Virtual environments
+librarycloud/
+.venv/
+venv/
+
+# Local data and archives
+data.json
+*.zip
+
+# Python cache
+__pycache__/
+book_upgrade_*.txt
+public_website_review.txt
+INSTALL_BANGLA.txt

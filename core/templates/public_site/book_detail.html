@@ -7,7 +7,7 @@
 
 <section class="page-hero">
     <div class="container">
-        <span class="eyebrow">Book information</span>
+        <span class="eyebrow">Book Information</span>
         <h1>Book <span class="gold-text">Details.</span></h1>
         <p>Explore information about this title in our library collection.</p>
     </div>
@@ -17,9 +17,11 @@
     <div class="container">
 
         <div class="detail-panel">
-            <div class="detail-cover">📖</div>
+
+            <div class="detail-cover" aria-hidden="true">📖</div>
 
             <div class="detail-content">
+
                 {% if book.category %}
                     <span class="book-category">{{ book.category.name }}</span>
                 {% else %}
@@ -41,22 +43,29 @@
 
                 <div class="detail-row">
                     <span>ISBN</span>
-                    <strong>{{ book.isbn }}</strong>
+                    <strong>{{ book.isbn|default:"Not specified" }}</strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Category</span>
-                    <strong>{% if book.category %}{{ book.category.name }}{% else %}Not specified{% endif %}</strong>
+                    <strong>
+                        {% if book.category %}
+                            {{ book.category.name }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Available Copies</span>
-                    <strong>{{ book.quantity }}</strong>
+                    <strong>{{ book.available_to_borrow }}</strong>
                 </div>
 
                 <div class="detail-row">
                     <span>Availability</span>
-                    {% if book.quantity > 0 %}
+
+                    {% if book.available_to_borrow > 0 %}
                         <strong class="available">Available</strong>
                     {% else %}
                         <strong class="unavailable">Currently Unavailable</strong>
@@ -64,10 +73,22 @@
                 </div>
 
                 <div class="actions" style="margin-top:25px;">
-                    <a class="btn btn-gold" href="{% url 'login' %}">Student Login ↗</a>
-                    <a class="btn btn-outline" href="{% url 'institution_public_books' institution.institution_code %}">← Back to Books</a>
+
+                    <a class="btn btn-gold" href="{% url 'login' %}">
+                        Student Login →
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="{% url 'institution_public_books' institution.institution_code %}"
+                    >
+                        ← Browse Books
+                    </a>
+
                 </div>
+
             </div>
+
         </div>
 
     </div>
